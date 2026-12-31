@@ -10,10 +10,11 @@ import { releaseVersion } from './release.mjs'
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
 // Work on the verified release in memory. Never extract or execute files from it.
-export async function npmCandidate(tag, archive, checksum) {
+export async function npmCandidate(tag, archive, checksum, registry = 'npmjs') {
+  assert.ok(registry === 'npmjs' || registry === 'github', 'Unknown package registry')
   const version = releaseVersion(tag)
-  const filename = `labtool-motion-${version}.tgz`
-  assert.equal(checksum.trimEnd(), `${sha256(archive)}  ${filename}`, 'Release checksum mismatch')
+  const source = `labtool-motion-${version}.tgz`
+  assert.equal(checksum.trimEnd(), `${sha256(archive)}  ${source}`, 'Release checksum mismatch')
   const input = tar.extract()
   const output = tar.pack()
   const result = buffer(output)
@@ -40,6 +41,10 @@ export async function npmCandidate(tag, archive, checksum) {
       delete pkg.private
       delete pkg.scripts
       delete pkg.devDependencies
+      if (registry === 'github') {
+        pkg.name = '@labtool-ai/motion'
+        pkg.publishConfig = { registry: 'https://npm.pkg.github.com', access: 'restricted' }
+      }
       bytes = Buffer.from(JSON.stringify(pkg, null, 2) + '\n')
     }
     output.entry({ name, mode, mtime }, bytes)
@@ -56,6 +61,7 @@ export async function npmCandidate(tag, archive, checksum) {
     assert.ok(files.has('package/' + file), `Missing ${file}`)
   }
   output.finalize()
+  const filename = registry === 'github' ? `labtool-ai-motion-${version}.tgz` : source
   return { filename, bytes: gzipSync(await result), channel: version.includes('-') ? 'beta' : 'latest' }
 }
 
@@ -66,6 +72,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     tag,
     fs.readFileSync(`artifacts/release/labtool-motion-${version}.tgz`),
     fs.readFileSync('artifacts/release/SHA256SUMS', 'utf8'),
+    process.argv[3],
   )
   fs.mkdirSync('artifacts/npm-candidate', { recursive: true })
   fs.writeFileSync('artifacts/npm-candidate/' + candidate.filename, candidate.bytes)

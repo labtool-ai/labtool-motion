@@ -103,6 +103,18 @@ CI checks the tagged revision, matches the tag to the package, lockfile and chan
 
 If a run fails, inspect the workflow logs and check for an existing release or draft before retrying. Re-run a transient failure against the original tag. For changed code, use a new version. The workflow never overwrites existing release assets.
 
+## Private GitHub Packages
+
+Use [Publish to GitHub Packages](https://github.com/labtool-ai/labtool-motion/actions/workflows/github-packages.yml) to distribute a published GitHub Release privately. The organization must allow private package creation. This workflow uses the job's built-in GitHub token. It requires no npmjs.com account, npm token or OIDC setup.
+
+1. Review the GitHub Release and its checksum. The first beta tag is `v0.1.0-beta.1`.
+2. As `josephxie1`, select **Run workflow** on `main`, enter the exact published tag, check the private publication confirmation and start the run. Each attempt requires a new manual confirmation.
+3. Check that `@labtool-ai/motion` appears under the organization's private packages and is linked to `labtool-ai/labtool-motion`. Grant other consuming repositories read access as needed. Follow the [installation guide](INTEGRATION.md#github-packages).
+
+The shared read-only preparation job verifies the original `@labtool/motion` tarball and checksum. The GitHub copy changes the package scope to the GitHub owner, sets the GitHub registry and requests restricted access. The publishing job checks the digest, destination and channel. It stops if a visible existing package is public, internal or linked to another repository. Prereleases use `beta` and stable releases use `latest`.
+
+To prepare a local copy without publishing, first run the release rehearsal above, then run `npm run npm:prepare -- v0.1.0-beta.1 github`. The file is `artifacts/npm-candidate/labtool-ai-motion-0.1.0-beta.1.tgz`. GitHub Packages and npmjs.com have separate manual triggers and credentials.
+
 ## Manual npm publication
 
 **The confirmation in GitHub is final.** The [Publish to npm workflow](https://github.com/labtool-ai/labtool-motion/actions/workflows/npm-publish.yml) publishes directly to the public npm registry after verification. There is no second approval on npm. Tags, PRs, merges and GitHub Releases do not start this workflow.

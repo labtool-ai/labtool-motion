@@ -115,6 +115,15 @@ The editor fetches models and motion files as needed. A blank single-actor scene
 
 ### React
 
+**GitHub Packages.** Once the private beta is available, [configure access](./docs/INTEGRATION.md#github-packages) in your React app, then install the package and copy the editor files. Use `@labtool-ai/motion` as the import path in the example below.
+
+```sh
+npm install @labtool-ai/motion@beta
+node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+**Release or CI tarball.** These builds use `@labtool/motion`.
+
 The package has not been published to npm. For a React 18.3 or 19 app, use the `.tgz` attached to a [GitHub Release](https://github.com/labtool-ai/labtool-motion/releases) when available. You can also download a snapshot from a successful [main branch build](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain) under **Artifacts**. Put the file in your app directory as `labtool-motion.tgz` and run the following commands there.
 
 ```sh

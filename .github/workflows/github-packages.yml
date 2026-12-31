@@ -1,0 +1,93 @@
+name: Publish to GitHub Packages
+run-name: Publish @labtool-ai/motion from ${{ inputs.tag }} to GitHub Packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published GitHub Release tag, for example v0.1.0-beta.1
+        type: string
+        required: true
+      confirm:
+        description: Publish this version of @labtool-ai/motion privately to GitHub Packages.
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: labtool-motion-github-packages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    # Only a fresh manual confirmation by josephxie1 on main is valid.
+    if: &authorized >-
+      github.event_name == 'workflow_dispatch' && github.repository_id == '1518953164' &&
+      github.ref == 'refs/heads/main' && github.actor_id == '75593559' &&
+      github.triggering_actor == github.actor && github.run_attempt == '1' && inputs.confirm
+    permissions:
+      contents: read
+    uses: ./.github/workflows/prepare-registry.yml
+    with:
+      tag: ${{ inputs.tag }}
+      registry: github
+
+  publish:
+    needs: prepare
+    if: *authorized
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.2
+          package-manager-cache: false
+          registry-url: https://npm.pkg.github.com
+          scope: '@labtool-ai'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-candidate
+          path: candidate
+      - name: Check package visibility and linked repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          response="$RUNNER_TEMP/package.json"
+          status=$(curl --silent --show-error --output "$response" --write-out '%{http_code}' \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            "$GITHUB_API_URL/orgs/labtool-ai/packages/npm/motion")
+          case "$status" in
+            200) jq -e '.visibility == "private" and .repository.id == 1518953164' "$response" ;;
+            404) echo "No existing package visible to this repository." ;;
+            *) echo "::error::GitHub Packages lookup failed with HTTP $status"; exit 1 ;;
+          esac
+      - name: Publish the verified private package
+        working-directory: candidate
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+          CHANNEL: ${{ needs.prepare.outputs.channel }}
+          EXPECTED_SHA: ${{ needs.prepare.outputs.sha256 }}
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          package="labtool-ai-motion-${TAG#v}.tgz"
+          test -s "$package"
+          test "$(sha256sum "$package")" = "$EXPECTED_SHA  $package"
+          if [[ "$TAG" == *-* ]]; then
+            test "$CHANNEL" = beta
+          else
+            test "$CHANNEL" = latest
+          fi
+          tar -xOf "$package" package/package.json | jq -e --arg version "${TAG#v}" '
+            .name == "@labtool-ai/motion" and .version == $version and
+            .publishConfig.registry == "https://npm.pkg.github.com" and
+            .publishConfig.access == "restricted"'
+          npm publish "./$package" --ignore-scripts --access restricted \
+            --registry=https://npm.pkg.github.com --tag "$CHANNEL"
+          echo "Published @labtool-ai/motion@${TAG#v} to GitHub Packages with dist-tag $CHANNEL." >> "$GITHUB_STEP_SUMMARY"

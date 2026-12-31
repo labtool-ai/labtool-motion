@@ -60,6 +60,32 @@ test('only the registry manifest changes and prereleases cannot use latest', asy
   }
 })
 
+test('GitHub Packages uses the GitHub owner scope and leaves the npmjs.com candidate intact', async () => {
+  const [tag, archive, checksum] = await release('0.1.0-beta.1')
+  const gh = await npmCandidate(tag, archive, checksum, 'github')
+  assert.equal(gh.filename, 'labtool-ai-motion-0.1.0-beta.1.tgz')
+  assert.equal(gh.channel, 'beta')
+  const files = tar.extract()
+  files.end(gunzipSync(gh.bytes))
+  const contents = new Map()
+  for await (const entry of files) contents.set(entry.header.name, await buffer(entry))
+  for (const file of fixtures) assert.deepEqual(contents.get('package/' + file), Buffer.from(file))
+  const pkg = JSON.parse(contents.get('package/package.json'))
+  assert.equal(pkg.name, '@labtool-ai/motion')
+  assert.equal(pkg.version, '0.1.0-beta.1')
+  assert.equal(pkg.repository.url, 'git+https://github.com/labtool-ai/labtool-motion.git')
+  assert.deepEqual(pkg.publishConfig, { registry: 'https://npm.pkg.github.com', access: 'restricted' })
+  assert.equal(pkg.scripts, undefined)
+  assert.equal(pkg.private, undefined)
+
+  const original = await npmCandidate(tag, archive, checksum)
+  assert.deepEqual(await npmCandidate(tag, archive, checksum, 'npmjs'), original)
+  await assert.rejects(npmCandidate(tag, archive, checksum, 'other'), /Unknown package registry/)
+  await assert.rejects(npmCandidate(tag, archive, checksum.slice(1), 'github'), /checksum mismatch/)
+  const stable = await npmCandidate(...(await release('1.0.0')), 'github')
+  assert.equal(stable.channel, 'latest')
+})
+
 test('reject corrupt, incomplete or misdirected npm candidates before publication', async () => {
   const [tag, archive, checksum] = await release('1.0.0')
   await assert.rejects(npmCandidate(tag, archive, checksum.slice(1)), /checksum mismatch/)
