@@ -7,6 +7,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      release_tag:
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -34,11 +39,23 @@ jobs:
       - name: Check types, translations, build, licenses and tests
         run: npm test
       - name: Pack and install in a clean React project
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
         run: npm run pack:check
       - name: Upload the verified tarball
+        if: ${{ !inputs.release_tag }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           path: artifacts/npm/*.tgz
           archive: false
           if-no-files-found: error
+          retention-days: 14
+      - name: Pass verified files to the release job
+        if: inputs.release_tag
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-files
+          path: artifacts/release/
+          if-no-files-found: error
+          compression-level: 0
           retention-days: 14

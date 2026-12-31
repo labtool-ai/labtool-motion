@@ -72,6 +72,53 @@ The [GitHub Actions workflow](https://github.com/labtool-ai/labtool-motion/actio
 
 CI uses Node 24 and a read-only repository token. There are no publish credentials. The workflow uploads a verified `.tgz` with the tested commit in its filename for 14 days. For PRs this is the tested merge revision. Use a trusted `main` build for integration. The version inside the tarball stays at the version in `package.json`. The local equivalent writes to `artifacts/npm/`. Keep the tarball available to any app that references it as a file dependency.
 
-## Release boundary
+## GitHub Releases
 
-The manifest is private and the prepublish hook stops registry publication. Pushing source to GitHub does not publish a registry package or deploy the editor. Follow [the review checklist](THIRD_PARTY_AUDIT.md#before-making-public) separately before a public release.
+The [release workflow](https://github.com/labtool-ai/labtool-motion/actions/workflows/release.yml) runs on new version tags. A pull request, a merge to `main` or a manual CI run only produces a build. There is no npm publishing step.
+
+1. Set the same version in `package.json` and both root version fields in `package-lock.json`. Keep `private: true`.
+2. Add one English `## [X.Y.Z]` section to the [changelog](../CHANGELOG.md). The release body contains the text under this heading up to the next level-two heading. Use the full prerelease suffix when applicable.
+3. Run the checks below, review the generated files, and merge the version change through a pull request.
+
+```sh
+npm ci
+npm run lint
+npm test
+RELEASE_TAG=v0.1.0-beta.1 npm run pack:check
+cat artifacts/release/release-notes.md
+(cd artifacts/release && shasum -a 256 -c SHA256SUMS)
+```
+
+This rehearsal runs locally. It creates no Git refs or GitHub Releases. On Linux, use `sha256sum -c SHA256SUMS` if `shasum` is unavailable.
+
+When ready to distribute a version, choose the reviewed commit on `main`. The following commands **publish a GitHub Release** once the tag is pushed. Replace the example tag for future releases.
+
+```sh
+git fetch origin main
+git tag -a v0.1.0-beta.1 origin/main -m "LabTool Motion v0.1.0-beta.1"
+git push origin refs/tags/v0.1.0-beta.1
+```
+
+CI checks the tagged revision, matches the tag to the package, lockfile and changelog, and installs the tarball in a clean React project. A separate job with repository write access verifies the checksum and tag target, then attaches the tested `.tgz` and `SHA256SUMS` to the GitHub Release. Tags such as `v0.1.0-beta.1` produce prereleases and do not become Latest. A tag such as `v1.0.0` produces a regular release. Tag updates and deletions are ignored.
+
+If a run fails, inspect the workflow logs and check for an existing release or draft before retrying. Re-run a transient failure against the original tag. For changed code, use a new version. The workflow never overwrites existing release assets.
+
+## Manual npm publication
+
+**The confirmation in GitHub is final.** The [Publish to npm workflow](https://github.com/labtool-ai/labtool-motion/actions/workflows/npm-publish.yml) publishes directly to the public npm registry after verification. There is no second approval on npm. Tags, PRs, merges and GitHub Releases do not start this workflow.
+
+### One-time setup
+
+1. Confirm publishing rights for `@labtool/motion`, enable npm two-factor authentication and complete the [public release checklist](THIRD_PARTY_AUDIT.md#before-making-public).
+2. If the package has no settings page on npm, its owner must first establish it in a separately authorized step. This workflow cannot bootstrap a missing package or configure npm account permissions.
+3. When ready for the first authorized run, open **Settings → Trusted Publisher → GitHub Actions** for the npm package. Enter owner `labtool-ai`, repository `labtool-motion`, workflow file `npm-publish.yml` and leave the environment blank. Enable **npm publish** and leave separate dist-tag management disabled. A new publisher must complete its first successful publication within two days. See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
+4. Keep write access to workflow files and release assets restricted to trusted maintainers. The account check governs this workflow only. Review npm maintainer access and other publishing credentials separately.
+
+### Run a release
+
+1. Review the published GitHub Release and its assets. Prereleases use the `beta` dist-tag and stable releases use `latest`.
+2. As `josephxie1` (GitHub account ID `75593559`), open **Actions → Publish to npm → Run workflow** in `labtool-ai/labtool-motion`. Select `main`, enter the exact release tag and tick the public publication confirmation. **Run workflow** authorizes that version. Re-running an old attempt cannot reuse your confirmation.
+3. The read-only job checks the release checksum, package identity, repository and version. It removes the private flag, scripts and development dependencies only from a separate candidate. The source and GitHub tarball retain their publication guards.
+4. The publish job checks the candidate digest and channel, then uses short-lived OIDC credentials for `npm publish`. Inspect the run summary and npm version before starting a fresh run after any failure.
+
+For a local rehearsal after preparing the GitHub Release files, run `npm run npm:prepare -- v0.1.0-beta.1`. This only writes the candidate to `artifacts/npm-candidate/`. It makes no registry request.

@@ -28,6 +28,7 @@
   <a href="#motion-library">Motion&nbsp;library</a> ·
   <a href="#integration">Integration</a> ·
   <a href="#development">Development</a> ·
+  <a href="./CHANGELOG.md">Changelog</a> ·
   <a href="#licenses">Licenses</a>
 </p>
 
@@ -114,7 +115,7 @@ The editor fetches models and motion files as needed. A blank single-actor scene
 
 ### React
 
-The package has not been published to npm. For a React 18.3 or 19 app, download the `.tgz` from a successful [main branch build](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain) under **Artifacts**. Put it in your app directory as `labtool-motion.tgz` and run the following commands there.
+The package has not been published to npm. For a React 18.3 or 19 app, use the `.tgz` attached to a [GitHub Release](https://github.com/labtool-ai/labtool-motion/releases) when available. You can also download a snapshot from a successful [main branch build](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain) under **Artifacts**. Put the file in your app directory as `labtool-motion.tgz` and run the following commands there.
 
 ```sh
 npm install ./labtool-motion.tgz
