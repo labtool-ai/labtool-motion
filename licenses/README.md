@@ -1,6 +1,6 @@
 # Notices and rights inventory
 
-The [MIT license](../LICENSE) applies only to original project code. The following materials keep their own terms. Preserve this directory with redistributed editor builds. A [review with outstanding decisions](../docs/THIRD_PARTY_AUDIT.md) is included in the source tree.
+The [MIT license](../LICENSE) applies only to original project code. The following materials keep their own terms. Preserve this directory with redistributed editor builds. See the [third-party review](../docs/THIRD_PARTY_AUDIT.md) for the scope of each license and the redistribution checklist.
 
 | Material | License or record | Included material |
 | --- | --- | --- |

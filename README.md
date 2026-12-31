@@ -115,20 +115,20 @@ The editor fetches models and motion files as needed. A blank single-actor scene
 
 ### React
 
-**GitHub Packages.** Once the private beta is available, [configure access](./docs/INTEGRATION.md#github-packages) in your React app, then install the package and copy the editor files. Use `@labtool-ai/motion` as the import path in the example below.
-
-```sh
-npm install @labtool-ai/motion@beta
-node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
-```
-
-**Release or CI tarball.** These builds use `@labtool/motion`.
-
-The package has not been published to npm. For a React 18.3 or 19 app, use the `.tgz` attached to a [GitHub Release](https://github.com/labtool-ai/labtool-motion/releases) when available. You can also download a snapshot from a successful [main branch build](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain) under **Artifacts**. Put the file in your app directory as `labtool-motion.tgz` and run the following commands there.
+**Public download.** Get the `.tgz` and `SHA256SUMS` from [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases). Verify the checksum, rename the archive to `labtool-motion.tgz` and run the following commands in a React 18.3 or 19 project. This works without GitHub Packages access. The package has not been published to npmjs.com.
 
 ```sh
 npm install ./labtool-motion.tgz
 node -e "require('node:fs').cpSync('node_modules/@labtool/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+To test recent changes, download the tarball under **Artifacts** from a successful [main branch build](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain).
+
+**GitHub Packages.** If you have access to the private package, [configure access](./docs/INTEGRATION.md#github-packages) in your React app, then install the package and copy the editor files. Use `@labtool-ai/motion` as the import path in the example below.
+
+```sh
+npm install @labtool-ai/motion@beta
+node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
 ```
 
 To build from source instead, run the first command in `labtool-motion` and the remaining commands in the host. Replace `my-app` with your folder name.
@@ -207,11 +207,11 @@ Run `npm run build` again after editing the source, then refresh. The browser te
 
 ## Licenses
 
-The proposed license for the original code is [MIT](./LICENSE). Third-party code, fonts, models and motion files retain their own terms.
+The original code is licensed under [MIT](./LICENSE). Third-party code, fonts, models and motion files retain their own terms.
 
 - [100STYLE by Ian Mason](https://www.ianxmason.com/100style/) contributes 79 clips under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some source skeletons were converted by [codepawl](https://huggingface.co/datasets/codepawl/100style-glb).
 - [Quaternius Library 1](https://quaternius.com/packs/universalanimationlibrary.html) and [Library 2](https://quaternius.com/packs/universalanimationlibrary2.html) contribute 65 clips from the CC0 Standard releases.
 
-The clips were selected, trimmed, reoriented, looped or retimed and retargeted to the editor's rigs. Screenshots show the resulting adaptations. Before redistribution, review the [per-clip sources](./licenses/CLIPS.txt), [asset licenses](./licenses/README.md) and [outstanding release checks](./docs/THIRD_PARTY_AUDIT.md#before-making-public).
+The clips were selected, trimmed, reoriented, looped or retimed and retargeted to the editor's rigs. Screenshots show the resulting adaptations. Before redistribution, review the [per-clip sources](./licenses/CLIPS.txt), [asset licenses](./licenses/README.md) and [redistribution checklist](./docs/THIRD_PARTY_AUDIT.md#redistribution-checklist).
 
 <p align="center"><a href="./README.zh-CN.md">简体中文</a> · <a href="#readme-top">Back to top</a></p>
