@@ -1,0 +1,242 @@
+html[data-tour-step],
+html[data-tour-step] body {
+  overflow: hidden;
+}
+#appbar #projectMenuButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  flex: none;
+  margin-left: -6px;
+  height: 34px;
+}
+#projectMenuButton .expandMenu {
+  height: 13px;
+  width: 13px;
+  color: #6b6b6b;
+}
+#projectMenu {
+  position: fixed;
+  left: 12px;
+  top: calc(var(--top) - 5px);
+  width: 194px;
+  padding: 6px;
+}
+#projectMenu button {
+  font-size: 13px;
+  line-height: 20px;
+  padding: 9px 12px;
+}
+#projectMenu button:hover {
+  background: #f3f3f3;
+}
+html[data-tour-step='3'] #director {
+  display: block !important;
+}
+html[data-tour-step='3'] #cameraPanel {
+  display: block !important;
+}
+html[data-tour-step='3'] #camTab,
+html[data-tour-step='4'] #sceneTab {
+  color: #171717;
+  border-color: #171717;
+  font-weight: 500;
+}
+html[data-tour-step='3'] #sceneTab,
+html[data-tour-step='4'] #camTab {
+  color: #777;
+  border-color: transparent;
+  font-weight: 400;
+}
+html[data-tour-step='4'] #scenePanel {
+  display: flex !important;
+  flex-direction: column;
+}
+html[data-tour-step='3'] #scenePanel,
+html[data-tour-step='4'] :is(#director, #cameraPanel) {
+  display: none !important;
+}
+html[data-tour-step='4'] #outliner {
+  min-height: 100px;
+  max-height: 25vh;
+}
+html[data-tour-step='4'] #inspector {
+  display: flex !important;
+  flex-direction: column;
+}
+#introTour {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #151515;
+  overflow: hidden;
+  box-shadow: none;
+  border-radius: 0;
+}
+#introTour::backdrop {
+  background: transparent;
+}
+#introTour.noTarget {
+  background: rgb(0 0 0/0.6);
+}
+#introTour div {
+  margin: 0;
+  display: block;
+}
+#tourFocus,
+#tourCard,
+#tourArrow {
+  position: absolute;
+}
+#tourFocus {
+  box-sizing: border-box;
+  pointer-events: none;
+  border-radius: 11px;
+  box-shadow: 0 0 0 120vmax rgb(0 0 0/0.6);
+  border: 2px solid #04caf6;
+}
+#tourCard {
+  width: min(240px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 12px 16px 16px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 6px 24px #0002;
+  line-height: 20px;
+  text-align: left;
+  outline: 0;
+}
+#tourArrow {
+  width: 8.5px;
+  height: 8.5px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: white;
+  z-index: 1;
+  pointer-events: none;
+}
+#introTour .tourHead,
+#introTour .tourControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+}
+#tourTitle {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+}
+#tourText {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  line-break: strict;
+  text-wrap: pretty;
+  color: #181818;
+  margin: 4px 0 12px;
+}
+#tourCount {
+  margin-right: auto;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 18px;
+  color: #858585;
+  font-variant-numeric: tabular-nums;
+}
+#introTour button,
+#replayTour {
+  font: 500 12px/16px var(--ui-font);
+  flex: none;
+  border-radius: 8px;
+  padding: 0 8px;
+  height: 28px;
+  border: none;
+  cursor: pointer;
+}
+#introTour #tourNext,
+#replayTour {
+  background: #191919;
+  color: white;
+}
+#introTour #tourNext:hover,
+#replayTour:hover {
+  background: #373737;
+}
+#introTour #tourSkip {
+  background: none;
+  color: #797979;
+  font-weight: 400;
+  padding: 0 6px;
+  margin: -6px;
+}
+#introTour #tourPrev {
+  background: transparent;
+  color: #242424;
+  padding: 0 12px;
+}
+#introTour #tourPrev:hover,
+#introTour #tourSkip:hover {
+  background: #f1f1f1;
+  color: #171717;
+}
+#introTour button:focus-visible {
+  outline: 2px solid #888;
+  outline-offset: 2px;
+}
+#tourAnnouncement {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+#introTour [hidden] {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  #projectMenuButton strong {
+    display: none;
+  }
+  html[data-tour-step='3'] #director {
+    display: none !important;
+  }
+  html[data-tour-step='4'] #outliner {
+    min-height: 0;
+    max-height: 11vh;
+    overflow: hidden;
+  }
+  #introTour button {
+    min-height: 36px;
+  }
+  #introTour #tourSkip {
+    margin: -8px -6px;
+  }
+}
+@media (max-height: 620px) {
+  html[data-tour-step] #rail {
+    top: 45%;
+    max-height: 90%;
+    gap: 1px;
+    padding: 3px;
+  }
+  html[data-tour-step] #rail button {
+    height: 30px;
+    width: 30px;
+    padding: 5px;
+  }
+  html[data-tour-step='4'] #outliner {
+    display: none;
+  }
+}

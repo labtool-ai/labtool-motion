@@ -1,0 +1,160 @@
+# LabTool Motion
+
+**English** · [简体中文](./README.zh-CN.md)
+
+Plan a shot in 3D before you film or animate it. Place actors, draw their paths, frame the action with multiple cameras and export a silent MP4. LabTool Motion runs in the browser as a standalone editor, a React component or a plain HTML embed.
+
+[Quick start](#quick-start) · [First scene](#first-scene) · [Integration](#integration) · [Development](#development) · [Licenses](#licenses)
+
+![Two actors crossing paths in the 3D viewport, with a camera preview and separate action tracks](./docs/images/studio.png)
+
+## Quick start
+
+You need **Node.js 22 or newer**, **npm** and a browser with **WebGL 2**. For MP4 export, use a browser with H.264 encoding through WebCodecs. The project has been tested with Node.js 24 and desktop Chrome.
+
+```sh
+git clone https://github.com/labtool-ai/labtool-motion.git
+cd labtool-motion
+npm ci
+npm run dev
+```
+
+Open [the example launcher](http://127.0.0.1:4196/) after the build finishes. The server listens on your machine only. Keep the terminal open. Use HTTP so the browser can load ES modules and binary assets.
+
+| Local example | What to try |
+| --- | --- |
+| [English editor](http://127.0.0.1:4196/studio/index.html) | Pose one actor and create your first shot. |
+| [中文工作台](http://127.0.0.1:4196/studio/zh-CN.html) | Try the same tools in Simplified Chinese. |
+| [Two actors and guided tour](http://127.0.0.1:4196/studio/index.html?demo=crossing&tour=1) | Play a complete scene with two actors, two paths and a moving camera. |
+| [React host](http://127.0.0.1:4196/examples/react/) | Switch projects and languages, then save a JSON snapshot. |
+| [Plain HTML](http://127.0.0.1:4196/examples/vanilla/) | Try an iframe with no framework in the host page. |
+
+**Switch languages** using the links at the top of this README. In the standalone editor, open **LabTool Motion → 简体中文**. The editor reloads in the other language. Download any temporary stills first. In a React embed, the host controls the language through the `locale` prop.
+
+## First scene
+
+The [crossing example](./assets/crossing.json) is a useful starting point. Open the guided example above and press **Space** to see how the actors and camera move together.
+
+1. **Stage the actors.** Use **Add element** to add an actor, prop, light or set. Select an actor and drag a wrist or ankle to pose the limb. Adjust proportions or orientation in the sidebar.
+2. **Choose an action.** Select **Add action**, search for a movement, hover over a card to preview it and choose **Confirm**. Use **Draw path** to move a walking actor through the scene.
+3. **Frame a shot.** Pick a camera preset and click the subject in the scene. Click a camera thumbnail to enter or leave its view. Drag the focal-length ruler to reframe.
+4. **Build the sequence.** Drag a camera into **Preview** to add it to the cut. Selecting a camera alone leaves the cut unchanged. Add a camera move or draw a path, then scrub the shared timeline.
+5. **Export.** Choose **Export → Sequence MP4** for the full cut or **Camera move MP4** for a move between two views. You can also capture stills, an actor depth PNG or an actor GLB.
+
+## Motion library
+
+The picker combines **144 actions** from 100STYLE and the Quaternius Universal Animation Libraries. Search by name or narrow the results by action type. Both character rigs use the same source performances.
+
+![Action picker showing motion thumbnails, durations, search and a type filter](./docs/images/motion-picker.png)
+
+| Type | Clips | Examples |
+| --- | ---: | --- |
+| Movement | 34 | Walk backward, sidestep, run, turn |
+| Everyday | 26 | Sit down, stand up, wave, talk |
+| Emotion | 9 | Stagger, walk excitedly, shield the face |
+| Sports | 23 | Jump, roll forward, box, swim |
+| Interaction | 33 | Pick up an object, drive, lean on a rail |
+| Acting | 19 | Limp, fall, move like a robot |
+
+Actions and paths have independent tracks. A walk plays in place until you draw a path. Side steps and backward walks keep their orientation relative to the path. Place props, seats and platforms separately. Small amounts of foot sliding or clipping can occur, particularly when switching actions or changing body proportions.
+
+The editor fetches models and motion files as needed. A blank single-actor scene requests no action binaries. In the [startup measurement](./docs/ASSETS.md), it loaded about 3.32 MB of decoded resources. The full asset pack remains available for other scenes.
+
+## Controls
+
+| Input | Result |
+| --- | --- |
+| Left drag in Orbit mode, right drag, scroll | Orbit, pan, zoom |
+| `W A S D` and `Q E` | Move the view horizontally and vertically |
+| `F` / `O` | Focus or return / show the whole scene |
+| `C` | Enter or leave the selected camera |
+| `Space` | Play or pause while the timeline is open |
+| `←` / `→` | Step one frame on the timeline |
+| `I` | Insert a camera keyframe on the open timeline |
+| Drag a position or rotation field | Adjust the value. Hold Shift for larger steps or Alt for fine control. Click to type. |
+| `Esc` | Cancel the current interaction or leave the current view |
+
+## Integration
+
+### React
+
+The package has not been published to npm. Build it from this checkout. For a React 18.3 or 19 host next to the cloned repository, run the first command in `labtool-motion` and the remaining commands in the host. Replace `my-app` with your folder name.
+
+```sh
+npm run build
+cd ../my-app
+npm install ../labtool-motion
+node -e "require('node:fs').cpSync('../labtool-motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+Serve the whole `dist/studio/` directory on the **same origin** as the host. If your framework uses another static directory, adjust the copy destination and `editorBase` together.
+
+```tsx
+import { LabToolMotion } from '@labtool/motion'
+
+export function ShotEditor() {
+  return (
+    <LabToolMotion
+      projectId="shot-001"
+      editorBase="/labtool-motion/"
+      locale="en"
+      style={{ height: '85dvh' }}
+      onError={(error) => console.error(error.message)}
+    />
+  )
+}
+```
+
+Use `initialScene` to seed a new project, `onChange` for snapshots and `onExport` to handle exported files. The [React example](./examples/react/index.tsx) shows project switching and `getScene()`. See the [component API and scene format](./docs/INTEGRATION.md) for the full contract.
+
+### Plain HTML
+
+Serve the same studio directory and embed a page directly. The [HTML example](./examples/vanilla/index.html) uses this approach.
+
+```html
+<iframe
+  title="LabTool Motion"
+  src="/labtool-motion/index.html?demo=crossing&amp;project=my-shot"
+  style="width:100%;height:85dvh;border:0"
+></iframe>
+```
+
+## Storage and privacy
+
+- Saved state is scoped to the browser, origin and project ID. Use a fresh `projectId` for each project. Existing browser data takes precedence over matching fields in `initialScene`.
+- Stills, imported GLBs, panoramas and undo history are session-only. Save important files separately. Only load trusted snapshots and editor files.
+- Video input is off by default. Set `videoInput={true}` in React or append `?video=1` to a standalone editor URL. The first analysis downloads MediaPipe code and a pose model. Processing runs in the browser and the resulting joint samples become project data. See [security and privacy](./SECURITY.md).
+
+## Development
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Build once and start the local server |
+| `npm run build` | Rebuild the studio, React package, types and examples |
+| `npm start` | Serve the current build |
+| `npm test` | Check types, translations, build output, licenses, assets and tests |
+| `npm run test:browser` | Exercise the editor, exports and embedding in installed Chrome or Chromium |
+
+Run `npm run build` again after editing the source, then refresh. The browser tests require a build. Set `CHROME_PATH` if the browser is installed outside the default locations.
+
+### Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Port 4196 is busy | Set `PORT` before starting the server and use that port in the example URLs. |
+| Empty editor or missing model | Verify WebGL 2, the same-origin asset path and the server's MIME types. A missing binary may be returning the host's HTML fallback. |
+| Empty video preview | Drag a camera into the preview area to create the first shot. |
+| MP4 export is unavailable | Check H.264 WebCodecs support and use a loopback address or HTTPS. |
+
+[Developer guide](./docs/DEVELOPMENT.md) · [Asset formats](./docs/ASSETS.md) · [Contributing](./CONTRIBUTING.md) · [Reporting a security issue](./SECURITY.md#reporting)
+
+## Licenses
+
+The proposed license for the original code is [MIT](./LICENSE). Third-party code, fonts, models and motion files retain their own terms.
+
+- [100STYLE by Ian Mason](https://www.ianxmason.com/100style/) contributes 79 clips under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Some source skeletons were converted by [codepawl](https://huggingface.co/datasets/codepawl/100style-glb).
+- [Quaternius Library 1](https://quaternius.com/packs/universalanimationlibrary.html) and [Library 2](https://quaternius.com/packs/universalanimationlibrary2.html) contribute 65 clips from the CC0 Standard releases.
+
+The clips were selected, trimmed, reoriented, looped or retimed and retargeted to the editor's rigs. Screenshots show the resulting adaptations. Before redistribution, review the [per-clip sources](./licenses/CLIPS.txt), [asset licenses](./licenses/README.md) and [outstanding release checks](./docs/THIRD_PARTY_AUDIT.md#before-making-public).
+
+[简体中文](./README.zh-CN.md) · [Back to top](#labtool-motion)

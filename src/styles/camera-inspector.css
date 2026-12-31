@@ -1,0 +1,586 @@
+/* The preview follows the cut. The inspector follows the selection. */
+body:has(#cut:not([hidden])) #director {
+  display: block;
+}
+#director {
+  flex: none;
+  padding: 10px 12px 12px;
+  background: #fff;
+}
+#director .previewHeader {
+  margin: 0;
+  gap: 4px;
+}
+#director #previewActions {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  gap: 2px;
+}
+#director #previewActions button,
+#director #collapseMonitor {
+  width: 27px;
+  height: 28px;
+  padding: 5px;
+  flex: none;
+  font-size: 0;
+  gap: 0;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #585858;
+}
+#director #previewActions button:hover,
+#director #collapseMonitor:hover {
+  background: #ededed;
+  color: #191919;
+}
+#director #previewActions .li,
+#director #collapseMonitor .li {
+  width: 16px;
+  height: 16px;
+}
+#director .previewHeader strong {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#director .previewHeader .choice {
+  max-width: 85px;
+  height: 28px;
+  font-size: 11px;
+  padding: 4px 6px;
+  gap: 3px;
+}
+#director #collapseMonitor {
+  font-size: 16px;
+  line-height: 1;
+}
+#director:has(#monitor.empty) .choiceSlot,
+#director.compact .choiceSlot {
+  display: none;
+}
+#director.compact #monitor {
+  display: none;
+}
+#monitor {
+  margin: 10px 0 0;
+  background: #f5f5f5;
+  border-radius: 12px;
+}
+#monitor.empty {
+  height: 112px;
+  background: #fcfcfc;
+}
+#monitor.empty #feed {
+  display: none;
+}
+#monitor canvas {
+  height: clamp(110px, 17vh, 184px);
+}
+#monitor #dropText {
+  border-color: #cfcfcf;
+  gap: 9px;
+  background: #fafafa;
+  color: #747474;
+  font-size: 12px;
+  line-height: 18px;
+}
+#dropText p {
+  margin: 0;
+}
+#dropText section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#dropText #dropAdd {
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  background: white;
+  color: #222;
+  font-size: 12px;
+  line-height: 16px;
+  border-radius: 8px;
+}
+#dropText #dropAdd:hover,
+#dropText #dropAdd:focus-visible {
+  border-color: #666;
+  background: #ededed;
+}
+#monitor.dragOver {
+  outline: 2px solid #303030;
+  outline-offset: -2px;
+}
+#monitor.dragOver * {
+  pointer-events: none;
+}
+#monitor.dragOver #dropText {
+  background: #ececec;
+  color: #222;
+}
+#shotMenu {
+  min-width: 186px;
+  max-width: min(292px, 90vw);
+  max-height: 50vh;
+  overflow: auto;
+  z-index: 110;
+}
+#shotMenu strong {
+  display: block;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #777;
+}
+#shotMenu button {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#shotMenu button:hover,
+#shotMenu button:focus-visible {
+  background: #f1f1f1;
+}
+#motionScope {
+  display: block;
+  font-size: 12px;
+  line-height: 18px;
+  color: #666;
+  margin: 0 0 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#movie {
+  margin-top: 16px;
+  border-top: 1px solid #eee;
+  padding: 10px 0 4px;
+}
+#movie summary {
+  font-size: 13px;
+  line-height: 28px;
+  font-weight: 500;
+  cursor: pointer;
+}
+#movie summary:hover {
+  color: #000;
+}
+#panel #moves .tile span {
+  font-size: clamp(11px, 2.9vw, 12px);
+}
+#cameraDock #previewLens {
+  background: #191919;
+  color: #fff;
+  padding: 7px 12px;
+}
+#cameraDock #previewLens:hover {
+  background: #393939;
+}
+#cameraDock {
+  max-width: 96%;
+  overflow: auto;
+}
+@media (max-width: 760px) {
+  #cameraDock #previewLens {
+    padding: 7px;
+  }
+}
+#cameraPanel {
+  padding: 12px;
+  min-height: 0;
+  flex: 1 1 150px;
+}
+#cameraPanel #shotList {
+  gap: 12px 10px;
+}
+#cameraPanel #shotList .shot {
+  padding: 0;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+}
+#shotList .shot.selected > button {
+  outline: 2px solid #252525;
+  outline-offset: -2px;
+}
+#shotList .shot > button {
+  display: block;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#shotList .shot > button canvas {
+  display: block;
+  border-radius: 10px;
+}
+#shotList .shot > button:after {
+  content: attr(data-hint);
+  background: #0007;
+  color: white;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.14s;
+}
+#shotList .shot > button:is(:hover, :focus-visible):after {
+  opacity: 1;
+}
+#shotList .shot.live:after {
+  left: 6px;
+  top: 6px;
+}
+#cameraPanel #shotList .shot .dline {
+  margin: 4px 1px 0;
+  gap: 1px;
+}
+#cameraPanel #shotList .shot .dline button {
+  width: 23px;
+  height: 24px;
+  padding: 4px;
+  color: #626262;
+  display: flex;
+  justify-content: center;
+}
+#shotList .shot .dline span {
+  cursor: pointer;
+  line-height: 24px;
+  padding: 0 3px;
+}
+#shotList .shot .dline span:hover {
+  background: #ededed;
+  border-radius: 5px;
+}
+#cameraPanel .shotTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+}
+#cameraPanel .shotTools button {
+  margin: 0;
+  padding: 6px 8px;
+  min-height: 30px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+#cameraPanel #subjects:empty {
+  display: none;
+}
+#cameraPanel #subjects {
+  margin: 10px 0 0;
+}
+#cameraPanel:has(.shot) #subjects {
+  display: none;
+}
+#cameraPanel .shotTools #play {
+  width: 100%;
+  flex: 1 1 100%;
+}
+aside:has(#lens:not([hidden])) #cameraPanel .shotTools {
+  display: none;
+}
+aside:has(#lens:not([hidden])) :is(#inspector, #export) {
+  display: none;
+}
+aside:has(#lens:not([hidden])) #scenePanel {
+  min-height: 0;
+  overflow: auto;
+}
+aside:has(#lens:not([hidden])) #outliner {
+  max-height: 100%;
+  min-height: 0;
+  flex: 1 1 auto !important;
+}
+#lens {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 0 1 var(--drawerSize, 424px);
+  max-height: calc(100% - 228px);
+  margin: 0 5px;
+  padding: 0;
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-bottom: 0;
+  border-radius: 17px 17px 0 0;
+  box-shadow: 0 -3px 13px #00000005;
+}
+#lens.minimized {
+  flex: 0 0 52px;
+}
+#lensGrip {
+  height: 16px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: ns-resize;
+  touch-action: none;
+}
+#lensGrip:after {
+  content: '';
+  width: 36px;
+  height: 3px;
+  border-radius: 4px;
+  background: #d3d3d3;
+}
+#lensGrip:hover:after,
+#lensGrip:focus-visible:after {
+  background: #777;
+}
+#lens .lensTitle {
+  padding: 0 12px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#lens .lensTitle strong {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+#lens .lensTitle strong svg {
+  width: 16px;
+}
+#lensBody {
+  padding: 0 13px 14px;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#lens #lensBody > label,
+#lens .fieldHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 400 12px/18px var(--ui-font);
+  margin: 12px 0 6px;
+  color: #676767;
+}
+#lens #lensBody > label:first-child {
+  margin-top: 4px;
+}
+#lens #lensBody input:not([type='checkbox']),
+#lens .choiceSlot,
+#lens .choice {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  line-height: 18px;
+  font-size: 13px;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+#lens #lensName,
+#lens .choice,
+#lens .axisField {
+  background: #f4f4f4;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  height: 32px;
+  max-height: none;
+}
+#lens #lensName:is(:hover, :focus),
+#lens .axisField:is(:hover, :focus-within),
+#lens .choice:hover {
+  border-color: #c2c2c2;
+}
+#lens .axisField {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  padding: 0 7px;
+  color: #888;
+}
+#lens #lensBody .axisField input {
+  border: none;
+  background: none;
+  text-align: right;
+  margin: 0;
+  padding: 0;
+  outline: none;
+}
+#lens .fieldHeading button,
+#lens .lensTitle button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  padding: 4px;
+  border-radius: 8px;
+  color: #555;
+}
+#lens .fieldHeading button:hover,
+#lens .lensTitle button:hover {
+  background: #eee;
+}
+#lens .fieldHeading button svg {
+  width: 14px;
+  height: 14px;
+}
+#lens #followField {
+  justify-content: flex-start;
+  gap: 8px;
+}
+#lensBody hr {
+  border: 0;
+  border-top: 1px solid #eee;
+  margin: 16px 0 6px;
+}
+.scrubField,
+.scrubField input:not(:focus) {
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+.scrubField input:focus {
+  cursor: text;
+  user-select: text;
+}
+.axes .scrubField input {
+  width: 100%;
+  text-align: right;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+.axes .scrubField {
+  flex: 1;
+}
+.axes .scrubField:is(:hover, :focus-within),
+#lens .axisField:hover {
+  border-color: #c2c2c2;
+  background: #eee;
+  color: #333;
+}
+#lens .axisField.scrubbing,
+.axes .scrubField.scrubbing {
+  background: #e6e6e6;
+  border-color: #888;
+  color: #171717;
+}
+body.scrubbingNumber,
+body.scrubbingNumber * {
+  cursor: ew-resize !important;
+  user-select: none !important;
+}
+.focalRuler {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  border: 1px solid #e4e4e4;
+  border-radius: 9px;
+  height: 34px;
+  overflow: hidden;
+  background: #f6f6f6;
+  color: #858585;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.focalRuler:before {
+  content: '';
+  position: absolute;
+  inset: 14px 0;
+  background: repeating-linear-gradient(90deg, #bbb 0 1px, transparent 1px 5px);
+  background-position: var(--shift, 0px) 0;
+  pointer-events: none;
+}
+.focalRuler [data-offset] {
+  position: relative;
+  background: #f6f6f6;
+  padding: 0 5px;
+  width: 54px;
+  text-align: center;
+}
+.focalRuler [data-offset='0'] {
+  color: #151515;
+  font-weight: 500;
+}
+.focalRuler input,
+#lens #lensBody .focalRuler input {
+  position: absolute;
+  inset: 0;
+  cursor: ew-resize;
+  opacity: 0;
+  height: 100%;
+  margin: 0;
+  touch-action: none;
+}
+.focalRuler:focus-within,
+.focalRuler:hover {
+  border-color: #888;
+}
+#liveBar .focalRuler {
+  width: 192px;
+}
+main:has(#cut:not([hidden])) #dock,
+main:has(#cut:not([hidden])) #liveBar,
+main:has(#cut:not([hidden])) #cameraDock {
+  bottom: calc(var(--tl) + 22px);
+}
+#cameraDock button {
+  white-space: nowrap;
+}
+#cameraDock #addLensMotion {
+  font-size: 13px;
+}
+#lens.minimized #foldLens {
+  transform: rotate(180deg);
+}
+#lens .lensTitle button {
+  background: transparent;
+}
+#lens .lensTitle button:hover {
+  background: #eee;
+}
+@media (max-width: 760px) {
+  #cameraDock #addLensMotion {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  #cameraPanel {
+    flex: none;
+    overflow: visible;
+  }
+  #lens {
+    flex: none;
+    max-height: none;
+  }
+  #lensBody {
+    max-height: calc(var(--drawerSize, 439px) - 49px);
+  }
+  #liveBar {
+    max-width: 96%;
+    overflow: auto;
+    gap: 4px;
+  }
+  #liveBar .focalRuler {
+    min-width: 84px;
+  }
+  #liveBar .focalRuler span,
+  #liveTitle {
+    display: none;
+  }
+  #liveBar button {
+    white-space: nowrap;
+    padding: 6px;
+  }
+  #liveBar .choiceSlot {
+    max-width: 80px;
+  }
+  aside:has(#lens:not([hidden])) #outliner {
+    max-height: 170px;
+  }
+}

@@ -1,0 +1,108 @@
+<!doctype html><html lang="{{lang}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>LabTool Motion</title><link rel="stylesheet" href="./studio.css"></head>
+<body class="loading"><section id="boot" role="status">{{loadingEditor}}</section><nav id="appbar">
+<section class="identity"><button id="projectMenuButton" aria-label="{{projectMenu}}" aria-controls="projectMenu" aria-expanded="false"><strong>LabTool Motion</strong><svg class="expandMenu" width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i></i><input id="project" aria-label="{{projectName}}" maxlength="40" value="{{untitledStoryboard}}"><select id="formatTop" aria-label="{{projectAspectRatio}}"></select></section>
+<section id="modes"><button id="orbitMode" class="chosen" title="{{leftDragToOrbit}}" data-icon="Orbit01">{{orbitTool}}</button><button id="panMode" title="{{leftDragToPan}}" data-icon="HandGrab">{{pan}}</button><button id="focusMode" data-icon="CenterFocus" title="{{focusSelectionF}}">{{focus}}</button><button id="keyboard" title="{{shortcuts}}" data-icon="Keyboard"></button></section>
+<section id="appActions"><button id="undo" data-icon="Undo02" title="{{undoActorPose}}"></button><button id="photos" data-icon="Image02" title="{{stills}}">{{stills}}</button><button id="output" data-icon="Download02">{{export}}</button><button id="sidebar" data-icon="PanelRight" title="{{hideSidebar}}"></button></section>
+</nav>
+<section id="projectMenu" hidden class="fly" aria-label="{{projectMenu}}">
+<button id="language" type="button" aria-label="{{language}}"></button><a class="creditsLink" href="./THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener">{{sequenceSource}}</a><button id="menuKeys" data-icon="Keyboard">{{shortcuts}}</button><hr>
+<button id="menuReplay" data-icon="HelpCircle">{{replayTour}}</button></section>
+<section id="outputMenu" hidden class="fly"><button data-icon="Camera01" id="snapView">{{captureStill}}</button><button data-icon="Video01" id="movieOutput">{{cameraMoveMP4}}</button><button data-icon="Timeline" id="editOutput">{{sequenceMP4}}</button><hr><button data-icon="Image01" id="depthOut">{{actorDepthPNG}}</button><button data-icon="Cube" id="modelOut">{{actorGLB}}</button></section>
+<dialog id="library"><section class="dialogtop"><b>{{stills}}</b><button title="{{close}}" data-icon="Cancel01"></button></section><small>{{stillsAreTemporaryDownloadThemBefore}}</small><section id="gallery"></section><button id="snapAgain" data-icon="Camera01">{{captureStill}}</button></dialog>
+<dialog id="shortcuts"><section class="dialogtop"><b>{{shortcuts}}</b><button title="{{close}}" data-icon="Cancel01"></button></section><section id="keyGrid"></section><button id="replayTour">{{replayTheTour}}</button></dialog>
+
+<main><section id="picker" hidden><span id="hint"></span><button id="cancelPick">{{cancel}}</button><button id="confirm" class="active">{{addShot}}</button></section><div id="stage"></div><section id="pathTools" hidden><span id="routeName"></span><button data-pathmode="pencil">{{pencil}}</button><button data-pathmode="pen">{{pen}}</button><button data-pathmode="adjust">{{adjust}}</button><button id="pathUndo" title="{{undo}}">↶</button><button id="pathRedo" title="{{redo}}">↷</button><button id="pointRemove">{{deletePoint}}</button><section id="handlesUI"><span id="pointName"></span><button data-curve="symmetric">{{mirror}}</button><button data-curve="free">{{free}}</button><button data-curve="corner">{{corner}}</button><label id="verticalTools">{{heightM}}<input type="number" id="pointHeight" step=".05" min=".01"></label><small>{{vToSwitchAltToSplit}}</small></section><button id="pathCancel">{{cancel}}</button><button class="active" id="pathDone">{{done}}</button></section><nav id="rail">
+<button id="newActor" title="{{addElement}}" data-icon="Add01"></button>
+<button id="camera" title="{{addCamera}}" data-icon="Video01"></button>
+<button id="openTracks" title="{{actionsAndShots}}" data-icon="Timeline"></button>
+<hr>
+<button id="rig" title="{{skeleton}}" data-icon="User"></button>
+<button id="showGrid" title="{{gridAndGuides}}" data-icon="Grid"></button>
+<button id="guide" title="{{quickTour}}" data-icon="HelpCircle"></button>
+</nav>
+<section class="fly" id="viewOptions" hidden><strong>{{display}}</strong><label>{{floorGrid}}<input type="checkbox" id="gridCheck" checked></label><label>{{actorNames}}<input type="checkbox" id="nameCheck" checked></label><label>{{cameraGuides}}<input type="checkbox" id="frustumCheck" checked></label><label>{{ambientLight}}<input type="range" id="exposure" value="100" min="45" max="150"></label><label>{{background}}<input type="color" id="skyColor" value="#f6f6f6"></label><button id="defaultScene">{{restoreDefaults}}</button></section>
+<section id="viewCorner"><svg id="axisMap" viewBox="-45 -45 90 90"></svg><button id="resetView" data-icon="Refresh" title="{{resetViewO}}">{{resetView}}</button></section>
+<section id="viewLabel"><span id="viewTitle">{{sceneView}}</span><i></i><span id="lensMm"></span></section>
+<section id="dock">
+<button id="editBody" data-icon="SlidersHorizontal">{{edit}}</button>
+<button id="actorMoves" data-icon="Motion01">{{addAction}}</button>
+<button id="trace" data-icon="Path">{{drawPath}}</button><i></i>
+<button id="dockCopy" title="{{duplicateActor}}" data-icon="Copy01"></button><button id="fit" title="{{focusActor}}" data-icon="CenterFocus"></button><button id="saveActor" title="{{saveActorAsGLB}}" data-icon="Download02"></button><button id="dockDelete" title="{{deleteActor}}" data-icon="Delete02"></button>
+</section>
+<section id="cameraDock" hidden><button id="editLens" data-icon="SlidersHorizontal">{{edit}}</button><button id="addLensMotion" data-icon="Video01">{{addMove}}</button><button id="drawLensMotion" data-icon="Path">{{drawMove}}</button><button id="previewLens" data-icon="Play" hidden>{{previewMove}}</button><i></i><button id="copyLens" data-icon="Copy01" title="{{duplicateCamera}}"></button><button id="findLens" data-icon="CenterFocus" title="{{locate}}"></button><button id="delLens" data-icon="Delete02" title="{{deleteCamera}}"></button></section>
+<section id="hintToast" hidden></section><section id="resizeSide" role="separator" title="{{resizeSidebar}}"></section>
+<section id="panel" hidden><nav><button class="active" id="fixed">{{camera}}</button><button id="motion">{{moves}}</button><button id="close" aria-label="{{close}}">×</button></nav><div id="scroll"><div id="views"></div><div id="saved"></div><small id="motionScope" hidden></small><div id="moves" hidden></div>
+<details id="movie" hidden><summary>{{customMoveAndExport}}</summary>
+<section class="ends"><label>{{startCamera}}<select id="startShot"></select></label><button id="setStart">{{useCurrentView}}</button></section>
+<section class="ends"><label>{{endCamera}}<select id="endShot"></select></label><button id="setEnd">{{useCurrentView}}</button></section>
+<label>{{duration}} <output id="secs">{{value4S}}</output><input id="duration" type="range" min="1" max="15" value="4" step=".5"></label>
+<section class="formats"><select id="ratio" aria-label="{{videoAspectRatio}}"><option value="1280,720">{{landscape169}}</option><option value="720,1280">{{portrait916}}</option><option value="1080,1080">{{square11}}</option><option value="auto">{{viewportRatio}}</option></select><button id="swap">{{swapViews}}</button></section>
+<div><button id="preview">{{preview}}</button><button id="mp4" class="active">{{exportMP4}}</button></div>
+<small id="spec"></small>
+</details>
+<small id="status"></small></div></section>
+<section id="liveBar" hidden><b id="liveTitle"></b><select id="liveSwitch" aria-label="{{switchCamera}}"></select><section class="focalRuler" title="{{dragOrScrollToAdjustFocal}}"><span data-offset="-3"></span><output id="liveFocalValue" data-offset="0"></output><span data-offset="3"></span><input id="liveFocal" aria-label="{{focalLength}}" type="range" min="10" max="300" step="1"></section><button id="applyLive">{{saveChanges}}</button><button id="leave">{{exitCamera}}</button></section>
+<section id="cut" hidden>
+<section id="grip" title="{{resizeTimeline}}"></section>
+<section id="transport">
+<section><button id="autoKey" title="{{autoKeyframe}}">◆</button><button id="onlyUsed" title="{{hideEmptyTracks}}">◉</button><output id="clock">0.00</output><span>/</span><input id="totalTime" type="number" min=".5" step=".1" title="{{totalDurationAtLeastTheLength}}"><span>{{secondsSuffix}}</span></section>
+<section><button id="loop" title="{{loopPlayback}}">↻</button><button id="restoreTime" title="{{goToStart}}">⏮</button><button id="cutPlay">{{play}}</button><select id="speed" aria-label="{{playbackSpeed}}"><option>0.25x</option><option>0.5x</option><option>0.75x</option><option selected>1x</option><option>1.25x</option><option>1.5x</option><option>2x</option></select></section>
+<section><select id="fps" title="{{keyframeSnapping}}"><option>25 fps</option><option selected>30 fps</option><option>60 fps</option></select><input id="zoomTime" type="range" min="1" max="6" step=".25" value="1" aria-label="{{timelineZoom}}"><button id="cutExport">{{exportMP4}}</button><button id="hideCut" title="{{hideTimeline}}">×</button></section>
+</section>
+<section id="trackViewport"><section id="trackSheet">
+<section id="timeHeader"><b>{{tracks}}</b><section id="ruler"></section></section>
+<section id="playhead"></section>
+<section id="lanes"></section></section></section>
+<section id="trackStatus"><span id="total"></span><span id="frameTip">{{clickToEditDragEdgesTo}}</span></section>
+</section>
+</main>
+<aside><section id="director" aria-label="{{videoPreview}}">
+<section class="dline previewHeader"><strong>{{videoPreview}}</strong><select id="outputRatio" aria-label="{{previewRatio}}"></select>
+<section id="previewActions"><button id="saveView" title="{{saveViewAsCamera}}"></button><button id="still" title="{{captureStill}}"></button><button id="timeline" title="{{toggleTimeline}}"></button></section>
+<button id="collapseMonitor" aria-label="{{hidePreview}}" aria-expanded="true">⌃</button></section>
+<section id="monitor" class="empty"><section id="dropText"><p>{{addACameraToPreviewThe}}</p><section><button id="dropAdd" aria-haspopup="menu">{{addCameraLabel}}</button>{{orDragOneHere}}</section></section>
+<canvas id="feed"></canvas><span id="liveName" hidden></span><button id="large" hidden>{{expand}}</button></section>
+</section>
+<nav id="tabs"><button id="camTab"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="M15 10L22 6V18L15 14Z"/></svg>{{camera}}</button><button id="sceneTab" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>{{scene}}</button></nav>
+<section id="scenePanel">
+<section id="outliner"><div id="actorBar"><strong id="count"></strong><button id="allActors">{{overview}}</button><button id="addActor" class="active">{{addActor}}</button></div><section id="actors"></section><section id="propsList"></section><small id="sceneWarning" hidden>{{browserStorageUnavailableChangesLastOnly}}</small></section>
+<section id="propSettings" hidden></section><section id="inspector">
+<section id="split" role="separator" aria-label="{{resizeActorSettings}}" tabindex="0"></section><section class="bar" id="actorHeading"><strong>{{actorSettings}}</strong><button id="duplicateActor">{{duplicate}}</button><button id="removeActor">{{deleteLabel}}</button><button id="reset" title="{{resetPoseAndBody}}">{{reset}}</button><button id="fold" aria-label="{{collapseActorSettings}}" aria-expanded="true">⌄</button></section>
+<section id="props">
+<label class="field">{{name}}<input id="actorName" maxlength="30" autocomplete="off"></label>
+<span class="caption">{{color}}</span><section id="palette"></section>
+<section class="pair"><button id="female">{{femaleLabel}}</button><button id="male">{{maleLabel}}</button></section>
+<section class="pair" id="figureModes" aria-label="{{femaleModel}}"><button id="artFigure">{{studyFigure}}</button><button id="standardFigure">{{standard}}</button></section>
+<h3>{{pose}}</h3><div id="poses"></div>
+<details><summary>{{joints}}</summary><article></article></details>
+<details><summary>{{body}}</summary><section id="shape"></section></details>
+<h3>{{positionLabel}} <button id="origin">{{resetLabel}}</button></h3>
+<section class="axes"></section>
+<label>{{heading}}<output id="yawLabel"></output><input id="yaw" type="range" min="-180" max="180"></label>
+<label>{{scale}}<output id="sizeLabel"></output><input id="size" type="range" min="50" max="150"></label>
+<small>{{positionsAreInMetersYIs}}</small>
+</section></section></section>
+<section id="cameraPanel" hidden>
+<section id="shotList"></section>
+<section id="subjects" class="pair"></section>
+<section class="shotTools"><button id="subject">{{chooseSubject}}</button><button id="openViews">{{cameraPresets}}</button><button id="play">{{cameraMoveAndMP4}}</button></section>
+</section>
+<section id="lens" hidden aria-label="{{cameraSettings}}">
+<section id="lensGrip" role="separator" aria-orientation="horizontal" aria-label="{{resizeCameraSettings}}" tabindex="0"></section>
+<section class="lensTitle"><strong>{{cameraSettings}}</strong><button id="foldLens" aria-expanded="true" aria-controls="lensBody" aria-label="{{toggleCameraSettings}}">⌄</button></section>
+<section id="lensBody">
+<label for="lensName">{{name}}</label><input id="lensName" aria-label="{{cameraName}}" maxlength="28">
+<label for="focal">{{focalLength}}</label><section class="focalRuler" title="{{dragOrScrollToAdjustFocal}}"><span data-offset="-3"></span><output id="focalValue" data-offset="0"></output><span data-offset="3"></span><input id="focal" aria-label="{{focalLength}}" type="range" min="10" max="300" step="1"></section>
+<label for="aim">{{lookAt}}</label><select aria-label="{{lookAt}}" id="aim"></select>
+<label id="followField"><input id="follow" type="checkbox">{{followActorPosition}}</label>
+<hr>
+<section class="fieldHeading">{{positionLabel}}<button id="resetPosition" data-icon="Refresh" title="{{resetPosition}}"></button></section><section id="camXYZ"></section>
+<section class="fieldHeading">{{rotation}}<button id="resetAngles" data-icon="Refresh" title="{{resetRotation}}"></button></section><section id="camAngles"></section>
+</section></section>
+<div id="export"><button id="save">{{exportGLB}}</button><button id="depth">{{depthPNG}}</button></div>
+</aside>
+
+<dialog id="screen" aria-label="{{cameraPreview}}"><section id="film"></section><progress id="progress" max="1" value="0"></progress><div><span id="time"></span><button id="replay">{{replay}}</button><button id="download" class="active">{{exportMP4}}</button><button id="exit">{{close}}</button></div></dialog>
+<dialog id="removeDialog"><p id="confirmName"></p><div><button id="cancelRemove">{{cancel}}</button><button id="yesRemove" class="active">{{deleteActor}}</button></div></dialog><section id="shotMenu" aria-label="{{cameraMenu}}" hidden></section>
+
+<script type="module" src="./modules/start.js"></script></body></html>

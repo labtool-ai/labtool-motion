@@ -1,0 +1,144 @@
+行走	walk	100style	Neutral_FW.bvh [515–677]
+跑步	run	100style	Neutral_FR.bvh [501–548]
+转身	turn	100style	Neutral_FW.bvh [397–457]
+自然站立	wait	100style	Neutral_ID.bvh [824–1034]
+挥手	wave	100style	Waving_ID.bvh [537–780]
+昂首走	proud	100style	Proud_FW.bvh [680–755]
+台步	strut	100style	Strutting_FW.bvh [7451–7525]
+生气快走	angry	100style	Angry_FW.bvh [3779–3830]
+低头慢走	depressed	100style	Depressed_FW.bvh [8081–8166]
+抱臂走	armsFolded	100style	ArmsFolded_FW.bvh [656–738]
+插兜走	pockets	100style	HandsInPockets_FW.bvh [638–717]
+行军	march	100style	March_FW.bvh [812–874]
+高抬腿走	highKnees	100style	HighKnees_FW.bvh [659–748]
+踮脚走	tiptoe	100style	Tiptoe_FW.bvh [653–725]
+僵尸走	zombie	100style	Zombie_FW.bvh [9185–9270]
+宽站姿待机	ready	quaternius	UAL1 Idle_Loop
+坐下	sit	quaternius	UAL1 Sitting_Enter + Sitting_Idle_Loop + Sitting_Idle_Loop
+从座位起身	standUp	quaternius	UAL1 Sitting_Exit
+坐姿等待	sitIdle	quaternius	UAL1 Sitting_Idle_Loop
+站立交谈	talk	quaternius	UAL1 Idle_Talking_Loop
+坐着交谈	sitTalk	quaternius	UAL1 Sitting_Talking_Loop
+接听手机	phone	quaternius	UAL2 Idle_TalkingPhone_Loop
+抱臂站立	fold	quaternius	UAL2 Idle_FoldArms_Loop
+竖拇指	yes	quaternius	UAL2 Yes
+摇头	no	quaternius	UAL2 Idle_No_Loop
+收腿跳	jump	quaternius	UAL2 NinjaJump_Start + NinjaJump_Land
+拳击	box	quaternius	UAL1 Punch_Enter + Punch_Jab + Punch_Cross + Punch_Jab + Punch_Cross
+跳舞	dance	quaternius	UAL1 Dance_Loop
+过肩投掷	throw	quaternius	UAL2 OverhandThrow
+刺拳	jab	quaternius	UAL1 Punch_Jab
+直拳	cross	quaternius	UAL1 Punch_Cross
+胸部受击	hitChest	quaternius	UAL1 Hit_Chest
+头部受击	hitHead	quaternius	UAL1 Hit_Head
+前滚翻	roll	quaternius	UAL1 Roll
+从地面起身	getUp	quaternius	UAL2 LayToIdle
+蹲姿等待	crouch	quaternius	UAL1 Crouch_Idle_Loop
+蹲行	crouchWalk	quaternius	UAL1 Crouch_Fwd_Loop
+正式步态	formal	quaternius	UAL1 Walk_Formal_Loop
+跨步跑	jog	quaternius	UAL1 Jog_Fwd_Loop
+冲刺	sprint	quaternius	UAL1 Sprint_Loop
+搬运走	carry	quaternius	UAL2 Walk_Carry_Loop
+从桌上拿取	pickup	quaternius	UAL1 PickUp_Table
+伸手互动	interact	quaternius	UAL1 Interact
+进食	consume	quaternius	UAL2 Consume
+打开箱子	open	quaternius	UAL2 Chest_Open
+向前推	push	quaternius	UAL1 Push_Loop
+驾驶	drive	quaternius	UAL1 Driving_Loop
+跪地维修	repair	quaternius	UAL1 Fixing_Kneeling
+采收	harvest	quaternius	UAL2 Farm_Harvest
+播种	plant	quaternius	UAL2 Farm_PlantSeed
+浇水	water	quaternius	UAL2 Farm_Watering
+砍树	chop	quaternius	UAL2 TreeChopping_Loop
+提灯站立	lantern	quaternius	UAL2 Idle_Lantern_Loop
+持盾防守	shield	quaternius	UAL2 Idle_Shield_Loop
+挥剑	sword	quaternius	UAL1 Sword_Attack
+施法	cast	quaternius	UAL1 Spell_Simple_Enter + Spell_Simple_Idle_Loop + Spell_Simple_Shoot + Spell_Simple_Exit
+后退走	backward	100style	Neutral_BW_skeleton.glb [5740–5810]
+倒退跑	backRun	100style	Neutral_BR_skeleton.glb [4318–4355]
+向左侧移	stepLeft	100style	Neutral_SW_skeleton.glb [475–553]
+向右侧移	stepRight	100style	Neutral_SW_skeleton.glb [4273–4348]
+向左侧跑	runLeft	100style	Neutral_SR_skeleton.glb [214–259]
+向右侧跑	runRight	100style	Neutral_SR_skeleton.glb [2377–2412]
+压低身体跑	lowRun	100style	Crouched_FR_skeleton.glb [3376–3430]
+边走边打电话	walkCall	100style	OnPhoneRight_FW_skeleton.glb [196–275]
+背手走	backHands	100style	ArmsBehindBack_FW_skeleton.glb [226–307]
+叉腰走	akimboWalk	100style	Akimbo_FW_skeleton.glb [208–290]
+仰头走	lookingUp	100style	LookUp_FW_skeleton.glb [343–420]
+边走边挥手	waveWalk	100style	Waving_FW_skeleton.glb [232–315]
+大步走	longSteps	100style	BigSteps_FW_skeleton.glb [154–246]
+屈膝走	careful	100style	BentKnees_FW_skeleton.glb [1198–1285]
+交叉步	crossSteps	100style	CrossOver_FW_skeleton.glb [274–371]
+人群穿行	passCrowd	100style	CrowdAvoidance_FW_skeleton.glb [6451–6527]
+兴奋快走	happyWalk	100style	Elated_FW_skeleton.glb [139–209]
+蹦跳走	bound	100style	Skip_FW_skeleton.glb [154–239]
+警觉快走	lookingBack	100style	Followed_FW_skeleton.glb [988–1045]
+摸黑前行	darkWalk	100style	InTheDark_FW_skeleton.glb [8620–8691]
+遮挡前行	guardWalk	100style	ShieldedLeft_FW_skeleton.glb [196–266]
+醉步摇晃	stagger	100style	Drunk_FW_skeleton.glb [4855–4935]
+僵硬走	rigid	100style	Stiff_FW_skeleton.glb [1684–1750]
+蹒跚走	elderWalk	100style	Old_FW_skeleton.glb [12061–12113]
+后仰走	leanWalk	100style	LeanBack_FW_skeleton.glb [2494–2571]
+弯腰走	bendWalk	100style	BentForward_FW_skeleton.glb [628–693]
+左腿跛行	limpLeft	100style	LimpLeft_FW_skeleton.glb [3319–3392]
+右腿跛行	limpRight	100style	LimpRight_FW_skeleton.glb [250–318]
+拖腿走	dragLeg	100style	DragLeftLeg_FW_skeleton.glb [1498–1575]
+拄杖走	cane	100style	WalkingStickRight_FW_skeleton.glb [262–346]
+沉重步态	slowWeight	100style	Heavyset_FW_skeleton.glb [256–333]
+拖步走	shuffle	100style	SlideFeet_FW_skeleton.glb [9601–9698]
+叉腰站立	akimbo	100style	Akimbo_ID_skeleton.glb [154–400]
+背手站立	behind	100style	ArmsBehindBack_ID_skeleton.glb [44–290]
+双手高举	armsUp	100style	ArmsAboveHead_ID_skeleton.glb [54–300]
+插兜站立	pocketIdle	100style	HandsInPockets_ID_skeleton.glb [99–345]
+左手接电话	phoneLeft	100style	OnPhoneLeft_ID_skeleton.glb [194–440]
+仰头看	lookSky	100style	LookUp_ID_skeleton.glb [619–865]
+佝偻站立	stoop	100style	Old_ID_skeleton.glb [289–535]
+拄杖站立	caneIdle	100style	WalkingStickRight_ID_skeleton.glb [4–250]
+垂头站立	sad	100style	Depressed_ID_skeleton.glb [79–325]
+醉酒站立	sway	100style	Drunk_ID_skeleton.glb [424–670]
+欣喜张手	joy	100style	Elated_ID_skeleton.glb [54–300]
+伸手摸索	feelWay	100style	InTheDark_ID_skeleton.glb [154–400]
+抬臂遮挡	protect	100style	ShieldedRight_ID_skeleton.glb [309–555]
+身体后仰	leanBack	100style	LeanBack_ID_skeleton.glb [4–250]
+张臂平衡	balance	100style	Balance_ID_skeleton.glb [409–655]
+俯身停留	bow	100style	BentForward_ID_skeleton.glb [174–420]
+单脚跳	hop	100style	LeftHop_FW_skeleton.glb [190–219]
+双脚跳	bunnyHop	100style	TwoFootJump_FW_skeleton.glb [2317–2360]
+平衡步	tightrope	100style	Balance_FW_skeleton.glb [3274–3403]
+边走边出拳	punchWalk	100style	Punch_FW_skeleton.glb [277–373]
+踢腿前行	kickWalk	100style	Kick_FW_skeleton.glb [313–443]
+手刀步	chopWalk	100style	KarateChop_FW_skeleton.glb [6952–7075]
+举手走	armsHighWalk	100style	ArmsAboveHead_FW_skeleton.glb [184–264]
+拳击准备	guard	100style	Punch_ID_skeleton.glb [19–265]
+机械步	robot	100style	Robot_FW_skeleton.glb [13042–13097]
+机械跑	robotRun	100style	Robot_FR_skeleton.glb [184–217]
+企鹅步	penguin	100style	Penguin_FW_skeleton.glb [1570–1632]
+飞机步	airplane	100style	Aeroplane_FW_skeleton.glb [1684–1756]
+大幅摆臂走	wild	100style	WildArms_FW_skeleton.glb [223–312]
+摆肩走	shoulderWalk	100style	SwingShoulders_FW_skeleton.glb [214–302]
+摆胯走	swayWalk	100style	WiggleHips_FW_skeleton.glb [1939–2054]
+僵尸跑	zombieRun	100style	Zombie_FR_skeleton.glb [136–182]
+举火把	torch	quaternius	UAL1 Idle_Torch_Loop
+倚栏等待	rail	quaternius	UAL2 in-place Idle_Rail_Loop
+倚栏示意	railCall	quaternius	UAL2 in-place Idle_Rail_Call
+向后倒地	fall	quaternius	UAL1 Death01
+被击倒	knock	quaternius	UAL2 in-place Hit_Knockback
+滑铲起身	slide	quaternius	UAL2 in-place Slide_Start + Slide_Loop + Slide_Exit
+攀上平台	climb	quaternius	UAL2 ClimbUp_1m
+向前游泳	swim	quaternius	UAL1 Swim_Fwd_Loop
+持剑格挡	swordGuard	quaternius	UAL2 in-place Sword_Block
+持剑突进	lunge	quaternius	UAL2 in-place Sword_Dash
+勾拳收势	hook	quaternius	UAL2 in-place Melee_Hook + Melee_Hook_Rec
+持盾冲锋	shieldRush	quaternius	UAL2 in-place Shield_Dash
+盾击	bash	quaternius	UAL2 in-place Shield_OneShot
+防守被破	shieldHit	quaternius	UAL2 in-place Idle_Shield_Break
+连续挥剑	combo	quaternius	UAL2 in-place Sword_Regular_Combo
+重剑连击	heavy	quaternius	UAL2 in-place Sword_Heavy_Combo
+原地踩水	tread	quaternius	UAL1 Swim_Idle_Loop
+持剑待命	drawSword	quaternius	UAL1 Sword_Idle
+僵尸待机	zombieIdle	quaternius	UAL2 in-place Zombie_Idle_Loop
+僵尸扑抓	scratch	quaternius	UAL2 in-place Zombie_Scratch
+持枪待命	pistolIdle	quaternius	UAL1 Pistol_Idle_Loop
+换弹	reload	quaternius	UAL1 Pistol_Reload
+持枪射击	shoot	quaternius	UAL1 Pistol_Shoot
+落地缓冲	recover	quaternius	UAL1 Jump_Land

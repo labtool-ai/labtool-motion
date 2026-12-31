@@ -1,0 +1,323 @@
+{
+  "labtool.pose.roster.v1": {
+    "actors": [
+      {
+        "id": "A",
+        "name": "Mia",
+        "color": 12675904,
+        "home": [
+          -2.1,
+          0,
+          -1.46
+        ],
+        "position": [
+          -2.1,
+          0,
+          -1.46
+        ],
+        "yaw": 0.963273426403525,
+        "scale": 1,
+        "visible": true,
+        "state": {
+          "sex": 0,
+          "stance": 1,
+          "values": [
+            168,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "axial": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "preset": 1,
+          "artMode": false,
+          "artPose": 0,
+          "chestShape": "base"
+        }
+      },
+      {
+        "id": "B",
+        "name": "Alex",
+        "color": 3697564,
+        "home": [
+          2.1,
+          0,
+          -1.46
+        ],
+        "position": [
+          2.1,
+          0,
+          -1.46
+        ],
+        "yaw": -0.963273426403525,
+        "scale": 1,
+        "visible": true,
+        "state": {
+          "sex": 1,
+          "stance": 1,
+          "values": [
+            182,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "rot": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "axial": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "preset": 1,
+          "artMode": false,
+          "artPose": 0,
+          "chestShape": "base"
+        }
+      }
+    ],
+    "editing": "A",
+    "focus": "A",
+    "serial": 2
+  },
+  "labtool.pose.cameras.v1": [
+    {
+      "fixed": true,
+      "name": "Two shot",
+      "eye": [
+        1.2,
+        2.85,
+        6.65
+      ],
+      "target": [
+        0,
+        0.88,
+        -1.35
+      ],
+      "fov": 28,
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "keys": [
+        {
+          "t": 0,
+          "view": {
+            "eye": [
+              1.2,
+              2.85,
+              6.65
+            ],
+            "target": [
+              0,
+              0.88,
+              -1.35
+            ],
+            "fov": 28,
+            "up": [
+              0,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "t": 2.4,
+          "view": {
+            "eye": [
+              1.1,
+              5.75,
+              2.85
+            ],
+            "target": [
+              0,
+              0.78,
+              0
+            ],
+            "fov": 28,
+            "up": [
+              0,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "t": 4.8,
+          "view": {
+            "eye": [
+              0.25,
+              2.15,
+              7.6
+            ],
+            "target": [
+              0,
+              0.84,
+              1.41
+            ],
+            "fov": 29,
+            "up": [
+              0,
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "t": 6.6,
+          "view": {
+            "eye": [
+              -0.12,
+              1.8,
+              7.48
+            ],
+            "target": [
+              0,
+              0.86,
+              1.46
+            ],
+            "fov": 28,
+            "up": [
+              0,
+              1,
+              0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "labtool.pose.edit.v1": [
+    {
+      "i": 0,
+      "seconds": 6.6,
+      "move": false
+    }
+  ],
+  "labtool.pose.routes.v2": {
+    "A": [
+      {
+        "type": "walk",
+        "seconds": 4.8,
+        "points": [
+          [
+            2.1,
+            1.46
+          ]
+        ]
+      }
+    ],
+    "B": [
+      {
+        "type": "walk",
+        "seconds": 4.8,
+        "points": [
+          [
+            -2.1,
+            1.46
+          ]
+        ]
+      }
+    ]
+  },
+  "labtool.pose.movement.v1": {
+    "A": [
+      {
+        "type": "walk",
+        "seconds": 4.8,
+        "source": "100style"
+      },
+      {
+        "type": "turn",
+        "degrees": -145,
+        "seconds": 1.45,
+        "blend": 0.32,
+        "source": "100style"
+      },
+      {
+        "type": "wait",
+        "seconds": 0.35,
+        "blend": 0.25,
+        "source": "100style"
+      }
+    ],
+    "B": [
+      {
+        "type": "walk",
+        "seconds": 4.8,
+        "source": "100style"
+      },
+      {
+        "type": "turn",
+        "degrees": 145,
+        "seconds": 1.45,
+        "blend": 0.32,
+        "source": "100style"
+      },
+      {
+        "type": "wait",
+        "seconds": 0.35,
+        "blend": 0.25,
+        "source": "100style"
+      }
+    ]
+  },
+  "pose.title": "Crossing paths"
+}

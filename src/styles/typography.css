@@ -1,0 +1,168 @@
+/* Same Latin variable font as LabTool web, plus native CJK fallbacks. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url(./assets/fonts/inter-latin-wght-normal.woff2) format('woff2');
+}
+:root {
+  --ui-font:
+    'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+body,
+button,
+input,
+select,
+output,
+textarea,
+dialog {
+  font-family: var(--ui-font);
+  font-synthesis: none;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  font-size: 13px;
+  line-height: 20px;
+}
+.identity strong {
+  font-family: var(--ui-font);
+  font-weight: 850;
+}
+#project,
+#tabs button,
+#props summary,
+#props label,
+#actorBar strong,
+.bar strong,
+#cameraPanel h3,
+#director strong,
+#inspector strong,
+.leftTrack b,
+#actors button,
+#subjects button {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+}
+#tabs button[aria-pressed='true'],
+#actors button[aria-pressed='true'],
+#director strong,
+#inspector strong,
+#cameraPanel h3,
+#shotList button[aria-pressed='true'] {
+  font-weight: 500;
+}
+#appbar button,
+#props button,
+#director button,
+#cameraPanel button,
+#transport button,
+#cut button,
+#cut .leftTrack button,
+.choiceMenu button,
+#viewOptions label,
+#poseMenu button {
+  font-weight: 400;
+}
+#appbar button.chosen,
+#appbar #output,
+#cameraPanel #play,
+#cut #cutPlay,
+#cut #cutExport,
+#director #saveView {
+  font-weight: 500;
+}
+#appbar #output,
+#appbar #undo,
+#director .dline button,
+#props #poses button,
+#cameraPanel .dline button,
+#shotList button,
+#trackSheet .tr,
+#cut .block,
+#transport button,
+#totalTime,
+#clock,
+#cut .leftTrack button,
+#trackStatus,
+#viewOptions label {
+  font-size: 12px;
+  line-height: 18px;
+}
+#timeHeader b,
+.leftTrack b,
+#cut .block > span,
+#cut .block small,
+#trackStatus,
+#ruler span {
+  font-weight: 400;
+}
+#cut .block > span {
+  font-size: 12px;
+  line-height: 18px;
+}
+#cut .block small,
+#ruler span {
+  font-size: 11px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#cut .block small {
+  color: #666;
+  margin-left: 3px;
+}
+#cut .block {
+  gap: 4px;
+}
+#trackSheet .trackGroup > .tr:first-child b,
+#trackSheet .filmRow b {
+  font-weight: 500;
+}
+#trackStatus {
+  color: #737373;
+}
+#frameTip {
+  font-size: 12px;
+}
+@media (min-width: 1131px) {
+  #appbar #photos {
+    font-size: 12px;
+  }
+  #appbar #modes button {
+    font-size: 13px;
+    line-height: 20px;
+  }
+}
+@media (max-width: 1100px) {
+  #cut .trackGroup > .tr:not(:first-child) .leftTrack {
+    padding-left: 10px;
+  }
+  #cut .leftTrack button {
+    padding: 3px 2px;
+  }
+  #cut .leftTrack {
+    gap: 3px;
+  }
+}
+@media (max-width: 760px) {
+  #cut #trackSheet .leftTrack b,
+  #cut .leftTrack button {
+    font-size: 11px;
+  }
+  #cut .trackGroup > .tr:not(:first-child) .leftTrack {
+    padding-left: 4px;
+  }
+  #cut .leftTrack {
+    gap: 1px;
+    padding-right: 3px;
+  }
+  #transport button {
+    font-size: 11px;
+  }
+  #appbar #project {
+    font-size: 12px;
+  }
+}

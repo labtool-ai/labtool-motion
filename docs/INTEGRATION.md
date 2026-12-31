@@ -1,0 +1,82 @@
+# Integration
+
+## Local React dependency
+
+Build this repository once. No npm login or registry publication is required. In a separate React 18.3 or 19 project use a local directory dependency, for example `"@labtool/motion": "file:../labtool-motion"`. Install from the host's lockfile and keep the editor package built. The package exports a client component and declarations. The browser bundle carries its own renderer and isolated React UI.
+
+Copy the **contents** of `dist/studio/` to the host's `public/labtool-motion/` folder. Preserve subdirectories. Do not copy just the HTML page. A different path is fine if `editorBase` matches it. For the bundled React example, the static folder sits at `../../studio/` relative to the example page.
+
+```tsx
+import * as React from 'react'
+import { LabToolMotion, type MotionHandle, type Scene } from '@labtool/motion'
+
+export function Board({ projectId, scene }: { projectId: string; scene?: Scene }) {
+  const editor = React.useRef<MotionHandle>(null)
+  return (
+    <section style={{ height: '85dvh' }}>
+      <LabToolMotion
+        ref={editor}
+        projectId={projectId}
+        editorBase="/labtool-motion/"
+        initialScene={scene}
+        locale="en"
+        onError={(error) => console.error(error.message)}
+      />
+    </section>
+  )
+}
+```
+
+### Component API
+
+| Option | Meaning |
+| --- | --- |
+| `projectId: string` | Required nonempty storage namespace. Include a non-sensitive workspace identifier for shared browsers. |
+| `editorBase?: string` | Same-origin directory URL. Default `/labtool-motion/`. |
+| `locale?: 'en' \| 'zh-CN'` | Default English. The host handles language changes. |
+| `initialScene?: Scene` | Trusted initializer. Browser values take precedence. Absent channels are initialized from this snapshot. |
+| `onboarding?: boolean` | Show the guide on a first visit. Users can replay it from the menu. |
+| `videoInput?: boolean` | Defaults to false. Read [security and privacy notes](../SECURITY.md). |
+| `onChange?(scene)` | Debounced snapshot after edits. No remote synchronization is performed by the package. |
+| `onReady?()` | The studio has initialized the renderer and active assets. |
+| `onExport?({name, blob})` | Replaces the browser download. Store or download the Blob in the host. |
+| `onError?(error)` | Invalid embedding configuration or studio boot failure. Monitor host HTTP errors separately. |
+| `title`, `className`, `style` | Accessible title and sizing of the iframe. Its parent needs a defined height. |
+| `ref.current?.getScene()` | Snapshot of the current project or undefined before initialization. Flushes the current actor state. |
+
+Changing project ID, locale, editor base or video input remounts the editor surface. The initial snapshot is read on mount. For a clean import use a new project ID. Switching locales reloads the frame and therefore discards session-only media. The editor uses browser storage, not an access-control mechanism. Do not render untrusted scene JSON.
+
+## HTML
+
+```html
+<iframe
+  title="LabTool Motion"
+  src="/labtool-motion/index.html?demo=crossing&amp;project=my-shot"
+  style="width:100%;height:85dvh;border:0"
+></iframe>
+```
+
+The standalone editor uses `index.html` for English or `zh-CN.html` for Simplified Chinese. The optional parameters are `demo=crossing`, `project=<id>`, `tour=1` and `video=1`. The drawing board otherwise opens with one standard actor. A React host controls these settings via props.
+
+## Scene format
+
+Treat snapshots as versioned opaque data. The [example scene](../assets/crossing.json) illustrates the main channels. Store the whole object together, including unknown fields, when saving it externally.
+
+| Channel | Value |
+| --- | --- |
+| `labtool.pose.roster.v1` | Actors and editing state. Actor IDs bind cameras and motion lanes. |
+| `labtool.pose.movement.v1` | Actor ID to ordered action clips with durations in seconds. |
+| `labtool.pose.routes.v2` | Independent paths, handles and timing. |
+| `labtool.pose.cameras.v1` | Array of cameras, targets, keyframes and camera moves. |
+| `labtool.pose.edit.v1` | Shot sequence. Numeric camera indices refer to the camera array. |
+| `pose.title`, `pose.decor`, `pose.transport` | Title, built-in objects and playback preferences. |
+
+Imported GLB and panorama files, screenshots and browser permissions are not serialized. Store the original inputs separately. Captured motion contains joint samples. See [asset credits](../licenses/README.md) when adapting a scene.
+
+## Troubleshooting
+
+- Empty frame or HTML returned for a binary file. Check `editorBase`, same origin, filename case, module MIME types and SPA rewrite rules.
+- No rendering. Check WebGL 2 availability and GPU acceleration. In the console, look for a failed request or shader error.
+- No MP4 encoding. Use a secure context or loopback address and a browser with a supported H.264 WebCodecs encoder. Try a smaller viewport when using viewport export.
+- Video controls absent. Enable them explicitly. For a denied camera use a local video instead.
+- The project unexpectedly restores previous data. Assign a different project ID. Download important snapshots before clearing browser storage.

@@ -1,0 +1,7 @@
+assets
+dist
+licenses
+artifacts
+package-lock.json
+src/editor/*.json
+src/editor/motion/*.json

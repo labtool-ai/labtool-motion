@@ -1,0 +1,32 @@
+Motion comparisons for LabTool Storyboard
+
+The 100STYLE Dataset - Ian Mason
+https://www.ianxmason.com/100style/
+https://doi.org/10.5281/zenodo.8127870
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Mason, Ian, Sebastian Starke, and Taku Komura (2022). Real-Time Style
+Modelling of Human Locomotion via Feature-Wise Transformations and Local Motion Phases.
+All selected sources and frame ranges (zero-based, inclusive) are listed in CLIPS.txt.
+Modified by extracting clips, normalizing heading, closing the locomotion cycles,
+retargeting to LabTool characters, calibrating head and hand reference axes,
+adding finger poses for untracked joints and correcting contact translation.
+Files marked _skeleton.glb are the skeleton-only conversions of Ian Mason's
+100STYLE recordings distributed by codepawl (CC BY 4.0):
+https://huggingface.co/datasets/codepawl/100style-glb/tree/17ebff7d6ae49df7fb4117cdc8bd635c2e7d3dd3/skeleton
+Indices refer to these trimmed 60 Hz files. Only the source joint channels
+were selected. No retargeted third-party character or research code is included.
+For untracked fingers, static hand poses are taken from the Quaternius
+Idle_Talking_Loop and Sprint_Loop clips, retaining 100STYLE wrist rotations.
+
+Quaternius, Universal Animation Library 1 and 2, Standard editions
+https://quaternius.com/packs/universalanimationlibrary.html
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+GLTF copy https://github.com/J-Ponzo/gltf-universal-animation-library/tree/e24c23cf2a1323488a3faa226ea7ea21f644b73e
+https://quaternius.com/packs/universalanimationlibrary2.html
+GLB copy https://github.com/NafisRayan/Animate-Rigged-Humanoid-No-Blender/tree/5821923af517ac5fdc82505faa92a0d575fc1b1a
+Animation channels only. Original poses sampled at 24 Hz (UAL1) or 30 Hz
+(UAL2), combined or looped as indicated and transferred from A_TPose
+to the LabTool skeletons with floor contact adjustment. No source mesh is shipped.
+
+No endorsement by the original creators is implied.

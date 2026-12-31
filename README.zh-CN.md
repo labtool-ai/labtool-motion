@@ -1,0 +1,160 @@
+# LabTool Motion
+
+[English](./README.md) · **简体中文**
+
+在拍摄或制作动画前，用 3D 分镜试一遍人物走位和镜头切换。你可以在浏览器里摆放角色、绘制运动轨迹、设置多个机位，最后导出无声 MP4。LabTool Motion 可以独立运行，也能嵌入 React 应用或普通 HTML 页面。
+
+[快速启动](#快速启动) · [制作第一个分镜](#制作第一个分镜) · [接入应用](#接入应用) · [开发与测试](#开发与测试) · [授权与署名](#授权与署名)
+
+![双人交叉走动场景。画布显示两条独立轨迹，右侧是机位预览，下方是动作时间轴](./docs/images/studio-zh.png)
+
+## 快速启动
+
+准备好 **Node.js 22 或更高版本**、**npm** 和支持 **WebGL 2** 的浏览器。导出 MP4 还需要浏览器支持通过 WebCodecs 编码 H.264。项目已在 Node.js 24 和桌面版 Chrome 上测试。
+
+```sh
+git clone https://github.com/labtool-ai/labtool-motion.git
+cd labtool-motion
+npm ci
+npm run dev
+```
+
+构建完成后，打开[本地示例入口](http://127.0.0.1:4196/)。服务只监听本机地址，使用时请保持终端运行。页面通过 HTTP 加载独立的 JavaScript 模块和二进制资源，直接双击 HTML 文件可能无法打开。
+
+| 本地示例 | 可以体验的功能 |
+| --- | --- |
+| [中文工作台](http://127.0.0.1:4196/studio/zh-CN.html) | 调整单人姿势，创建第一个机位。 |
+| [English editor](http://127.0.0.1:4196/studio/index.html) | 使用英文界面体验同一套工具。 |
+| [双人交叉走动与新手引导](http://127.0.0.1:4196/studio/zh-CN.html?demo=crossing&tour=1) | 播放两个人物、两条轨迹和一个运动镜头组成的示例。 |
+| [React 示例](http://127.0.0.1:4196/examples/react/) | 切换项目和语言，保存当前场景的 JSON 快照。 |
+| [普通 HTML 示例](http://127.0.0.1:4196/examples/vanilla/) | 用 iframe 嵌入编辑器，宿主页面无需前端框架。 |
+
+**切换语言**时，点击本页顶部的 English 可以阅读英文 README。独立编辑器在左上角 **LabTool Motion → English** 切换界面语言。切换会重新加载页面，请先下载需要保留的截图。React 嵌入版通过 `locale` 属性控制语言。
+
+## 制作第一个分镜
+
+建议先打开上面的双人示例，按**空格键**播放，观察人物动作、移动轨迹和机位如何同步。你也可以查看[示例场景数据](./assets/crossing.json)。
+
+1. **搭建场景。** 在「添加元素」中加入人物、道具、灯光或场景。选中人物，拖动手腕或脚踝调整四肢，在右侧属性栏修改体型和朝向。
+2. **添加动作。** 点击「添加动作」，搜索动作名称，鼠标悬停在卡片上预览，选中后点「确定」。给人物添加行走动作后，使用「绘制轨迹」指定行进路线。
+3. **设置机位。** 选择机位预设，再点击要拍摄的人物。点击机位缩略图进入或退出它的取景视角。拖动焦距刻度尺调整构图。
+4. **编排镜头。** 把机位拖进「视频预览」才能加入成片。仅选中机位不会改变镜头顺序。添加运镜预设或手绘镜头轨迹，再拖动时间轴播放头查看效果。
+5. **导出。** 选择「导出 → 镜头编排 MP4」生成完整分镜，或选择「运镜 MP4」导出起始和结束机位之间的镜头运动。也可以保存截图、角色深度图 PNG 和角色模型 GLB。
+
+## 动作库
+
+动作库收录了 100STYLE 和 Quaternius 的 **144 个动作**。所有动作在同一个列表中展示，可按名称搜索或按动作类型筛选。男女模型共用同一批来源表演数据。
+
+![中文动作选择器。卡片显示当前角色的动作预览和片段时长，上方可按关键词和动作类型筛选](./docs/images/motion-picker-zh.png)
+
+| 类型 | 数量 | 示例 |
+| --- | ---: | --- |
+| 移动 | 34 | 后退走、左右侧移、跑步、转身 |
+| 日常 | 26 | 坐下、从座位起身、挥手、交谈 |
+| 情绪 | 9 | 醉步摇晃、兴奋快走、抬臂遮挡 |
+| 运动 | 23 | 收腿跳、前滚翻、拳击、游泳 |
+| 互动 | 33 | 从桌上拿取、驾驶、倚栏、攀上平台 |
+| 表演 | 19 | 跛行、跌倒、机械步 |
+
+动作和位置轨迹可以独立编辑。行走动作在没有轨迹时原地播放。侧移和后退会保留身体朝向与路径方向之间的夹角。座椅、平台和其他道具需要自行放置。体型变化和动作衔接可能导致局部穿插或轻微滑步。
+
+模型和动作资源按需加载。单人空白时间轴启动时不请求动作文件。[首屏加载实测](./docs/ASSETS.md)约为 3.32 MB，按浏览器解码后的资源大小统计。其他场景需要的素材仍包含在完整构建中。
+
+## 常用操作
+
+| 输入 | 功能 |
+| --- | --- |
+| 旋转模式下左键拖动、右键拖动、滚轮 | 旋转视角、平移、缩放 |
+| `W A S D` 和 `Q E` | 水平移动视角和升降视角 |
+| `F` / `O` | 聚焦选中元素或返回 / 查看全景 |
+| `C` | 进入或退出选中机位 |
+| 空格键 | 时间轴打开时播放或暂停 |
+| `←` / `→` | 时间轴打开时逐帧后退或前进 |
+| `I` | 时间轴打开时插入相机关键帧 |
+| 拖动位置或角度数值 | 左右拖动调整，按住 Shift 加速，按住 Alt 微调，单击直接输入 |
+| `Esc` | 取消当前操作或退出当前视角 |
+
+## 接入应用
+
+### React
+
+`@labtool/motion` 尚未发布到 npm，请直接从本仓库构建。宿主需要 React 18.3 或 19。以下命令假设宿主应用与本仓库位于同一上级目录。第一条命令在 `labtool-motion` 中执行，请将 `my-app` 替换成实际宿主目录名。
+
+```sh
+npm run build
+cd ../my-app
+npm install ../labtool-motion
+node -e "require('node:fs').cpSync('../labtool-motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+请将整个 `dist/studio/` 部署在与宿主应用**同源**的静态路径下。如果宿主使用其他静态资源目录，同步修改复制位置和 `editorBase`。
+
+```tsx
+import { LabToolMotion } from '@labtool/motion'
+
+export function ShotEditor() {
+  return (
+    <LabToolMotion
+      projectId="shot-001"
+      editorBase="/labtool-motion/"
+      locale="zh-CN"
+      style={{ height: '85dvh' }}
+      onError={(error) => console.error(error.message)}
+    />
+  )
+}
+```
+
+使用 `initialScene` 初始化新项目，`onChange` 接收场景快照，`onExport` 接管导出文件。[React 示例源码](./examples/react/index.tsx)展示了项目切换和 `getScene()` 的用法。完整参数和场景字段见[组件 API 和场景格式](./docs/INTEGRATION.md)。
+
+### 普通 HTML
+
+将相同的编辑器目录作为静态文件提供，直接嵌入页面。可参考 [HTML 示例源码](./examples/vanilla/index.html)。
+
+```html
+<iframe
+  title="LabTool Motion"
+  src="/labtool-motion/zh-CN.html?demo=crossing&amp;project=my-shot"
+  style="width:100%;height:85dvh;border:0"
+></iframe>
+```
+
+## 数据保存与隐私
+
+- 项目按浏览器、站点来源和项目 ID 隔离。每个项目使用独立的 `projectId`。本地已有数据优先于 `initialScene` 中的同名字段。
+- 截图、导入的 GLB、全景图和撤销记录只在当前会话有效。请另行备份重要文件，只加载可信的场景快照和编辑器文件。
+- 默认关闭视频输入。React 可使用 `videoInput={true}` 启用，独立编辑器可在地址末尾添加 `?video=1`。首次分析会联网加载 MediaPipe 代码和姿势模型。视频在浏览器内处理，提取的关节数据会存入项目。详见[安全与隐私说明](./SECURITY.md)。
+
+## 开发与测试
+
+| 命令 | 用途 |
+| --- | --- |
+| `npm run dev` | 构建一次并启动本地服务 |
+| `npm run build` | 重新生成工作台、React 包、类型声明和示例 |
+| `npm start` | 启动服务，使用已有构建 |
+| `npm test` | 检查类型、翻译、构建产物、授权清单和资源，运行测试 |
+| `npm run test:browser` | 使用本机 Chrome 或 Chromium 验证界面、导出和嵌入 |
+
+修改源码后，重新运行 `npm run build` 并刷新页面。浏览器测试需要先构建。如果浏览器的安装位置不在默认搜索路径中，可设置 `CHROME_PATH`。
+
+### 常见问题
+
+| 现象 | 排查方法 |
+| --- | --- |
+| 4196 端口被占用 | 启动前设置 `PORT`，访问示例时使用相同端口。 |
+| 页面空白或模型缺失 | 检查 WebGL 2、同源静态目录和资源 MIME 类型。确认宿主没有将缺失的二进制文件请求重定向到 HTML 首页。 |
+| 视频预览为空 | 将机位拖进预览区，创建第一个镜头。 |
+| 无法导出 MP4 | 检查浏览器是否支持 WebCodecs 的 H.264 编码，并使用本机回环地址或 HTTPS。 |
+
+[开发指南](./docs/DEVELOPMENT.md) · [资源格式](./docs/ASSETS.md) · [参与贡献](./CONTRIBUTING.md) · [反馈安全问题](./SECURITY.md#reporting)
+
+## 授权与署名
+
+项目原创代码拟采用 [MIT 许可](./LICENSE)。第三方代码、字体、模型和动作文件分别遵循各自的授权条款。
+
+- [Ian Mason 的 100STYLE 数据集](https://www.ianxmason.com/100style/)提供 79 个动作，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。部分源骨骼由 [codepawl](https://huggingface.co/datasets/codepawl/100style-glb) 转换。
+- [Quaternius 动作库第一套](https://quaternius.com/packs/universalanimationlibrary.html)和[第二套](https://quaternius.com/packs/universalanimationlibrary2.html)的 CC0 标准版提供 65 个动作。
+
+动作经过选段、裁切、朝向校正、循环或时间调整，并重定向至编辑器的人物骨骼。截图展示了这些适配结果。再次分发前，请查看[逐条动作来源](./licenses/CLIPS.txt)、[素材许可清单](./licenses/README.md)和[公开发布前待确认项](./docs/THIRD_PARTY_AUDIT.md#before-making-public)。
+
+[English](./README.md) · [返回顶部](#labtool-motion)

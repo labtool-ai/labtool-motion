@@ -1,0 +1,288 @@
+#actionLibrary {
+  width: min(800px, 94vw);
+  max-width: 94vw;
+  height: min(84dvh, 758px);
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid #e6e6e6;
+  border-radius: 24px;
+  box-shadow: 0 24px 90px #0002;
+  background: #fff;
+  color: #1a1a1a;
+}
+#actionLibrary[open] {
+  display: flex;
+  flex-direction: column;
+}
+#actionLibrary .actionHeader,
+#actionLibrary .actionFooter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 18px;
+  flex: none;
+}
+#actionLibrary h2 {
+  margin: 0 auto 0 2px;
+  font: 500 15px/22px var(--ui-font);
+}
+#actionLibrary button {
+  flex: none;
+  background: #f4f4f4;
+  color: #252525;
+  margin: 0;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: 400 13px/18px var(--ui-font);
+}
+#actionLibrary button:hover {
+  background: #e8e8e8;
+}
+#actionLibrary .actionHeader button {
+  font-size: 21px;
+  background: transparent;
+  padding: 6px 9px;
+}
+#actionLibrary .actionHeader button:hover {
+  background: #eee;
+}
+#actionLibrary .actionGrid {
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 16px;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 10px 20px 14px;
+  overscroll-behavior: contain;
+}
+#actionLibrary .actionGrid button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: none;
+  gap: 8px;
+  padding: 0;
+  text-align: left;
+}
+#actionLibrary .actionGrid canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #f5f5f5;
+  border-radius: 14px;
+}
+#actionLibrary .actionGrid button:hover canvas {
+  outline: 1px solid #999;
+  outline-offset: -1px;
+}
+#actionLibrary .actionGrid button[aria-pressed='true'] canvas {
+  outline: 2px solid #151515;
+  outline-offset: -2px;
+}
+#actionLibrary .actionGrid span {
+  padding: 0 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+}
+#actionLibrary .actionGrid small {
+  font-size: 11px;
+  font-weight: 400;
+  color: #747474;
+  font-variant-numeric: tabular-nums;
+}
+#actionLibrary .actionFooter {
+  border-top: 1px solid #eee;
+  background: white;
+}
+#actionLibrary .actionFooter .active {
+  min-width: 80px;
+  background: #191919;
+  color: #fff;
+  margin-left: auto;
+}
+#actionLibrary .actionFooter .active:hover {
+  background: #373737;
+}
+#actionLibrary .actionFooter button:disabled {
+  background: #f3f3f3;
+  color: #999;
+  cursor: default;
+}
+#actionLibrary p {
+  margin: 8px 20px;
+  color: #666;
+  line-height: 1.6;
+  font-size: 13px;
+}
+#actionLibrary .captureStatus,
+#actionLibrary .captureStage {
+  min-height: 210px;
+  display: grid;
+  place-items: center;
+}
+#actionLibrary video {
+  max-width: 100%;
+  max-height: 50vh;
+  transform: scaleX(-1);
+  border-radius: 12px;
+}
+@media (max-width: 620px) {
+  #actionLibrary {
+    max-height: 90dvh;
+    border-radius: 18px;
+  }
+  #actionLibrary .actionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 6px 13px 12px;
+    gap: 12px;
+  }
+  #actionLibrary .actionFooter {
+    padding: 12px;
+    gap: 6px;
+  }
+  #actionLibrary .actionFooter button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  #actionLibrary .actionFooter button.active {
+    min-width: 54px;
+  }
+}
+
+#actionLibrary:has(.captureStatus, .captureStage) {
+  height: auto;
+}
+#actionLibrary .actionSearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px 12px;
+  flex: none;
+}
+#actionLibrary .actionSearch label,
+#actionLibrary .actionSearch .choice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  background: #f5f5f5;
+  border-radius: 10px;
+  padding: 6px 10px;
+  height: 36px;
+  margin: 0;
+  line-height: 18px;
+  font-size: 13px;
+}
+#actionLibrary .actionSearch label {
+  color: #666;
+  min-width: 0;
+  flex: 1;
+}
+#actionLibrary .actionSearch .choice {
+  justify-content: space-between;
+  min-width: 114px;
+  padding-inline: 13px;
+}
+#actionLibrary .actionSearch label:hover,
+#actionLibrary .actionSearch .choice:hover {
+  border-color: #d8d8d8;
+}
+#actionLibrary .actionSearch .choice svg {
+  width: 14px;
+  height: 14px;
+}
+#actionLibrary .actionSearch label:focus-within {
+  border-color: #999;
+}
+#actionLibrary .actionSearch input {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #222;
+  font-size: 13px;
+  outline: 0;
+}
+#actionLibrary .actionSearch label button {
+  padding: 0 2px;
+  line-height: 16px;
+  font-size: 16px;
+}
+#actionLibrary .actionSearch svg {
+  flex: none;
+}
+#actionLibrary .noActions {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  margin: 60px 0;
+  font-size: 13px;
+}
+#actionLibrary .noActions button {
+  background: #efefef;
+  padding: 6px 10px;
+}
+#actionLibrary .sourceNote {
+  margin: 8px 20px;
+  font-size: 11px;
+  line-height: 17px;
+}
+#seqEdit .clipAction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+#seqEdit .clipAction canvas {
+  width: 114px;
+  height: auto;
+  aspect-ratio: 4/3;
+  border-radius: 11px;
+}
+#seqEdit .clipAction button {
+  flex: none;
+  margin-left: auto;
+  font-size: 12px;
+}
+#seqEdit .clipAction small {
+  margin: 3px 0;
+  color: #747474;
+}
+@media (max-width: 710px) {
+  #actionLibrary .actionSearch {
+    padding: 0 13px 6px;
+    gap: 8px;
+  }
+  #actionLibrary .actionSearch .choice {
+    min-width: 92px;
+    padding-inline: 9px;
+  }
+  #actionLibrary .actionSearch input::placeholder {
+    font-size: 12px;
+  }
+  #actionLibrary .sourceNote {
+    margin: 6px 14px;
+  }
+}
+@media (max-width: 390px) {
+  #actionLibrary .actionGrid span {
+    font-size: 12px;
+    padding: 0 1px;
+  }
+  #actionLibrary .actionGrid small {
+    font-size: 10px;
+  }
+}
