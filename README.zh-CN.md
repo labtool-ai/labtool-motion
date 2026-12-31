@@ -13,6 +13,15 @@
 </p>
 
 <p align="center">
+  <strong>在线体验</strong> &nbsp;
+  <a href="https://labtool.ai/motion/" lang="en">English</a> ·
+  <a href="https://labtool.ai/zh/motion/" lang="zh-CN">简体中文</a> ·
+  <a href="https://labtool.ai/zh-hant/motion/" lang="zh-Hant">繁體中文</a> ·
+  <a href="https://labtool.ai/ja/motion/" lang="ja">日本語</a> ·
+  <a href="https://labtool.ai/ko/motion/" lang="ko">한국어</a>
+</p>
+
+<p align="center">
   <a href="#react"><img src="./docs/images/badges/react.svg" alt="React 18.3.1 或 19"></a>
   <a href="./package.json"><img src="./docs/images/badges/typescript.svg" alt="TypeScript 5.8"></a>
   <a href="./package.json"><img src="./docs/images/badges/three.svg" alt="Three.js r182"></a>
@@ -32,7 +41,7 @@
   <a href="#授权与署名">授权说明</a>
 </p>
 
-<p align="center"><a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="https://labtool.ai/zh/">LabTool AI 官网</a></p>
+<p align="center">文档语言 &nbsp; <a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="https://labtool.ai/zh/">LabTool AI 官网</a></p>
 
 <p align="center"><a href="https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> · 原生 React 嵌入 · 五种编辑器语言</p>
 
@@ -69,7 +78,7 @@ npm run dev
 | [React 示例](http://127.0.0.1:4196/examples/react/) | 切换项目和语言，保存当前场景的 JSON 快照。 |
 | [普通 HTML 示例](http://127.0.0.1:4196/examples/vanilla/) | 通过脚本模块将编辑器挂载到普通网页。 |
 
-**切换语言**时，点击本页顶部的 English 可以阅读英文 README。在独立编辑器左上角打开 **LabTool Motion → 语言**，可选择英语、简体中文、繁体中文、日语或韩语。切换会重新加载页面，请先下载需要保留的截图。React 嵌入版通过 `locale` 属性控制语言。
+**编辑器语言。** 在顶部的「在线体验」中选择语言，即可打开对应的在线编辑器。在独立编辑器左上角打开 **LabTool Motion → 语言**，可选择英语、简体中文、繁体中文、日语或韩语。切换会重新加载页面，请先下载需要保留的截图。React 嵌入版通过 `locale` 属性控制语言。
 
 ## 制作第一个分镜
 

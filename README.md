@@ -13,6 +13,15 @@
 </p>
 
 <p align="center">
+  <strong>Try it online</strong> &nbsp;
+  <a href="https://labtool.ai/motion/" lang="en">English</a> ·
+  <a href="https://labtool.ai/zh/motion/" lang="zh-CN">简体中文</a> ·
+  <a href="https://labtool.ai/zh-hant/motion/" lang="zh-Hant">繁體中文</a> ·
+  <a href="https://labtool.ai/ja/motion/" lang="ja">日本語</a> ·
+  <a href="https://labtool.ai/ko/motion/" lang="ko">한국어</a>
+</p>
+
+<p align="center">
   <a href="#react"><img src="./docs/images/badges/react.svg" alt="React 18.3.1 or 19"></a>
   <a href="./package.json"><img src="./docs/images/badges/typescript.svg" alt="TypeScript 5.8"></a>
   <a href="./package.json"><img src="./docs/images/badges/three.svg" alt="Three.js r182"></a>
@@ -32,7 +41,7 @@
   <a href="#licenses">Licenses</a>
 </p>
 
-<p align="center"><strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://labtool.ai/">LabTool AI website</a></p>
+<p align="center">README &nbsp; <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://labtool.ai/">LabTool AI website</a></p>
 
 <p align="center"><a href="https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> · Native React embedding · Five editor languages</p>
 
@@ -69,7 +78,7 @@ Open [the example launcher](http://127.0.0.1:4196/) after the build finishes. Th
 | [React host](http://127.0.0.1:4196/examples/react/) | Switch projects and languages, then save a JSON snapshot. |
 | [Plain HTML](http://127.0.0.1:4196/examples/vanilla/) | Mount the editor from a script module in a plain HTML page. |
 
-**Switch languages** using the links at the top of this README. In the standalone editor, open **LabTool Motion → Language** and select English, 简体中文, 繁體中文, 日本語 or 한국어. The editor reloads in the other language. Download any temporary stills first. In a React embed, the host controls the language through the `locale` prop.
+**Editor language.** Use the **Try it online** links above to open the hosted editor in your language. In the standalone editor, open **LabTool Motion → Language** and select English, 简体中文, 繁體中文, 日本語 or 한국어. The editor reloads in the other language. Download any temporary stills first. In a React embed, the host controls the language through the `locale` prop.
 
 ## First scene
 
