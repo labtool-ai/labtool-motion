@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="brand-name">
+  <title id="brand-name">LabTool</title>
+  <circle cx="64" cy="64" r="64" fill="#141413"/><g transform="translate(24 19) scale(.7)"><path fill="#FFFFFF" d="M4 38 52 2v92h70l-36 32H4Z"/>
+    <path fill="#F3F3EF" d="M4 126 52 94h70l-36 32Z"/>
+    <path fill="#FB6424" d="m52 2 29 27.6-29 2.9Z"/></g>
+</svg>
