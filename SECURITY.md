@@ -16,4 +16,4 @@ Processing runs in the browser. The application's analysis code does not send vi
 
 ## Reporting
 
-For this local review, contact the project owner privately with reproduction steps, browser details and a minimal non-sensitive scene. Do not post private recordings, credentials or sensitive sample data. A public security contact has not been established.
+Report suspected vulnerabilities privately to the maintainers. Use **Security → Report a vulnerability** on GitHub when available. Include reproduction steps, the affected version, browser details and a minimal non-sensitive scene. Keep vulnerability details, credentials, recordings and sensitive samples out of public issues and pull requests.

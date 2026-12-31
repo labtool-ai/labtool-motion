@@ -115,20 +115,20 @@ npm run dev
 
 ### React
 
-**GitHub Packages 私有包**。首次发布后，在宿主项目中[配置 GitHub Packages 访问权限](./docs/INTEGRATION.md#github-packages)，然后安装并复制编辑器文件。使用这种方式时，下方 React 示例的导入路径要改成 `@labtool-ai/motion`。
-
-```sh
-npm install @labtool-ai/motion@beta
-node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
-```
-
-**Release 或 CI 安装包**。这两种构建仍使用 `@labtool/motion`。
-
-`@labtool/motion` 尚未发布到 npm。宿主使用 React 18.3 或 19 时，版本发布后可从 [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases) 下载安装包。也可以打开一次成功的 [main 分支构建](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain)，从 **Artifacts** 下载 `.tgz`。将文件放到宿主应用目录并改名为 `labtool-motion.tgz`，在该目录中执行以下命令。
+**公开安装包**。从 [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases) 下载所需版本的 `.tgz` 和 `SHA256SUMS`，核对校验值后将安装包改名为 `labtool-motion.tgz`。在使用 React 18.3 或 19 的项目中运行以下命令。无需 GitHub Packages 权限，当前版本尚未发布到 npmjs.com。
 
 ```sh
 npm install ./labtool-motion.tgz
 node -e "require('node:fs').cpSync('node_modules/@labtool/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+测试最新改动时，也可以从成功的 [main 分支构建](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain) 的 **Artifacts** 中下载安装包。
+
+**GitHub Packages 私有包**。有私有包读取权限的用户可在宿主项目中[配置 GitHub Packages 访问权限](./docs/INTEGRATION.md#github-packages)，然后安装并复制编辑器文件。使用这种方式时，下方 React 示例的导入路径要改成 `@labtool-ai/motion`。
+
+```sh
+npm install @labtool-ai/motion@beta
+node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
 ```
 
 也可以从源码构建。以下命令假设宿主应用与本仓库位于同一上级目录。第一条命令在 `labtool-motion` 中执行，请将 `my-app` 替换成实际宿主目录名。
@@ -207,11 +207,11 @@ export function ShotEditor() {
 
 ## 授权与署名
 
-项目原创代码拟采用 [MIT 许可](./LICENSE)。第三方代码、字体、模型和动作文件分别遵循各自的授权条款。
+项目原创代码采用 [MIT 许可](./LICENSE)。第三方代码、字体、模型和动作文件分别遵循各自的授权条款。
 
 - [Ian Mason 的 100STYLE 数据集](https://www.ianxmason.com/100style/)提供 79 个动作，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。部分源骨骼由 [codepawl](https://huggingface.co/datasets/codepawl/100style-glb) 转换。
 - [Quaternius 动作库第一套](https://quaternius.com/packs/universalanimationlibrary.html)和[第二套](https://quaternius.com/packs/universalanimationlibrary2.html)的 CC0 标准版提供 65 个动作。
 
-动作经过选段、裁切、朝向校正、循环或时间调整，并重定向至编辑器的人物骨骼。截图展示了这些适配结果。再次分发前，请查看[逐条动作来源](./licenses/CLIPS.txt)、[素材许可清单](./licenses/README.md)和[公开发布前待确认项](./docs/THIRD_PARTY_AUDIT.md#before-making-public)。
+动作经过选段、裁切、朝向校正、循环或时间调整，并重定向至编辑器的人物骨骼。截图展示了这些适配结果。再次分发前，请查看[逐条动作来源](./licenses/CLIPS.txt)、[素材许可清单](./licenses/README.md)和[再分发检查清单](./docs/THIRD_PARTY_AUDIT.md#redistribution-checklist)。
 
 <p align="center"><a href="./README.md">English</a> · <a href="#readme-top">返回顶部</a></p>

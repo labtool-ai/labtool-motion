@@ -121,7 +121,7 @@ To prepare a local copy without publishing, first run the release rehearsal abov
 
 ### One-time setup
 
-1. Confirm publishing rights for `@labtool/motion`, enable npm two-factor authentication and complete the [public release checklist](THIRD_PARTY_AUDIT.md#before-making-public).
+1. Confirm publishing rights for `@labtool/motion`, enable npm two-factor authentication and complete the [redistribution checklist](THIRD_PARTY_AUDIT.md#redistribution-checklist).
 2. If the package has no settings page on npm, its owner must first establish it in a separately authorized step. This workflow cannot bootstrap a missing package or configure npm account permissions.
 3. When ready for the first authorized run, open **Settings → Trusted Publisher → GitHub Actions** for the npm package. Enter owner `labtool-ai`, repository `labtool-motion`, workflow file `npm-publish.yml` and leave the environment blank. Enable **npm publish** and leave separate dist-tag management disabled. A new publisher must complete its first successful publication within two days. See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
 4. Keep write access to workflow files and release assets restricted to trusted maintainers. The account check governs this workflow only. Review npm maintainer access and other publishing credentials separately.
