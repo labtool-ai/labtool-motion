@@ -115,35 +115,19 @@ npm run dev
 
 ### React
 
-**公开安装包**。从 [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases) 下载所需版本的 `.tgz` 和 `SHA256SUMS`，核对校验值后将安装包改名为 `labtool-motion.tgz`。在使用 React 18.3 或 19 的项目中运行以下命令。无需 GitHub Packages 权限，当前版本尚未发布到 npmjs.com。
+**免登录安装。** 在 React 18.3.1 或 19 项目的根目录运行以下命令，从 GitHub Releases 安装 [v0.1.0-beta.1](https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.1) 并复制编辑器资源。无需 GitHub 账号、访问令牌或 `.npmrc` 配置。
 
 ```sh
-npm install ./labtool-motion.tgz
-node -e "require('node:fs').cpSync('node_modules/@labtool/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
-```
-
-测试最新改动时，也可以从成功的 [main 分支构建](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain) 的 **Artifacts** 中下载安装包。
-
-**GitHub Packages 私有包**。有私有包读取权限的用户可在宿主项目中[配置 GitHub Packages 访问权限](./docs/INTEGRATION.md#github-packages)，然后安装并复制编辑器文件。使用这种方式时，下方 React 示例的导入路径要改成 `@labtool-ai/motion`。
-
-```sh
-npm install @labtool-ai/motion@beta
+npm install "@labtool-ai/motion@https://github.com/labtool-ai/labtool-motion/releases/download/v0.1.0-beta.1/labtool-motion-0.1.0-beta.1.tgz"
 node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
 ```
 
-也可以从源码构建。以下命令假设宿主应用与本仓库位于同一上级目录。第一条命令在 `labtool-motion` 中执行，请将 `my-app` 替换成实际宿主目录名。
-
-```sh
-npm run build
-cd ../my-app
-npm install ../labtool-motion
-node -e "require('node:fs').cpSync('../labtool-motion/dist/studio', 'public/labtool-motion', { recursive: true })"
-```
+安装命令为 `@labtool/motion` 设置了别名 `@labtool-ai/motion`，与下方示例的导入路径一致。升级时请更新 URL 中的两处版本号，并重新复制资源。
 
 请将整个 `dist/studio/` 部署在与宿主应用**同源**的静态路径下。如果宿主使用其他静态资源目录，同步修改复制位置和 `editorBase`。
 
 ```tsx
-import { LabToolMotion } from '@labtool/motion'
+import { LabToolMotion } from '@labtool-ai/motion'
 
 export function ShotEditor() {
   return (
@@ -159,6 +143,38 @@ export function ShotEditor() {
 ```
 
 使用 `initialScene` 初始化新项目，`onChange` 接收场景快照，`onExport` 接管导出文件。[React 示例源码](./examples/react/index.tsx)展示了项目切换和 `getScene()` 的用法。完整参数和场景字段见[组件 API 和场景格式](./docs/INTEGRATION.md)。
+
+<details>
+<summary>其他安装方式（本地安装包、GitHub Packages、源码）</summary>
+
+直接安装本地 `.tgz` 或从源码构建时，请将上方示例的导入路径改为 `@labtool/motion`。
+
+**本地安装包。** 从 [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases) 下载所需版本的 `.tgz` 和 `SHA256SUMS`，核对校验值后将安装包改名为 `labtool-motion.tgz`。在使用 React 18.3 或 19 的项目中运行以下命令。无需 GitHub Packages 权限，当前版本尚未发布到 npmjs.com。
+
+```sh
+npm install ./labtool-motion.tgz
+node -e "require('node:fs').cpSync('node_modules/@labtool/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+测试最新改动时，也可以从成功的 [main 分支构建](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain) 的 **Artifacts** 中下载安装包。
+
+**GitHub Packages 私有包**。有私有包读取权限的用户可在宿主项目中[配置 GitHub Packages 访问权限](./docs/INTEGRATION.md#github-packages)，然后安装并复制编辑器文件。导入路径与上方示例相同。
+
+```sh
+npm install @labtool-ai/motion@beta
+node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+也可以从源码构建。以下命令假设宿主应用与本仓库位于同一上级目录。第一条命令在 `labtool-motion` 中执行，请将 `my-app` 替换成实际宿主目录名。
+
+```sh
+npm run build
+cd ../my-app
+npm install ../labtool-motion
+node -e "require('node:fs').cpSync('../labtool-motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+</details>
 
 ### 普通 HTML
 

@@ -115,35 +115,19 @@ The editor fetches models and motion files as needed. A blank single-actor scene
 
 ### React
 
-**Public download.** Get the `.tgz` and `SHA256SUMS` from [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases). Verify the checksum, rename the archive to `labtool-motion.tgz` and run the following commands in a React 18.3 or 19 project. This works without GitHub Packages access. The package has not been published to npmjs.com.
+**Install without signing in.** Run these commands in the root of a React 18.3.1 or 19 project to install [v0.1.0-beta.1](https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.1) from GitHub Releases and copy the editor assets. No GitHub account, token or `.npmrc` setup is required.
 
 ```sh
-npm install ./labtool-motion.tgz
-node -e "require('node:fs').cpSync('node_modules/@labtool/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
-```
-
-To test recent changes, download the tarball under **Artifacts** from a successful [main branch build](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain).
-
-**GitHub Packages.** If you have access to the private package, [configure access](./docs/INTEGRATION.md#github-packages) in your React app, then install the package and copy the editor files. Use `@labtool-ai/motion` as the import path in the example below.
-
-```sh
-npm install @labtool-ai/motion@beta
+npm install "@labtool-ai/motion@https://github.com/labtool-ai/labtool-motion/releases/download/v0.1.0-beta.1/labtool-motion-0.1.0-beta.1.tgz"
 node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
 ```
 
-To build from source instead, run the first command in `labtool-motion` and the remaining commands in the host. Replace `my-app` with your folder name.
-
-```sh
-npm run build
-cd ../my-app
-npm install ../labtool-motion
-node -e "require('node:fs').cpSync('../labtool-motion/dist/studio', 'public/labtool-motion', { recursive: true })"
-```
+The command installs `@labtool/motion` under the alias `@labtool-ai/motion` used below. To upgrade, update both version numbers in the URL and copy the assets again.
 
 Serve the whole `dist/studio/` directory on the **same origin** as the host. If your framework uses another static directory, adjust the copy destination and `editorBase` together.
 
 ```tsx
-import { LabToolMotion } from '@labtool/motion'
+import { LabToolMotion } from '@labtool-ai/motion'
 
 export function ShotEditor() {
   return (
@@ -159,6 +143,38 @@ export function ShotEditor() {
 ```
 
 Use `initialScene` to seed a new project, `onChange` for snapshots and `onExport` to handle exported files. The [React example](./examples/react/index.tsx) shows project switching and `getScene()`. See the [component API and scene format](./docs/INTEGRATION.md) for the full contract.
+
+<details>
+<summary>Other installation options (local tarball, GitHub Packages or source)</summary>
+
+For a local `.tgz` or a source build, change the import path in the example above to `@labtool/motion`.
+
+**Local tarball.** Get the `.tgz` and `SHA256SUMS` from [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases). Verify the checksum, rename the archive to `labtool-motion.tgz` and run the following commands in a React 18.3 or 19 project. This works without GitHub Packages access. The package has not been published to npmjs.com.
+
+```sh
+npm install ./labtool-motion.tgz
+node -e "require('node:fs').cpSync('node_modules/@labtool/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+To test recent changes, download the tarball under **Artifacts** from a successful [main branch build](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain).
+
+**GitHub Packages.** If you have access to the private package, [configure access](./docs/INTEGRATION.md#github-packages) in your React app, then install the package and copy the editor files. Use the same import as in the example above.
+
+```sh
+npm install @labtool-ai/motion@beta
+node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+To build from source instead, run the first command in `labtool-motion` and the remaining commands in the host. Replace `my-app` with your folder name.
+
+```sh
+npm run build
+cd ../my-app
+npm install ../labtool-motion
+node -e "require('node:fs').cpSync('../labtool-motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+</details>
 
 ### Plain HTML
 
