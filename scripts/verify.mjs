@@ -59,6 +59,8 @@ for (const f of [
   'dist/react/index.js',
   'dist/react/index.d.ts',
   'dist/studio/THIRD_PARTY_NOTICES.txt',
+  'dist/studio/modules/embed.js',
+  'dist/studio/embed.css',
   'dist/examples/react/example.js',
   'dist/examples/vanilla/index.html',
 ])
@@ -75,6 +77,7 @@ for (const file of fs.readdirSync('dist', { recursive: true })) {
     /\/Users\/|\/private\/var\/|app-tests\/pose-base|file:\/\/|\.\.\/web\/node_modules|https?:\/\/localhost:/,
     file,
   )
+  if (file.endsWith('.js')) assert.doesNotMatch(text, /import\.meta\.hot\b/, file)
   if (file.endsWith('.html'))
     assert.doesNotMatch(text, /\{\{\w+\}\}|<script[^>]*src=["']https?:|\sonclick=/, file)
 }

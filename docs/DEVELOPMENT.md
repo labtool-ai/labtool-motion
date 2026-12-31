@@ -14,11 +14,23 @@ npm start
 
 The server listens on `127.0.0.1:4196`. For another port use `PORT=4200 npm start` in a POSIX shell. `npm run dev` builds once and starts the same server. After a source change, run `npm run build` and refresh. The build recreates `dist/`, so keep edits and source assets outside that directory.
 
+## React hot updates
+
+For day-to-day work in a Vite React host, point the development server at a sibling Motion checkout. The standalone server on port 4196 serves a built snapshot. It does not watch the source tree.
+
+1. Run `npm ci` in the Motion checkout. Use the same React and React DOM versions in the host. Keep a built package installed for production and for developers without the checkout.
+2. Only for `command === 'serve' && !isPreview`, alias the exact package import to `src/react/index.tsx`. Exclude the alias from dependency prebundling and deduplicate `react`, `react-dom` and `three`. Allow Vite to read the host root, Motion's `src/` and `assets/motions/manifest.json`.
+3. Load the template import in `src/react/mount.ts` as text. For example, a Vite plugin with `enforce: 'pre'` can resolve that module's `../index.html` import to the absolute path of `src/index.html` with `?raw` appended.
+4. Serve `assets/`, `embed.css` and `THIRD_PARTY_NOTICES.txt` under the same-origin `editorBase`. For a first test, use the files from `dist/studio/`. To refresh styles in place, have the host watch `src/styles/`, generate `embed.css` using the rules in `scripts/build.mjs`, then update the stylesheet URL inside each editor's shadow root with a new timestamp. Vite's default CSS replacement only sees styles in the document.
+5. For production builds and previews, remove the source alias and serve the assets from the installed package. The build strips the hot-update hooks.
+
+To verify Fast Refresh, open `demo="crossing"`, rename the project, play briefly and pause. Save a change in `src/editor/viewer.js` or `src/react/index.tsx`. The project and paused position should survive when React keeps the same host element. Positions are scoped to the shadow root and project ID. A full reload creates a new root and resets the playhead. Temporary imports and screenshots are session-only.
+
 ## Structure
 
 | Path | Responsibility |
 | --- | --- |
-| `src/start.ts` | Standalone and embedded boot, locale switching, first scene and startup error UI |
+| `src/start.ts` | Standalone boot, locale switching and initial scene |
 | `src/index.html`, `src/styles/` | Shared template and neutral studio styles. The build emits English and Simplified Chinese pages. |
 | `src/editor/viewer.js` | Three.js viewport, IK, camera editing, picking, interaction and timeline wiring |
 | `src/editor/Timeline.tsx`, `ActionLibrary.tsx`, `Assets.tsx` | React tracks, clip editing, action picker and asset picker |
@@ -30,7 +42,7 @@ The server listens on `127.0.0.1:4196`. For another port use `PORT=4200 npm star
 | `src/editor/capture.ts`, `capture-rig.js` | Optional local video analysis and joint mapping |
 | `scripts/`, `tests/` | Build, inventory, validation and browser tests |
 
-The editor is a React and imperative Three.js application. A same-origin iframe gives each embedded instance a separate document, stylesheet scope and renderer. It is not a React Three Fiber component. Keep renderer resources and listeners in the studio document. Do not register editor shortcuts on the parent window.
+The React component lazy-loads the Three.js workspace after mounting. Each instance owns a shadow tree, scoped styles, project store, keyboard handlers, model cache and renderer. React renders the timeline and controls into the workspace through portals. Register resources with the studio lifecycle in `src/editor/studio.ts` so unmounting can release them. The HTML helper creates a React root and returns its unmount function.
 
 ## Validation
 

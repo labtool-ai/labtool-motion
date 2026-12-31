@@ -3,6 +3,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>LabTool Motion · HTML example</title>
-<style>body{margin:0}iframe{display:block;width:100%;height:100dvh;border:0}</style>
-<iframe title="LabTool Motion" src="../../studio/index.html?demo=crossing&amp;project=html-example"></iframe>
+<style>body{margin:0}#studio{height:100dvh}</style>
+<div id="studio"></div>
+<script type="module">
+  import { mountMotion } from '../../studio/modules/embed.js'
+  const unmount = mountMotion(document.querySelector('#studio'), { projectId: 'html-example', demo: 'crossing' })
+  window.addEventListener('pagehide', (e) => { if (!e.persisted) unmount() })
+</script>
 </html>

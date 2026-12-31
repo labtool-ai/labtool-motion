@@ -1,4 +1,4 @@
-import { tr } from '../locales/i18n'
+import type { I18n } from '../locales/i18n'
 // Only load the detector after a user chooses a recording or video. The decoded
 // frames stay in the browser. Projects retain the sampled joints, not the video.
 const root = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304'
@@ -6,7 +6,7 @@ const model =
   'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'
 const indices = [0, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28, 31, 32]
 type Point = { x: number; y: number; z: number; visibility: number }
-async function detector() {
+async function detector(tr: I18n['tr']) {
   try {
     const entry = root + '/vision_bundle.mjs'
     const { FilesetResolver, PoseLandmarker } = await import(entry)
@@ -20,7 +20,7 @@ async function detector() {
     throw Error(tr('couldNotLoadThePoseModel'))
   }
 }
-function videoReady(el: HTMLVideoElement, event: string, signal: AbortSignal) {
+function videoReady(el: HTMLVideoElement, event: string, signal: AbortSignal, tr: I18n['tr']) {
   return new Promise<void>((resolve, reject) => {
     const stop = new AbortController(),
       options = { signal: stop.signal }
@@ -50,6 +50,7 @@ export async function captureVideo(
   length: number,
   signal: AbortSignal,
   status: (s: string) => void,
+  tr: I18n['tr'],
 ) {
   const video = document.createElement('video'),
     url = URL.createObjectURL(file)
@@ -58,20 +59,20 @@ export async function captureVideo(
   video.preload = 'auto'
   let runner
   try {
-    const ready = videoReady(video, 'loadeddata', signal)
+    const ready = videoReady(video, 'loadeddata', signal, tr)
     video.src = url
     await ready
     const duration = length || video.duration
     if (!(duration > 0.1 && duration <= 30.2)) throw Error(tr('chooseAFullBodyVideoOf'))
     status(tr('loadingPoseModel'))
-    runner = await detector()
+    runner = await detector(tr)
     const n = Math.max(3, Math.ceil(duration * 12))
     const points: (number[] | null)[] = []
     for (let i = 0; i < n; i++) {
       signal.throwIfAborted()
       const t = (i * duration) / n
       if (i > 0) {
-        const seek = videoReady(video, 'seeked', signal)
+        const seek = videoReady(video, 'seeked', signal, tr)
         video.currentTime = t
         await seek
       }

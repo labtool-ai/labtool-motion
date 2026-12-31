@@ -99,9 +99,7 @@ try {
     assert.ok(requests.some((p) => p.endsWith('female.bin')))
     assert.ok(
       !requests.some(
-        (p) =>
-          p.endsWith('/male.bin') ||
-          /study\.json|\/video-|GLTF(Exporter|Loader)|\/capture-/.test(p),
+        (p) => p.endsWith('/male.bin') || /study\.json|\/video-|GLTF(Exporter|Loader)|\/capture-/.test(p),
       ),
     )
     report.startup = { bytes: await total(), requests: [...requests] }
@@ -234,32 +232,150 @@ try {
     )
     report.mp4 = fs.statSync(downloads + '/' + file).size
     await page.goto(base + '/examples/react/')
-    const frame = async () => {
+    const nativeReady = async (count, locale = 'en', actors = 1) => {
       await page.waitForFunction(
-        () => document.querySelector('iframe')?.contentDocument?.body.dataset.ready === 'true',
+        (count, locale, actors) => {
+          const hosts = Array.from(document.querySelectorAll('[data-motion-host]'))
+          const first = hosts[0]?.shadowRoot
+          return (
+            hosts.length === count &&
+            hosts.every((el) => el.shadowRoot?.querySelector('[data-ready=true]')) &&
+            first.querySelector('motion-page').lang === locale &&
+            first.querySelectorAll('[data-actor]').length === actors
+          )
+        },
+        {},
+        count,
+        locale,
+        actors,
       )
-      return (await page.$('iframe')).contentFrame()
+      assert.equal(await page.$('iframe'), null)
+      assert.ok(
+        await page.evaluate(
+          () => !window.getStoryboard && !window.__storyboard && !window.saveMotionScene,
+        ),
+      )
     }
-    const a = await frame()
-    await click('#addActor', a)
-    await a.waitForSelector('[data-actor="B"]')
-    await wait(520)
+    const local = (selector) => '[data-motion-host] >>> ' + selector
+    await nativeReady(1)
+    await click(local('#addActor'))
+    await nativeReady(1, 'en', 2)
     await page.select('header select', 'example-b')
-    await wait(380)
-    const b = await frame()
-    assert.equal(await b.$$eval('[data-actor]', (e) => e.length), 1)
+    await nativeReady(1)
     await page.select('header select', 'example-a')
-    await wait(380)
-    const restored = await frame()
-    assert.equal(await restored.$$eval('[data-actor]', (e) => e.length), 2)
+    await nativeReady(1, 'en', 2)
     await click('header button')
-    await page.waitForFunction(
-      () => document.querySelector('iframe').contentDocument?.documentElement.lang === 'zh-CN',
-    )
-    await frame()
+    await nativeReady(1, 'zh-CN', 2)
     await shot('react')
+    const oldSurface = await page.evaluateHandle(() =>
+      document
+        .querySelector('[data-motion-host]')
+        .shadowRoot.querySelector('#stage canvas')
+        .getContext('webgl2'),
+    )
+    await click('#toggle')
+    assert.equal(await page.$('[data-motion-host]'), null)
+    await page.waitForFunction((gl) => gl.isContextLost(), {}, oldSurface)
+    await oldSurface.dispose()
+    await click('#toggle')
+    await nativeReady(1, 'zh-CN', 2)
+    await viewport(1850, 900)
+    await page.goto(base + '/examples/react/?dual=1')
+    await nativeReady(2, 'en', 2)
+    await click(local('#addActor'))
+    await nativeReady(2, 'en', 3)
+    assert.deepEqual(
+      await page.evaluate(() =>
+        Array.from(document.querySelectorAll('[data-motion-host]'), (el) => [
+          el.shadowRoot.querySelector('motion-page').lang,
+          el.shadowRoot.querySelectorAll('[data-actor]').length,
+        ]),
+      ),
+      [
+        ['en', 3],
+        ['zh-CN', 1],
+      ],
+    )
+    await shot('dual')
+    await viewport(1440, 920)
+    await page.goto(base + '/examples/react/?demo=crossing')
+    await nativeReady(1, 'en', 2)
+    await click(local('#cutPlay'))
+    await wait(480)
+    await click(local('#cutPlay'))
+    assert.ok(await page.$eval(local('#clock'), (e) => Number(e.textContent) > 0))
+    await click(local('.trackGroup .tr:nth-child(2) .leftTrack button[title="Add action"]'))
+    await page.waitForSelector(local('#actionLibrary[open]'))
+    assert.equal(await page.$$eval(local('[data-action]'), (el) => el.length), 144)
+    await page.keyboard.press('Escape')
+    await page.waitForSelector(local('#actionLibrary[open]'), { hidden: true })
+    await shot('native-crossing')
+    // Keyboard events from the host must never control the editor.
+    await page.focus('#toggle')
+    const at = await page.$eval(local('#clock'), (e) => e.textContent)
+    await page.keyboard.press('ArrowRight')
+    await wait(90)
+    assert.equal(await page.$eval(local('#clock'), (e) => e.textContent), at)
+    await page.evaluate(() => {
+      const body = document.querySelector('[data-motion-host]').shadowRoot.querySelector('motion-body')
+      body.focus()
+    })
+    await page.keyboard.press('ArrowRight')
+    await wait(80)
+    assert.notEqual(await page.$eval(local('#clock'), (e) => e.textContent), at)
+    // Use a fresh preview project in each locale to capture translated default names.
+    for (const lang of ['en', 'zh-CN']) {
+      const context = await browser.createBrowserContext()
+      const example = await context.newPage()
+      try {
+        await example.setViewport({ width: 1440, height: 920 })
+        await example.goto(base + '/examples/react/?preview=1&lang=' + lang)
+        await example.waitForSelector('[data-labtool-motion][data-state=ready]')
+        await example.waitForSelector(local('#stage canvas'))
+        await example.$eval('header img', (image) => image.decode())
+        for (const [layout, width, height] of [
+          ['desktop', 1440, 920],
+          ['phone', 390, 844],
+        ]) {
+          await example.setViewport({ width, height })
+          await wait(350)
+          const details = await example.evaluate(() => {
+            const root = document.querySelector('[data-motion-host]').shadowRoot
+            return {
+              locale: root.querySelector('motion-page').lang,
+              actors: root.querySelectorAll('[data-actor]').length,
+              overflow: document.documentElement.scrollWidth > innerWidth,
+            }
+          })
+          assert.deepEqual(details, { locale: lang, actors: 2, overflow: false })
+          await example.screenshot({ path: out + '/react-' + lang + '-' + layout + '.png' })
+        }
+      } finally {
+        await context.close()
+      }
+    }
+    await page.goto(base + '/examples/react/?preview=1&lang=zh-CN')
+    await nativeReady(1, 'zh-CN', 2)
+    const link = await page.$eval('header .source', (el) => [
+      el.href,
+      el.target,
+      el.rel,
+      !!el.querySelector('svg'),
+    ])
+    assert.deepEqual(link, [
+      'https://github.com/labtool-ai/labtool-motion',
+      '_blank',
+      'noopener noreferrer',
+      true,
+    ])
+    await viewport(390, 844)
+    await wait(210)
+    assert.ok(await page.$eval(local('#stage'), (e) => e.clientWidth > 200 && e.clientHeight > 110))
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await shot('native-mobile')
+    await viewport(1400, 900)
     await page.goto(base + '/examples/vanilla/')
-    await frame()
+    await nativeReady(1, 'en', 2)
     assert.deepEqual(errors, [])
     assert.deepEqual(external, [])
     fs.writeFileSync(out + '/network.json', JSON.stringify(report, null, 2))

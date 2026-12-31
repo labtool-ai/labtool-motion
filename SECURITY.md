@@ -4,7 +4,7 @@ The development server listens only on loopback and serves the generated distrib
 
 ## Trust boundary
 
-The React wrapper shares its origin with the editor and uses an iframe for UI isolation. A same-origin frame has access to the host origin. Serve it only from a trusted location. Treat initial scene JSON as trusted application data. Actor names, clip IDs and imported files must come from authorized inputs. Do not accept arbitrary snapshots as a public upload API. Host permissions, identity, retention and tenant separation are the integrator's responsibility.
+The native React editor runs in the host document. Its shadow tree scopes selectors and styles. It shares the host page’s JavaScript privileges, storage and origin. Serve it only from a trusted location. Treat initial scene JSON as trusted application data. Actor names, clip IDs and imported files must come from authorized inputs. Do not accept arbitrary snapshots as a public upload API. Host permissions, identity, retention and tenant separation are the integrator's responsibility.
 
 Project data lives in local storage under a project-specific prefix. Use distinct, non-sensitive project IDs for different users. Clearing storage can remove projects. Screenshots, panoramas and imported model binaries last for the current session. A host that handles export and change callbacks decides what to do with the resulting data.
 

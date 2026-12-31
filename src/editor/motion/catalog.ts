@@ -1,4 +1,4 @@
-import { tr, keywords } from '../../locales/i18n'
+import type { I18n } from '../../locales/i18n'
 import manifest from '../../../assets/motions/manifest.json'
 
 type Preset = {
@@ -10,26 +10,31 @@ type Preset = {
   keywords?: string
   bearing?: number
 }
-export const presets: Record<string, Preset> = Object.fromEntries(
-  Object.entries(manifest).map(([id, item]) => [
-    id,
-    { ...item, label: tr('action_' + id), keywords: keywords(id) },
-  ]),
-)
-export const libraryName: Record<string, string> = { '100style': '100STYLE', quaternius: 'Quaternius' }
-const field = <K extends keyof Preset>(k: K): Record<string, Preset[K]> =>
-  Object.fromEntries(Object.entries(presets).map(([id, p]) => [id, p[k]]))
-export const librarySource = field('source')
-export const libraryDuration = field('duration')
-export const moves = field('label')
-const retired: Record<string, string> = {
-  sweep: tr('legSweep'),
-  stairs: tr('climbStairs'),
-  flip: tr('backflip'),
-  crawl: tr('crawl'),
+export function createCatalog({ tr, keywords }: I18n) {
+  const presets: Record<string, Preset> = Object.fromEntries(
+    Object.entries(manifest).map(([id, item]) => [
+      id,
+      { ...item, label: tr('action_' + id), keywords: keywords(id) },
+    ]),
+  )
+  const moves = Object.fromEntries(Object.entries(presets).map(([id, p]) => [id, p.label]))
+  const retired: Record<string, string> = {
+    sweep: tr('legSweep'),
+    stairs: tr('climbStairs'),
+    flip: tr('backflip'),
+    crawl: tr('crawl'),
+  }
+  const motionLabel = (type: string) => moves[type] || `${tr('replaceLabel')} ` + (retired[type] || type)
+  return { presets, moves, motionLabel }
 }
-export const motionLabel = (type: string) =>
-  moves[type] || `${tr('replaceLabel')} ` + (retired[type] || type)
+export const libraryName: Record<string, string> = { '100style': '100STYLE', quaternius: 'Quaternius' }
+export const librarySource: Record<string, string> = Object.fromEntries(
+  Object.entries(manifest).map(([id, p]) => [id, p.source]),
+)
+export const libraryDuration: Record<string, number> = Object.fromEntries(
+  Object.entries(manifest).map(([id, p]) => [id, p.duration]),
+)
+
 export const defaultOrder = [
   'walk',
   'run',
@@ -56,8 +61,8 @@ export const defaultOrder = [
   'darkWalk',
   'climb',
 ]
-export const types = [...new Set([...defaultOrder, ...Object.keys(presets)])].filter((k) =>
-  Object.hasOwn(presets, k),
+export const types = [...new Set([...defaultOrder, ...Object.keys(manifest)])].filter((k) =>
+  Object.hasOwn(manifest, k),
 )
 
 // Migrate references only. Old clips keep their duration, path and other fields.
@@ -73,7 +78,7 @@ export function normalizeActions(
         if (action.source === 'confident') action.type = 'proud'
         if (action.source === 'runway') action.type = 'strut'
       }
-      if (Object.hasOwn(presets, action.type)) action.source = librarySource[action.type]
+      if (Object.hasOwn(manifest, action.type)) action.source = librarySource[action.type]
       else delete action.source
       if (action.type === 'turn' && !Number.isFinite(action.degrees)) action.degrees = 90
     }

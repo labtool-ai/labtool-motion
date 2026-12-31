@@ -49,7 +49,7 @@ try {
        import { createElement } from 'react'
        import { renderToStaticMarkup } from 'react-dom/server'
        const html = renderToStaticMarkup(createElement(Motion, { projectId: 'smoke' }))
-       if (Motion !== LabToolMotion || !html.includes('<iframe')) throw Error('Invalid React export')`,
+       if (Motion !== LabToolMotion || !html.includes('data-labtool-motion') || html.includes('<iframe')) throw Error('Invalid React export')`,
     ],
     { cwd: host, stdio: 'inherit' },
   )

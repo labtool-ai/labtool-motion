@@ -1,0 +1,27 @@
+/* Shadow DOM contains the editor's selectors. This element is the local
+   viewport for floating controls and for the editor's responsive layout. */
+.motion-viewport {
+  all: initial;
+  display: block;
+  container: motion / size;
+  contain: strict;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  color-scheme: light;
+  direction: ltr;
+}
+motion-page {
+  display: block;
+  height: 100%;
+}
+motion-body {
+  outline: none;
+  overscroll-behavior: contain;
+}
+@container motion (max-width: 760px) {
+  motion-page motion-body,
+  motion-page motion-body.foldSide {
+    height: 100%;
+  }
+}

@@ -32,7 +32,7 @@
   <a href="#licenses">Licenses</a>
 </p>
 
-<p align="center"><strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a></p>
+<p align="center"><strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://labtool.ai/">LabTool AI website</a></p>
 
 ---
 
@@ -64,7 +64,7 @@ Open [the example launcher](http://127.0.0.1:4196/) after the build finishes. Th
 | [中文工作台](http://127.0.0.1:4196/studio/zh-CN.html) | Try the same tools in Simplified Chinese. |
 | [Two actors and guided tour](http://127.0.0.1:4196/studio/index.html?demo=crossing&tour=1) | Play a complete scene with two actors, two paths and a moving camera. |
 | [React host](http://127.0.0.1:4196/examples/react/) | Switch projects and languages, then save a JSON snapshot. |
-| [Plain HTML](http://127.0.0.1:4196/examples/vanilla/) | Try an iframe with no framework in the host page. |
+| [Plain HTML](http://127.0.0.1:4196/examples/vanilla/) | Mount the editor from a script module in a plain HTML page. |
 
 **Switch languages** using the links at the top of this README. In the standalone editor, open **LabTool Motion → 简体中文**. The editor reloads in the other language. Download any temporary stills first. In a React embed, the host controls the language through the `locale` prop.
 
@@ -114,6 +114,8 @@ The editor fetches models and motion files as needed. A blank single-actor scene
 ## Integration
 
 ### React
+
+**Local development build.** The React component in this checkout mounts directly in the host page. The published beta below uses the earlier embedding method. Try the [native React demo](http://127.0.0.1:4196/examples/react/?preview=1) after starting the local server. See [React hot updates](./docs/DEVELOPMENT.md#react-hot-updates) for Vite development.
 
 **Install without signing in.** Run these commands in the root of a React 18.3.1 or 19 project to install [v0.1.0-beta.1](https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.1) from GitHub Releases and copy the editor assets. No GitHub account, token or `.npmrc` setup is required.
 
@@ -178,14 +180,18 @@ node -e "require('node:fs').cpSync('../labtool-motion/dist/studio', 'public/labt
 
 ### Plain HTML
 
-Serve the same studio directory and embed a page directly. The [HTML example](./examples/vanilla/index.html) uses this approach.
+Build from this checkout and serve the studio directory. The [HTML example](./examples/vanilla/index.html) uses this approach.
 
 ```html
-<iframe
-  title="LabTool Motion"
-  src="/labtool-motion/index.html?demo=crossing&amp;project=my-shot"
-  style="width:100%;height:85dvh;border:0"
-></iframe>
+<div id="studio" style="height:85dvh"></div>
+<script type="module">
+  import { mountMotion } from '/labtool-motion/modules/embed.js'
+  const unmount = mountMotion(document.querySelector('#studio'), {
+    projectId: 'my-shot',
+    demo: 'crossing',
+    locale: 'en',
+  })
+</script>
 ```
 
 ## Storage and privacy
