@@ -16,6 +16,18 @@ for (const [file, translation] of [
   ['README.md', 'README.zh-CN.md'],
   ['README.zh-CN.md', 'README.md'],
 ]) {
+  test(`${file} links the no-login install command to the current release`, () => {
+    const { version } = JSON.parse(read('package.json'))
+    const releases = 'https://github.com/labtool-ai/labtool-motion/releases'
+    const archive = `${releases}/download/v${version}/labtool-motion-${version}.tgz`
+    const text = read(file)
+    assert.ok(text.includes(`${releases}/tag/v${version}`), 'Missing release link')
+    assert.ok(
+      text.includes(`npm install "@labtool-ai/motion@${archive}"`),
+      'Check the no-login install command',
+    )
+  })
+
   test(`${file} links to its translation, screenshots and local documentation`, () => {
     const text = withoutExamples(read(file))
     const header = text.split(/^## /m)[0]

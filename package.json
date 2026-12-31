@@ -1,6 +1,6 @@
 {
   "name": "@labtool/motion",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Embeddable 3D storyboard and camera editor for the browser",
   "private": true,
   "repository": {

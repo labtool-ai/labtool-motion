@@ -34,6 +34,8 @@
 
 <p align="center"><strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://labtool.ai/">LabTool AI website</a></p>
 
+<p align="center"><a href="https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> · Native React embedding · Five editor languages</p>
+
 ---
 
 ## Highlights
@@ -116,12 +118,12 @@ The editor fetches models and motion files as needed. A blank single-actor scene
 
 ### React
 
-**Local development build.** The React component in this checkout mounts directly in the host page. The published beta below uses the earlier embedding method. Try the [native React demo](http://127.0.0.1:4196/examples/react/?preview=1) after starting the local server. See [React hot updates](./docs/DEVELOPMENT.md#react-hot-updates) for Vite development.
+**Native React embedding.** v0.1.0-beta.2 mounts directly in the host page without an iframe. Each editor renders in its own shadow root. Give each scene a distinct `projectId` to edit multiple scenes side by side. After starting the local server, try the [crossing demo](http://127.0.0.1:4196/examples/react/?preview=1) or [two editors on one page](http://127.0.0.1:4196/examples/react/?dual=1).
 
-**Install without signing in.** Run these commands in the root of a React 18.3.1 or 19 project to install [v0.1.0-beta.1](https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.1) from GitHub Releases and copy the editor assets. No GitHub account, token or `.npmrc` setup is required.
+**Install without signing in.** Use matching React and React DOM versions (18.3.1 or 19) in your host project. Run these commands to install [v0.1.0-beta.2](https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2) from GitHub Releases and copy its editor assets. No GitHub account, token or `.npmrc` setup is required.
 
 ```sh
-npm install "@labtool-ai/motion@https://github.com/labtool-ai/labtool-motion/releases/download/v0.1.0-beta.1/labtool-motion-0.1.0-beta.1.tgz"
+npm install "@labtool-ai/motion@https://github.com/labtool-ai/labtool-motion/releases/download/v0.1.0-beta.2/labtool-motion-0.1.0-beta.2.tgz"
 node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
 ```
 
@@ -138,12 +140,17 @@ export function ShotEditor() {
       projectId="shot-001"
       editorBase="/labtool-motion/"
       locale="en"
+      demo="crossing"
       style={{ height: '85dvh' }}
       onError={(error) => console.error(error.message)}
     />
   )
 }
 ```
+
+**Follow the host language.** Pass your app's current language to `locale`. Motion loads English (`en`), Simplified Chinese (`zh-CN`), Traditional Chinese (`zh-Hant`), Japanese (`ja`) or Korean (`ko`) on demand. Keep `projectId` stable to preserve saved edits and custom names. Changing languages remounts the editor, so download temporary stills and keep copies of imported files first. [See desktop and phone previews in all five languages](./docs/INTEGRATION.md#native-editor-previews).
+
+**Upgrading from beta.1.** Replace the entire hosted `dist/studio/` directory when updating the package. Keep the same origin and project ID. If you read the scene through the iframe, switch to `ref.current?.getScene()` and the component callbacks. Keep `demo="crossing"` to start a new project with two actors or omit it to start with one.
 
 Use `initialScene` to seed a new project, `onChange` for snapshots and `onExport` to handle exported files. The [React example](./examples/react/index.tsx) shows project switching and `getScene()`. See the [component API and scene format](./docs/INTEGRATION.md) for the full contract.
 
@@ -152,7 +159,7 @@ Use `initialScene` to seed a new project, `onChange` for snapshots and `onExport
 
 For a local `.tgz` or a source build, change the import path in the example above to `@labtool/motion`.
 
-**Local tarball.** Get the `.tgz` and `SHA256SUMS` from [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases). Verify the checksum, rename the archive to `labtool-motion.tgz` and run the following commands in a React 18.3 or 19 project. This works without GitHub Packages access. The package has not been published to npmjs.com.
+**Local tarball.** Get the `.tgz` and `SHA256SUMS` from [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases). Verify the checksum, rename the archive to `labtool-motion.tgz` and run the following commands in a React 18.3.1 or 19 project. This works without GitHub Packages access. The package has not been published to npmjs.com.
 
 ```sh
 npm install ./labtool-motion.tgz
@@ -161,10 +168,10 @@ node -e "require('node:fs').cpSync('node_modules/@labtool/motion/dist/studio', '
 
 To test recent changes, download the tarball under **Artifacts** from a successful [main branch build](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain).
 
-**GitHub Packages.** If you have access to the private package, [configure access](./docs/INTEGRATION.md#github-packages) in your React app, then install the package and copy the editor files. Use the same import as in the example above.
+**GitHub Packages.** This private channel requires separate maintainer approval. Once the version is available and you have read access, [configure authentication](./docs/INTEGRATION.md#github-packages) and run the commands below. You can use the public GitHub Release above while approval is pending.
 
 ```sh
-npm install @labtool-ai/motion@beta
+npm install @labtool-ai/motion@0.1.0-beta.2 --registry=https://npm.pkg.github.com
 node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
 ```
 
@@ -181,7 +188,7 @@ node -e "require('node:fs').cpSync('../labtool-motion/dist/studio', 'public/labt
 
 ### Plain HTML
 
-Build from this checkout and serve the studio directory. The [HTML example](./examples/vanilla/index.html) uses this approach.
+Serve the package’s `dist/studio/` directory as described above. Call the returned `unmount()` function when removing the editor. The [HTML example](./examples/vanilla/index.html) uses this approach.
 
 ```html
 <div id="studio" style="height:85dvh"></div>
@@ -215,7 +222,7 @@ Build from this checkout and serve the studio directory. The [HTML example](./ex
 
 Pull requests to `main` and pushes to `main` run lint, tests and package verification. Each successful [workflow run](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml) stores its tarball for 14 days. You can also start a build from Actions.
 
-Run `npm run build` again after editing the source, then refresh. The browser tests require a build. Set `CHROME_PATH` if the browser is installed outside the default locations.
+For the standalone preview, rebuild with `npm run build` after edits and refresh the page. For Vite hosts, follow the [Fast Refresh guide](./docs/DEVELOPMENT.md#react-hot-updates). The browser tests require a build. Set `CHROME_PATH` if the browser is installed outside the default locations.
 
 ### Troubleshooting
 

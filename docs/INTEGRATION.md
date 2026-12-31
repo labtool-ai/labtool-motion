@@ -1,6 +1,6 @@
 # Integration
 
-The native React component and HTML helper in this guide are available in the source checkout. The published `v0.1.0-beta.1` still uses an iframe. See [source development and hot updates](DEVELOPMENT.md#react-hot-updates) for the local workflow.
+[v0.1.0-beta.2](https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2) includes the native React component and the HTML mount helper. When upgrading from beta.1, replace the hosted studio directory with the matching package assets. See [source development and hot updates](DEVELOPMENT.md#react-hot-updates) for the local workflow.
 
 ## Native editor previews
 
@@ -16,15 +16,15 @@ The native React component and HTML helper in this guide are available in the so
 
 The GitHub build is named `@labtool-ai/motion` to match the organization that owns the repository. You need read access to the private package. The release tarball and source checkout continue to use `@labtool/motion`.
 
-After the first GitHub Packages release, authenticate in the consuming project. For local use, supply your GitHub username and a personal access token (classic) with `read:packages` at the password prompt. Keep credentials out of the repository.
+GitHub Packages requires a separate manual publication. Check version availability before installing. For a public download, use the [release tarball](../README.md#react). For local use, supply your GitHub username and a personal access token (classic) with `read:packages` at the password prompt. Keep credentials out of the repository.
 
 ```sh
 npm login --scope=@labtool-ai --auth-type=legacy --registry=https://npm.pkg.github.com
-npm install @labtool-ai/motion@beta
+npm install @labtool-ai/motion@0.1.0-beta.2 --registry=https://npm.pkg.github.com
 node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
 ```
 
-Use `import { LabToolMotion } from '@labtool-ai/motion'` in the component example below. Replace `beta` with a specific published version to pin a build.
+Use `import { LabToolMotion } from '@labtool-ai/motion'` in the component example below. The `beta` channel can lag behind GitHub Releases.
 
 In GitHub Actions, grant the consuming repository read access under **Package settings → Manage Actions access**. Give the install job `packages: read`, set up Node with `scope: '@labtool-ai'` and `registry-url: https://npm.pkg.github.com`, then provide `NODE_AUTH_TOKEN: ${{ github.token }}` only for installation. See [GitHub's npm registry guide](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry).
 
@@ -67,7 +67,7 @@ export function Studio({ language }: { language: Locale }) {
 }
 ```
 
-Use the source build for these locales. The published beta supports only English and Simplified Chinese.
+All five locales are included from v0.1.0-beta.2 onward. The default is English.
 
 ### Component API
 
