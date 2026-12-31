@@ -1,0 +1,104 @@
+name: Stage npm package for approval
+run-name: Stage @labtool/motion from ${{ inputs.tag }} for npm approval
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published GitHub Release tag, for example v0.1.0-beta.1
+        type: string
+        required: true
+      confirm:
+        description: I authorize staging this version of @labtool/motion for public release after npm approval
+        type: boolean
+        required: true
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: labtool-motion-npm-stage
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    # Only josephxie1 can initiate a fresh run from the canonical main branch.
+    # Requiring a new dispatch also prevents replaying a previous confirmation.
+    if: >-
+      github.repository_id == '1518953164' && github.ref == 'refs/heads/main' &&
+      github.actor_id == '75593559' && github.run_attempt == '1' && inputs.confirm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      channel: ${{ steps.candidate.outputs.channel }}
+      sha256: ${{ steps.candidate.outputs.sha256 }}
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.2
+          package-manager-cache: false
+      - name: Fetch the published release and its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          node --input-type=module -e 'import {releaseVersion} from "./scripts/release.mjs"; releaseVersion(process.env.TAG)'
+          published=$(gh release view "$TAG" --json tagName,isDraft --jq 'select(.isDraft == false) | .tagName')
+          test "$published" = "$TAG"
+          gh release download "$TAG" --dir artifacts/release \
+            --pattern "labtool-motion-${TAG#v}.tgz" --pattern SHA256SUMS
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify release and prepare registry manifest
+        id: candidate
+        run: npm run npm:prepare -- "$TAG"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-candidate
+          path: artifacts/npm-stage/*.tgz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  stage:
+    needs: prepare
+    if: github.run_attempt == '1' && inputs.confirm
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      # Keep repository code and install scripts out of the OIDC job.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.2
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-candidate
+          path: candidate
+      - name: Submit for approval on npmjs.com
+        working-directory: candidate
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+          CHANNEL: ${{ needs.prepare.outputs.channel }}
+          EXPECTED_SHA: ${{ needs.prepare.outputs.sha256 }}
+        run: |
+          package="labtool-motion-${TAG#v}.tgz"
+          test -s "$package"
+          test "$(sha256sum "$package")" = "$EXPECTED_SHA  $package"
+          if [[ "$TAG" == *-* ]]; then
+            test "$CHANNEL" = beta
+          else
+            test "$CHANNEL" = latest
+          fi
+          npm stage publish "./$package" --ignore-scripts --access public \
+            --registry=https://registry.npmjs.org/ --tag "$CHANNEL"
+          echo "Pending maintainer approval with 2FA in npm's Staged Packages tab." >> "$GITHUB_STEP_SUMMARY"

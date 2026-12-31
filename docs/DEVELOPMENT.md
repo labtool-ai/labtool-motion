@@ -103,8 +103,20 @@ CI checks the tagged revision, matches the tag to the package, lockfile and chan
 
 If a run fails, inspect the workflow logs and check for an existing release or draft before retrying. Re-run a transient failure against the original tag. For changed code, use a new version. The workflow never overwrites existing release assets.
 
-## npm registry
+## npm staging and approval
 
-The private manifest and `prepublishOnly` guard block npm publication. The workflows have no npm credentials or OIDC permission. Follow [the review checklist](THIRD_PARTY_AUDIT.md#before-making-public) separately before a public release.
+The [npm workflow](https://github.com/labtool-ai/labtool-motion/actions/workflows/npm-publish.yml) runs only by manual dispatch. Tags, PRs, merges and GitHub Releases cannot trigger it. The checkout and GitHub tarball retain `private: true` and the `prepublishOnly` guard. Only the npm candidate has those fields removed.
 
-For a future npm rollout, confirm ownership of the `@labtool` scope and package first. Configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `labtool-ai/labtool-motion` and a dedicated publishing workflow. Grant `id-token: write` only to the approved publishing job. Review the registry guards separately and use the `beta` dist-tag for prereleases.
+### One-time setup
+
+1. Confirm publishing rights for `@labtool/motion`, enable npm two-factor authentication and complete the [public release checklist](THIRD_PARTY_AUDIT.md#before-making-public).
+2. **New package warning.** If the package does not yet have settings on npm, an authorized maintainer must first establish it. Even the first manual staging of a new package creates a public `0.0.0-stage` placeholder. Wait for authorization before doing this. The GitHub workflow has no account credentials or fallback token for bootstrapping.
+3. After merging the workflow, configure **Settings → Trusted Publisher → GitHub Actions** on the npm package. Use GitHub owner `labtool-ai`, repository `labtool-motion`, workflow filename `npm-publish.yml` and leave the environment blank. Allow staging only. Leave direct publishing and dist-tag management disabled. See [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/).
+
+### Run a release
+
+1. Review the GitHub Release, its tag and its assets. In **Actions → Stage npm package for approval → Run workflow**, choose `main`, enter the exact published tag and check the confirmation box. Only the configured GitHub account (`josephxie1`, ID `75593559`) can start this process. A retry requires a fresh dispatch.
+2. The read-only job downloads the GitHub Release tarball and checksum. It verifies the archive, package name, repository and version, then rewrites only the registry manifest in a separate copy. The staging job verifies the candidate digest and uses short-lived OIDC credentials to run `npm stage publish`. All prereleases use `beta`. Stable versions use `latest`.
+3. In npm's **Staged Packages** tab, check the version, files and dist-tag. An authorized maintainer must approve with 2FA to make the version public. Reject unexpected submissions. The workflow never approves a version. See [npm staged publishing](https://docs.npmjs.com/staged-publishing/).
+
+For a local rehearsal after preparing the GitHub Release files, run `npm run npm:prepare -- v0.1.0-beta.1`. This only writes the candidate to `artifacts/npm-stage/`. It makes no registry request.

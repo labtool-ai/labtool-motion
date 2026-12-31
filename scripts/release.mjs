@@ -10,9 +10,13 @@ const tagPattern = new RegExp(
   `^v(?:${number})(?:\\.(?:${number})){2}(?:-${identifier}(?:\\.${identifier})*)?$`,
 )
 
-export function releaseNotes(tag, manifest, lock, changelog) {
+export function releaseVersion(tag) {
   assert.match(tag, tagPattern, 'Expected a tag like v1.0.0 or v1.0.0-beta.1')
-  assert.equal(tag, 'v' + manifest.version, 'Tag does not match package.json')
+  return tag.slice(1)
+}
+
+export function releaseNotes(tag, manifest, lock, changelog) {
+  assert.equal(releaseVersion(tag), manifest.version, 'Tag does not match package.json')
   assert.equal(lock.version, manifest.version, 'Lockfile version mismatch')
   assert.equal(lock.packages[''].version, manifest.version, 'Lockfile root version mismatch')
   const heading = `[${manifest.version}]`
