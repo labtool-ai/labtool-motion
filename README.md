@@ -5,6 +5,8 @@
 
 <h1 align="center">LabTool Motion</h1>
 
+<p align="center">README &nbsp; <strong>English</strong> · <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-Hant.md" lang="zh-Hant">繁體中文</a> · <a href="./README.ja.md" lang="ja">日本語</a> · <a href="./README.ko.md" lang="ko">한국어</a></p>
+
 <p align="center"><strong>Block a scene in 3D and rehearse camera moves in your browser.</strong></p>
 
 <p align="center">
@@ -41,9 +43,7 @@
   <a href="#licenses">Licenses</a>
 </p>
 
-<p align="center">README &nbsp; <strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://labtool.ai/">LabTool AI website</a></p>
-
-<p align="center"><a href="https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> · Native React embedding · Five editor languages</p>
+<p align="center"><a href="https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> · Native React embedding · Five editor languages · <a href="https://labtool.ai/">LabTool AI website</a></p>
 
 ---
 
@@ -253,4 +253,4 @@ The original code is licensed under [MIT](./LICENSE). Third-party code, fonts, m
 
 The clips were selected, trimmed, reoriented, looped or retimed and retargeted to the editor's rigs. Screenshots show the resulting adaptations. Before redistribution, review the [per-clip sources](./licenses/CLIPS.txt), [asset licenses](./licenses/README.md) and [redistribution checklist](./docs/THIRD_PARTY_AUDIT.md#redistribution-checklist).
 
-<p align="center"><a href="./README.zh-CN.md">简体中文</a> · <a href="#readme-top">Back to top</a></p>
+<p align="center">README &nbsp; <strong>English</strong> · <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-Hant.md" lang="zh-Hant">繁體中文</a> · <a href="./README.ja.md" lang="ja">日本語</a> · <a href="./README.ko.md" lang="ko">한국어</a> · <a href="#readme-top">Back to top</a></p>

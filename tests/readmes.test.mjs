@@ -12,10 +12,12 @@ function links(text) {
   ]
 }
 
-for (const [file, translation] of [
-  ['README.md', 'README.zh-CN.md'],
-  ['README.zh-CN.md', 'README.md'],
-]) {
+const languages = JSON.parse(read('src/locales/languages.json'))
+const hosts = JSON.parse(read('examples/react/labels.json'))
+const readme = (locale) => (locale === 'en' ? 'README.md' : `README.${locale}.md`)
+
+for (const locale of Object.keys(languages)) {
+  const file = readme(locale)
   test(`${file} links the no-login install command to the current release`, () => {
     const { version } = JSON.parse(read('package.json'))
     const releases = 'https://github.com/labtool-ai/labtool-motion/releases'
@@ -28,13 +30,28 @@ for (const [file, translation] of [
     )
   })
 
-  test(`${file} links to its translation, screenshots and local documentation`, () => {
+  test(`${file} separates README languages from live editor links`, () => {
     const text = withoutExamples(read(file))
     const header = text.split(/^## /m)[0]
     const footer = text.trim().split(/\n\n+/).at(-1)
-    for (const section of [header, footer]) {
-      assert.ok(links(section).includes(`./${translation}`), 'Missing language switch')
+    for (const [tag, { name }] of Object.entries(languages)) {
+      const link = `<a href="./${readme(tag)}" lang="${tag}">${name}</a>`
+      for (const section of [header, footer]) {
+        if (locale === tag) {
+          assert.ok(section.includes(`<strong>${name}</strong>`), 'Highlight the current language')
+          assert.ok(!links(section).includes(`./${file}`), 'Avoid linking to the current README')
+        } else {
+          assert.ok(section.includes(link), `Missing README switch for ${tag}`)
+        }
+      }
+      const url = `https://labtool.ai${hosts[tag].path}motion/`
+      assert.ok(header.includes(`<a href="${url}" lang="${tag}">${name}</a>`), url)
     }
+  })
+
+  test(`${file} links to its screenshots and local documentation`, () => {
+    const text = withoutExamples(read(file))
+    const header = text.split(/^## /m)[0]
     assert.ok(links(header).includes('./docs/images/labtool.svg'))
     for (const link of links(text)) {
       if (/^https?:/.test(link)) continue

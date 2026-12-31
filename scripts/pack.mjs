@@ -55,10 +55,10 @@ try {
   )
 
   const installed = path.join(host, 'node_modules', manifest.name)
+  const locales = Object.keys(JSON.parse(fs.readFileSync('src/locales/languages.json', 'utf8')))
   for (const file of [
     manifest.types,
-    'README.md',
-    'README.zh-CN.md',
+    ...locales.map((locale) => (locale === 'en' ? 'README.md' : `README.${locale}.md`)),
     'CHANGELOG.md',
     'LICENSE',
     'licenses/CLIPS.txt',

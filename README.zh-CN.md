@@ -5,6 +5,8 @@
 
 <h1 align="center">LabTool Motion</h1>
 
+<p align="center">文档语言 &nbsp; <a href="./README.md" lang="en">English</a> · <strong>简体中文</strong> · <a href="./README.zh-Hant.md" lang="zh-Hant">繁體中文</a> · <a href="./README.ja.md" lang="ja">日本語</a> · <a href="./README.ko.md" lang="ko">한국어</a></p>
+
 <p align="center"><strong>用 3D 分镜预演人物走位和运镜。</strong></p>
 
 <p align="center">
@@ -41,9 +43,7 @@
   <a href="#授权与署名">授权说明</a>
 </p>
 
-<p align="center">文档语言 &nbsp; <a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="https://labtool.ai/zh/">LabTool AI 官网</a></p>
-
-<p align="center"><a href="https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> · 原生 React 嵌入 · 五种编辑器语言</p>
+<p align="center"><a href="https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> · 原生 React 嵌入 · 五种编辑器语言 · <a href="https://labtool.ai/zh/">LabTool AI 官网</a></p>
 
 ---
 
@@ -253,4 +253,4 @@ node -e "require('node:fs').cpSync('../labtool-motion/dist/studio', 'public/labt
 
 动作经过选段、裁切、朝向校正、循环或时间调整，并重定向至编辑器的人物骨骼。截图展示了这些适配结果。再次分发前，请查看[逐条动作来源](./licenses/CLIPS.txt)、[素材许可清单](./licenses/README.md)和[再分发检查清单](./docs/THIRD_PARTY_AUDIT.md#redistribution-checklist)。
 
-<p align="center"><a href="./README.md">English</a> · <a href="#readme-top">返回顶部</a></p>
+<p align="center">文档语言 &nbsp; <a href="./README.md" lang="en">English</a> · <strong>简体中文</strong> · <a href="./README.zh-Hant.md" lang="zh-Hant">繁體中文</a> · <a href="./README.ja.md" lang="ja">日本語</a> · <a href="./README.ko.md" lang="ko">한국어</a> · <a href="#readme-top">返回顶部</a></p>
