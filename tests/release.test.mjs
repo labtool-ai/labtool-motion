@@ -11,7 +11,7 @@ const lock = JSON.parse(read('package-lock.json'))
 const tag = 'v' + manifest.version
 const changes = read('CHANGELOG.md')
 
-test('the current release has English notes and registry publication stays disabled', () => {
+test('the current release has English notes and the source manifest stays private', () => {
   assert.equal(manifest.private, true)
   assert.ok(manifest.scripts.prepublishOnly)
   assert.ok(manifest.files.includes('CHANGELOG.md'))

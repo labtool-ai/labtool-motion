@@ -1,5 +1,5 @@
-name: Stage npm package for approval
-run-name: Stage @labtool/motion from ${{ inputs.tag }} for npm approval
+name: Publish to npm
+run-name: Publish @labtool/motion from ${{ inputs.tag }} to npmjs.com
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
         type: string
         required: true
       confirm:
-        description: I authorize staging this version of @labtool/motion for public release after npm approval
+        description: Publish this version of @labtool/motion publicly on npmjs.com now. No further approval.
         type: boolean
         required: true
         default: false
@@ -17,16 +17,17 @@ on:
 permissions: {}
 
 concurrency:
-  group: labtool-motion-npm-stage
+  group: labtool-motion-npm-publish
   cancel-in-progress: false
 
 jobs:
   prepare:
     # Only josephxie1 can initiate a fresh run from the canonical main branch.
     # Requiring a new dispatch also prevents replaying a previous confirmation.
-    if: >-
-      github.repository_id == '1518953164' && github.ref == 'refs/heads/main' &&
-      github.actor_id == '75593559' && github.run_attempt == '1' && inputs.confirm
+    if: &authorized >-
+      github.event_name == 'workflow_dispatch' && github.repository_id == '1518953164' &&
+      github.ref == 'refs/heads/main' && github.actor_id == '75593559' &&
+      github.triggering_actor == github.actor && github.run_attempt == '1' && inputs.confirm
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -49,6 +50,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
+          test "$GITHUB_REF" = refs/heads/main
           node --input-type=module -e 'import {releaseVersion} from "./scripts/release.mjs"; releaseVersion(process.env.TAG)'
           published=$(gh release view "$TAG" --json tagName,isDraft --jq 'select(.isDraft == false) | .tagName')
           test "$published" = "$TAG"
@@ -61,14 +63,14 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-candidate
-          path: artifacts/npm-stage/*.tgz
+          path: artifacts/npm-candidate/*.tgz
           if-no-files-found: error
           compression-level: 0
           retention-days: 1
 
-  stage:
+  publish:
     needs: prepare
-    if: github.run_attempt == '1' && inputs.confirm
+    if: *authorized
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -83,14 +85,18 @@ jobs:
         with:
           name: npm-candidate
           path: candidate
-      - name: Submit for approval on npmjs.com
+      - name: Publish the verified package via npm trusted publishing
         working-directory: candidate
         shell: bash
         env:
           TAG: ${{ inputs.tag }}
           CHANNEL: ${{ needs.prepare.outputs.channel }}
           EXPECTED_SHA: ${{ needs.prepare.outputs.sha256 }}
+          NPM_CONFIG_USERCONFIG: /dev/null
         run: |
+          test -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}"
+          test -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}"
+          unset NODE_AUTH_TOKEN NPM_TOKEN NPM_ID_TOKEN
           package="labtool-motion-${TAG#v}.tgz"
           test -s "$package"
           test "$(sha256sum "$package")" = "$EXPECTED_SHA  $package"
@@ -99,6 +105,6 @@ jobs:
           else
             test "$CHANNEL" = latest
           fi
-          npm stage publish "./$package" --ignore-scripts --access public \
+          npm publish "./$package" --ignore-scripts --access public \
             --registry=https://registry.npmjs.org/ --tag "$CHANNEL"
-          echo "Pending maintainer approval with 2FA in npm's Staged Packages tab." >> "$GITHUB_STEP_SUMMARY"
+          echo "Published @labtool/motion@${TAG#v} to npmjs.com with dist-tag $CHANNEL." >> "$GITHUB_STEP_SUMMARY"

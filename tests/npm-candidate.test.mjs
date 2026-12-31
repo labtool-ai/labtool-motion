@@ -60,7 +60,7 @@ test('only the registry manifest changes and prereleases cannot use latest', asy
   }
 })
 
-test('reject corrupt, incomplete or misdirected npm candidates before staging', async () => {
+test('reject corrupt, incomplete or misdirected npm candidates before publication', async () => {
   const [tag, archive, checksum] = await release('1.0.0')
   await assert.rejects(npmCandidate(tag, archive, checksum.slice(1)), /checksum mismatch/)
   await assert.rejects(npmCandidate('v1.0.1', archive, checksum), /checksum mismatch/)

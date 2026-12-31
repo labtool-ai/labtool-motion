@@ -36,7 +36,7 @@ export async function npmCandidate(tag, archive, checksum) {
       assert.equal(pkg.repository?.url, 'git+https://github.com/labtool-ai/labtool-motion.git')
       assert.equal(pkg.private, true)
       assert.equal(pkg.publishConfig, undefined, 'Registry overrides are not allowed')
-      // Only the candidate can be staged. Keep the source and GitHub tarball private.
+      // Only the candidate can be published. Keep the source and GitHub tarball private.
       delete pkg.private
       delete pkg.scripts
       delete pkg.devDependencies
@@ -67,8 +67,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     fs.readFileSync(`artifacts/release/labtool-motion-${version}.tgz`),
     fs.readFileSync('artifacts/release/SHA256SUMS', 'utf8'),
   )
-  fs.mkdirSync('artifacts/npm-stage', { recursive: true })
-  fs.writeFileSync('artifacts/npm-stage/' + candidate.filename, candidate.bytes)
+  fs.mkdirSync('artifacts/npm-candidate', { recursive: true })
+  fs.writeFileSync('artifacts/npm-candidate/' + candidate.filename, candidate.bytes)
   const metadata = `channel=${candidate.channel}\nsha256=${sha256(candidate.bytes)}\n`
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, metadata)
   console.log(candidate.filename, metadata)
