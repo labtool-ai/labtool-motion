@@ -32,7 +32,7 @@
   <a href="#授权与署名">授权说明</a>
 </p>
 
-<p align="center"><a href="./README.md">English</a> · <strong>简体中文</strong></p>
+<p align="center"><a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="https://labtool.ai/zh/">LabTool AI 官网</a></p>
 
 ---
 
@@ -64,7 +64,7 @@ npm run dev
 | [English editor](http://127.0.0.1:4196/studio/index.html) | 使用英文界面体验同一套工具。 |
 | [双人交叉走动与新手引导](http://127.0.0.1:4196/studio/zh-CN.html?demo=crossing&tour=1) | 播放两个人物、两条轨迹和一个运动镜头组成的示例。 |
 | [React 示例](http://127.0.0.1:4196/examples/react/) | 切换项目和语言，保存当前场景的 JSON 快照。 |
-| [普通 HTML 示例](http://127.0.0.1:4196/examples/vanilla/) | 用 iframe 嵌入编辑器，宿主页面无需前端框架。 |
+| [普通 HTML 示例](http://127.0.0.1:4196/examples/vanilla/) | 通过脚本模块将编辑器挂载到普通网页。 |
 
 **切换语言**时，点击本页顶部的 English 可以阅读英文 README。独立编辑器在左上角 **LabTool Motion → English** 切换界面语言。切换会重新加载页面，请先下载需要保留的截图。React 嵌入版通过 `locale` 属性控制语言。
 
@@ -114,6 +114,8 @@ npm run dev
 ## 接入应用
 
 ### React
+
+**本地开发版。** 本分支的 React 组件直接挂载到宿主页面。下方已发布的 Beta 安装包仍使用旧版嵌入方式。启动本地服务后，打开[原生 React 示例](http://127.0.0.1:4196/examples/react/?preview=1&lang=zh-CN)。使用 Vite 开发时可参考[源码热更新指南](./docs/DEVELOPMENT.md#react-hot-updates)。
 
 **免登录安装。** 在 React 18.3.1 或 19 项目的根目录运行以下命令，从 GitHub Releases 安装 [v0.1.0-beta.1](https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.1) 并复制编辑器资源。无需 GitHub 账号、访问令牌或 `.npmrc` 配置。
 
@@ -178,14 +180,18 @@ node -e "require('node:fs').cpSync('../labtool-motion/dist/studio', 'public/labt
 
 ### 普通 HTML
 
-将相同的编辑器目录作为静态文件提供，直接嵌入页面。可参考 [HTML 示例源码](./examples/vanilla/index.html)。
+先从本分支源码构建，再将编辑器目录作为静态文件提供。可参考 [HTML 示例源码](./examples/vanilla/index.html)。
 
 ```html
-<iframe
-  title="LabTool Motion"
-  src="/labtool-motion/zh-CN.html?demo=crossing&amp;project=my-shot"
-  style="width:100%;height:85dvh;border:0"
-></iframe>
+<div id="studio" style="height:85dvh"></div>
+<script type="module">
+  import { mountMotion } from '/labtool-motion/modules/embed.js'
+  const unmount = mountMotion(document.querySelector('#studio'), {
+    projectId: 'my-shot',
+    demo: 'crossing',
+    locale: 'zh-CN',
+  })
+</script>
 ```
 
 ## 数据保存与隐私

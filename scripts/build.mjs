@@ -33,18 +33,26 @@ const css = ['studio', 'typography', 'action-library', 'camera-inspector', 'onbo
   .map((name) => read('src/styles/' + name + '.css'))
   .join('\n')
 write(out + '/studio.css', css)
+// The embedded editor has its own shadow tree and uses the size of its host.
+const embeddedCSS = css
+  .replace(/:root|\bhtml\b/g, 'motion-page')
+  .replace(/\bbody\b/g, 'motion-body')
+  .replace(/@media (?=\((?:min|max)-(?:width|height):)/g, '@container motion ')
+  .replace(/(\d)(?:d|s)?v([wh])\b/g, '$1cq$2')
+write(out + '/embed.css', read('src/styles/embed.css') + '\n' + embeddedCSS)
 const shared = {
+  loader: { '.html': 'text' },
   format: 'esm',
   bundle: true,
   target: 'es2022',
   minify: true,
   legalComments: 'eof',
   jsx: 'automatic',
-  define: { 'process.env.NODE_ENV': '"production"' },
+  define: { 'process.env.NODE_ENV': '"production"', 'import.meta.hot': 'undefined' },
 }
 const stats = await build({
   ...shared,
-  entryPoints: ['src/start.ts'],
+  entryPoints: ['src/start.ts', 'src/embed.tsx'],
   outdir: out + '/modules',
   splitting: true,
   chunkNames: '[name]-[hash]',
@@ -53,20 +61,26 @@ const stats = await build({
 await build({
   ...shared,
   entryPoints: ['src/react/index.tsx'],
-  external: ['react', 'react/jsx-runtime'],
-  outfile: 'dist/react/index.js',
-  minify: false,
+  external: ['react', 'react-dom'],
+  splitting: true,
+  chunkNames: 'chunks/[name]-[hash]',
+  outdir: 'dist/react',
 })
 execFileSync(process.execPath, ['node_modules/typescript/bin/tsc', '-p', 'tsconfig.types.json'], {
   stdio: 'inherit',
 })
+copy('artifacts/declarations/react/index.d.ts', 'dist/react/index.d.ts')
 copy('examples/index.html', 'dist/index.html')
 copy('examples/vanilla', 'dist/examples/vanilla')
 copy('examples/react/index.html', 'dist/examples/react/index.html')
+copy('docs/images/labtool.svg', 'dist/examples/react/labtool.svg')
 await build({
   ...shared,
   entryPoints: ['examples/react/index.tsx'],
-  outfile: 'dist/examples/react/example.js',
+  outdir: 'dist/examples/react',
+  entryNames: 'example',
+  chunkNames: 'chunks/[name]-[hash]',
+  splitting: true,
 })
 const dependencies = [
   ...new Set(

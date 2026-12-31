@@ -5,6 +5,7 @@ The [MIT license](../LICENSE) applies only to original project code. The followi
 | Material | License or record | Included material |
 | --- | --- | --- |
 | React 18.3.1, React DOM 18.3.1, Scheduler 0.23.2 | [React](react-MIT.txt), [React DOM](react-dom-MIT.txt), [Scheduler](scheduler-MIT.txt) | Bundled studio UI. The React wrapper uses the host's React. |
+| GitHub Octicons | [MIT](octicons-MIT.txt) | [mark-github-24](https://github.com/primer/octicons/blob/main/icons/mark-github-24.svg) in the React preview link. |
 | three 0.182.0 and three-mesh-bvh 0.9.8 | [Three.js](three-MIT.txt), [BVH](three-mesh-bvh-MIT.txt) | Renderer, controls, GLTF utilities, spatial indexing |
 | loose-envify, js-tokens | [MIT](loose-envify-MIT.txt), [MIT](js-tokens-MIT.txt) | React dependency chain, included for completeness |
 | Hugeicons Core Free 4.4.0 | [MIT](hugeicons-MIT.txt) | Selected paths serialized as SVG |

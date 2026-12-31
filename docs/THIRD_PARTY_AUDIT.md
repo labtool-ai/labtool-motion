@@ -9,6 +9,7 @@ The review covers the standalone browser studio, the React entry point, the asse
 | Material | Finding | Treatment |
 | --- | --- | --- |
 | React, React DOM, Scheduler, Three.js and three-mesh-bvh | MIT notices in the installed packages | Distribute the exact notices with the editor. React used by the host stays a peer dependency. |
+| GitHub Octicons | [MIT](../licenses/octicons-MIT.txt) | The [GitHub mark](https://github.com/primer/octicons/blob/main/icons/mark-github-24.svg) links to the repository in the React example. Retain the notice. |
 | Hugeicons Core Free 4.4.0 | MIT notice in the package used for the SVG subset | Include the notice. No Pro assets. |
 | Inter Latin variable font | SIL OFL 1.1 | Keep the original WOFF2 and the complete font license together. No renaming or alteration of the font. |
 | Standard body, morphs and rig | MakeHuman asset data packaged via humanoid-kit. See [upstream asset policy](https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/LICENSE.md) and the [pack's per-file provenance](../licenses/body-provenance.md). Body pack CC0, kit code MIT. | Only compiled geometry, weights and shape targets. No MakeHuman application code, adult anatomy add-on or creator toolchain. Preserve the CC0 text and kit credits. |

@@ -1,5 +1,4 @@
 import { Vector3 as V, Quaternion as Q, Matrix4, MathUtils } from 'three'
-import { tracks, handSource } from '../resources'
 import { librarySource } from './catalog'
 
 const { lerp, clamp } = MathUtils
@@ -44,7 +43,7 @@ function corrections(pos, side) {
   return out
 }
 
-export function libraryRig(body, root) {
+export function libraryRig(body, root, { tracks, handSource }) {
   const bones = body.skeleton.bones
   body.updateMatrixWorld(true)
   const pos = Object.fromEntries(bones.map((b) => [b.name, b.getWorldPosition(new V())]))
@@ -266,7 +265,7 @@ export function libraryRig(body, root) {
 }
 const bodyContact = new Set(['getUp', 'roll', 'repair', 'plant', 'knock', 'fall', 'slide'])
 const water = new Set(['swim', 'tread'])
-export function turnProgress(f) {
+export function turnProgress(f, tracks) {
   const samples = tracks.turn.turn,
     t = clamp(f, 0, 1) * (samples.length - 1),
     lo = Math.min(Math.floor(t), samples.length - 2)

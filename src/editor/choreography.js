@@ -1,10 +1,8 @@
 import { libraryRig, isLibrary, turnProgress } from './motion/library'
-import { libraryDuration, librarySource, normalizeActions, presets } from './motion/catalog'
+import { libraryDuration, librarySource, normalizeActions } from './motion/catalog'
 import { applyCapture } from './capture-rig'
-import { playbackFigure } from './figure'
 import { planMotion } from './locomotion'
 import { trajectory, timing } from './bezier'
-import { storage } from './bridge'
 import * as T from 'three'
 const V = T.Vector3,
   Q = T.Quaternion,
@@ -13,7 +11,7 @@ const ease = (t) => t * t * (3 - 2 * t)
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a))
 
 // Independent bind poses keep animation out of the editable rig and saved scene.
-function puppet(a, data, source) {
+function puppet(a, data, source, resources, playbackFigure) {
   const bones = data.names.map((name, i) => {
     const bone = new T.Bone()
     bone.name = name
@@ -32,7 +30,7 @@ function puppet(a, data, source) {
   const get = (name) => bones[data.names.indexOf(name)],
     root = get('root'),
     base = root.position.clone()
-  const library = libraryRig(body, root)
+  const library = libraryRig(body, root, resources)
   const rig = ['.L', '.R'].map((side) => {
     const thigh = get('upperleg01' + side),
       shin = get('lowerleg01' + side),
@@ -97,7 +95,12 @@ function puppet(a, data, source) {
   }
 }
 
-export function choreography({ cast, scene, data, source }) {
+export function choreography({ cast, scene, data, source, studio, playbackFigure }) {
+  const {
+    resources,
+    bridge: { storage },
+    catalog: { presets },
+  } = studio
   const key = 'labtool.pose.movement.v1'
   let tracks = {}
   try {
@@ -139,7 +142,7 @@ export function choreography({ cast, scene, data, source }) {
         scene.remove(r.body)
         r.dispose()
       }
-      r = puppet(a, data, source)
+      r = puppet(a, data, source, resources, playbackFigure)
       r.bind = a.bind
       scene.add(r.body)
       r.body.visible = false
@@ -202,7 +205,7 @@ export function choreography({ cast, scene, data, source }) {
           direction += wrap(Math.atan2(v.x, v.z) - direction) * ease(Math.min(f * 6, 1))
           dist += u * m.length
         } else if (m.item.type === 'turn') {
-          direction += rad(m.item.degrees) * turnProgress(f)
+          direction += rad(m.item.degrees) * turnProgress(f, resources.tracks)
         }
         return { p, direction, dist }
       },
@@ -253,7 +256,7 @@ export function choreography({ cast, scene, data, source }) {
               state.direction -
               bearing +
               turn +
-              (type === 'turn' ? rad(degrees ?? 90) * turnProgress(f) : 0)
+              (type === 'turn' ? rad(degrees ?? 90) * turnProgress(f, resources.tracks) : 0)
             const dist = state.dist - startDistance
             return {
               p: state.p,
@@ -327,7 +330,8 @@ export function choreography({ cast, scene, data, source }) {
     const period = libraryDuration[type],
       local = at % period,
       f = local / period
-    const direction = a.group.rotation.y + (type === 'turn' ? rad(145) * turnProgress(f) : 0)
+    const direction =
+      a.group.rotation.y + (type === 'turn' ? rad(145) * turnProgress(f, resources.tracks) : 0)
     const state = {
       type,
       source: librarySource[type],
