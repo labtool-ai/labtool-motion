@@ -1,10 +1,46 @@
-# LabTool Motion
+<p align="center">
+  <a name="readme-top"></a>
+  <img src="./docs/images/labtool.svg" width="112" height="112" alt="LabTool">
+</p>
 
-**English** · [简体中文](./README.zh-CN.md)
+<h1 align="center">LabTool Motion</h1>
 
-Plan a shot in 3D before you film or animate it. Place actors, draw their paths, frame the action with multiple cameras and export a silent MP4. LabTool Motion runs in the browser as a standalone editor, a React component or a plain HTML embed.
+<p align="center"><strong>Block a scene in 3D and rehearse camera moves in your browser.</strong></p>
 
-[Quick start](#quick-start) · [First scene](#first-scene) · [Integration](#integration) · [Development](#development) · [Licenses](#licenses)
+<p align="center">
+  Pose actors, draw their paths and cut between cameras on a shared timeline.<br>
+  Run the editor on its own or embed it in a React app or a plain HTML page.
+</p>
+
+<p align="center">
+  <a href="#react"><img src="./docs/images/badges/react.svg" alt="React 18.3.1 or 19"></a>
+  <a href="./package.json"><img src="./docs/images/badges/typescript.svg" alt="TypeScript 5.8"></a>
+  <a href="./package.json"><img src="./docs/images/badges/three.svg" alt="Three.js r182"></a>
+  <a href="#quick-start"><img src="./docs/images/badges/webgl.svg" alt="WebGL 2"></a>
+  <a href="#motion-library"><img src="./docs/images/badges/motions.svg" alt="144 motion clips"></a>
+  <a href="#licenses"><img src="./docs/images/badges/license.svg" alt="MIT license for original code"></a>
+</p>
+
+<p align="center">
+  <a href="#highlights">Highlights</a> ·
+  <a href="#quick-start">Quick&nbsp;start</a> ·
+  <a href="#first-scene">First&nbsp;scene</a> ·
+  <a href="#motion-library">Motion&nbsp;library</a> ·
+  <a href="#integration">Integration</a> ·
+  <a href="#development">Development</a> ·
+  <a href="#licenses">Licenses</a>
+</p>
+
+<p align="center"><strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a></p>
+
+---
+
+## Highlights
+
+- **Pose each actor.** Set their height and proportions, then drag a wrist or ankle to pose the limb.
+- **Choreograph a crossing.** Give two actors different walks and paths, then scrub to see where they meet.
+- **Compare camera angles.** Cut from a wide shot to a close-up or use keyframes to follow the action.
+- **Share the shot.** Export a silent MP4, a still, a PNG depth map or a GLB model of an actor.
 
 ![Two actors crossing paths in the 3D viewport, with a camera preview and separate action tracks](./docs/images/studio.png)
 
@@ -168,4 +204,4 @@ The proposed license for the original code is [MIT](./LICENSE). Third-party code
 
 The clips were selected, trimmed, reoriented, looped or retimed and retargeted to the editor's rigs. Screenshots show the resulting adaptations. Before redistribution, review the [per-clip sources](./licenses/CLIPS.txt), [asset licenses](./licenses/README.md) and [outstanding release checks](./docs/THIRD_PARTY_AUDIT.md#before-making-public).
 
-[简体中文](./README.zh-CN.md) · [Back to top](#labtool-motion)
+<p align="center"><a href="./README.zh-CN.md">简体中文</a> · <a href="#readme-top">Back to top</a></p>

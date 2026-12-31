@@ -1,10 +1,46 @@
-# LabTool Motion
+<p align="center">
+  <a name="readme-top"></a>
+  <img src="./docs/images/labtool.svg" width="112" height="112" alt="LabTool">
+</p>
 
-[English](./README.md) · **简体中文**
+<h1 align="center">LabTool Motion</h1>
 
-在拍摄或制作动画前，用 3D 分镜试一遍人物走位和镜头切换。你可以在浏览器里摆放角色、绘制运动轨迹、设置多个机位，最后导出无声 MP4。LabTool Motion 可以独立运行，也能嵌入 React 应用或普通 HTML 页面。
+<p align="center"><strong>用 3D 分镜预演人物走位和运镜。</strong></p>
 
-[快速启动](#快速启动) · [制作第一个分镜](#制作第一个分镜) · [接入应用](#接入应用) · [开发与测试](#开发与测试) · [授权与署名](#授权与署名)
+<p align="center">
+  在浏览器里摆好人物姿势，画出路线，在同一条时间轴上安排动作和镜头切换。<br>
+  编辑器可以独立运行，也能嵌入 React 应用或普通 HTML 页面。
+</p>
+
+<p align="center">
+  <a href="#react"><img src="./docs/images/badges/react.svg" alt="React 18.3.1 或 19"></a>
+  <a href="./package.json"><img src="./docs/images/badges/typescript.svg" alt="TypeScript 5.8"></a>
+  <a href="./package.json"><img src="./docs/images/badges/three.svg" alt="Three.js r182"></a>
+  <a href="#快速启动"><img src="./docs/images/badges/webgl.svg" alt="WebGL 2"></a>
+  <a href="#动作库"><img src="./docs/images/badges/motions.svg" alt="144 个骨骼动画片段"></a>
+  <a href="#授权与署名"><img src="./docs/images/badges/license.svg" alt="原创代码采用 MIT 许可"></a>
+</p>
+
+<p align="center">
+  <a href="#功能亮点">功能亮点</a> ·
+  <a href="#快速启动">快速启动</a> ·
+  <a href="#制作第一个分镜">分镜教程</a> ·
+  <a href="#动作库">动作库</a> ·
+  <a href="#接入应用">应用接入</a> ·
+  <a href="#开发与测试">开发指南</a> ·
+  <a href="#授权与署名">授权说明</a>
+</p>
+
+<p align="center"><a href="./README.md">English</a> · <strong>简体中文</strong></p>
+
+---
+
+## 功能亮点
+
+- **调整人物姿势。** 拖动手腕或脚踝，手肘和膝盖会跟着弯曲。每个角色都能单独调整身高和身体比例。
+- **预演双人走位。** 给两个人选不同的走路动作，分别画出路线，拖动时间轴就能看出他们在哪里相遇。
+- **比较不同机位。** 从全景切到特写，或用关键帧安排相机移动，让镜头跟上人物的脚步。
+- **导出分镜。** 把镜头序列导出为无声 MP4，也可以截取单帧，或保存角色的 PNG 深度图和 GLB 模型。
 
 ![双人交叉走动场景。画布显示两条独立轨迹，右侧是机位预览，下方是动作时间轴](./docs/images/studio-zh.png)
 
@@ -168,4 +204,4 @@ export function ShotEditor() {
 
 动作经过选段、裁切、朝向校正、循环或时间调整，并重定向至编辑器的人物骨骼。截图展示了这些适配结果。再次分发前，请查看[逐条动作来源](./licenses/CLIPS.txt)、[素材许可清单](./licenses/README.md)和[公开发布前待确认项](./docs/THIRD_PARTY_AUDIT.md#before-making-public)。
 
-[English](./README.md) · [返回顶部](#labtool-motion)
+<p align="center"><a href="./README.md">English</a> · <a href="#readme-top">返回顶部</a></p>
