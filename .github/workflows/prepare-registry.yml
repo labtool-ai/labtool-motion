@@ -1,0 +1,61 @@
+name: Prepare registry package
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      registry:
+        type: string
+        required: true
+    outputs:
+      channel:
+        value: ${{ jobs.prepare.outputs.channel }}
+      sha256:
+        value: ${{ jobs.prepare.outputs.sha256 }}
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      channel: ${{ steps.candidate.outputs.channel }}
+      sha256: ${{ steps.candidate.outputs.sha256 }}
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.2
+          package-manager-cache: false
+      - name: Fetch the published release and its checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          node --input-type=module -e 'import {releaseVersion} from "./scripts/release.mjs"; releaseVersion(process.env.TAG)'
+          published=$(gh release view "$TAG" --json tagName,isDraft --jq 'select(.isDraft == false) | .tagName')
+          test "$published" = "$TAG"
+          gh release download "$TAG" --dir artifacts/release \
+            --pattern "labtool-motion-${TAG#v}.tgz" --pattern SHA256SUMS
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify release and prepare registry manifest
+        id: candidate
+        env:
+          REGISTRY: ${{ inputs.registry }}
+        run: npm run npm:prepare -- "$TAG" "$REGISTRY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ inputs.registry }}-candidate
+          path: artifacts/npm-candidate/*.tgz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1

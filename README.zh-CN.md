@@ -115,6 +115,15 @@ npm run dev
 
 ### React
 
+**GitHub Packages 私有包**。首次发布后，在宿主项目中[配置 GitHub Packages 访问权限](./docs/INTEGRATION.md#github-packages)，然后安装并复制编辑器文件。使用这种方式时，下方 React 示例的导入路径要改成 `@labtool-ai/motion`。
+
+```sh
+npm install @labtool-ai/motion@beta
+node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+**Release 或 CI 安装包**。这两种构建仍使用 `@labtool/motion`。
+
 `@labtool/motion` 尚未发布到 npm。宿主使用 React 18.3 或 19 时，版本发布后可从 [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases) 下载安装包。也可以打开一次成功的 [main 分支构建](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain)，从 **Artifacts** 下载 `.tgz`。将文件放到宿主应用目录并改名为 `labtool-motion.tgz`，在该目录中执行以下命令。
 
 ```sh

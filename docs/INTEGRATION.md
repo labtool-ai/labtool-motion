@@ -1,5 +1,21 @@
 # Integration
 
+## GitHub Packages
+
+The GitHub build is named `@labtool-ai/motion` to match the organization that owns the repository. You need read access to the private package. The release tarball and source checkout continue to use `@labtool/motion`.
+
+After the first GitHub Packages release, authenticate in the consuming project. For local use, supply your GitHub username and a personal access token (classic) with `read:packages` at the password prompt. Keep credentials out of the repository.
+
+```sh
+npm login --scope=@labtool-ai --auth-type=legacy --registry=https://npm.pkg.github.com
+npm install @labtool-ai/motion@beta
+node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+Use `import { LabToolMotion } from '@labtool-ai/motion'` in the component example below. Replace `beta` with a specific published version to pin a build.
+
+In GitHub Actions, grant the consuming repository read access under **Package settings → Manage Actions access**. Give the install job `packages: read`, set up Node with `scope: '@labtool-ai'` and `registry-url: https://npm.pkg.github.com`, then provide `NODE_AUTH_TOKEN: ${{ github.token }}` only for installation. See [GitHub's npm registry guide](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry).
+
 ## Local React dependency
 
 Build this repository once. No npm login or registry publication is required. In a separate React 18.3 or 19 project use a local directory dependency, for example `"@labtool/motion": "file:../labtool-motion"`. Install from the host's lockfile and keep the editor package built. The package exports a client component and declarations. The browser bundle carries its own renderer and isolated React UI.
