@@ -28,6 +28,7 @@
   <a href="#动作库">动作库</a> ·
   <a href="#接入应用">应用接入</a> ·
   <a href="#开发与测试">开发指南</a> ·
+  <a href="./CHANGELOG.md">更新日志</a> ·
   <a href="#授权与署名">授权说明</a>
 </p>
 
@@ -114,7 +115,7 @@ npm run dev
 
 ### React
 
-`@labtool/motion` 尚未发布到 npm。宿主使用 React 18.3 或 19 时，可以打开一次成功的 [main 分支构建](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain)，从 **Artifacts** 下载 `.tgz`，放到宿主应用目录并改名为 `labtool-motion.tgz`，在该目录中执行以下命令。
+`@labtool/motion` 尚未发布到 npm。宿主使用 React 18.3 或 19 时，版本发布后可从 [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases) 下载安装包。也可以打开一次成功的 [main 分支构建](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain)，从 **Artifacts** 下载 `.tgz`。将文件放到宿主应用目录并改名为 `labtool-motion.tgz`，在该目录中执行以下命令。
 
 ```sh
 npm install ./labtool-motion.tgz

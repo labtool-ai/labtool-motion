@@ -1,0 +1,59 @@
+name: GitHub Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.event.created && !github.event.deleted
+    uses: ./.github/workflows/ci.yml
+    with:
+      release_tag: ${{ github.ref_name }}
+
+  publish:
+    name: Create GitHub Release
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # Keep checkout, package scripts and dependencies out of the write-enabled job.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: release
+      - name: Publish the verified package and checksum
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag="$GITHUB_REF_NAME"
+          package="labtool-motion-${tag#v}.tgz"
+          test -s release-notes.md
+          test -s "$package"
+          test "$(sha256sum "$package")" = "$(cat SHA256SUMS)"
+
+          # A tag may have been moved while the build was running or before a rerun.
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "::error::Tag no longer points to the tested commit"
+            exit 1
+          fi
+
+          flags=()
+          if [[ "$tag" == *-* ]]; then
+            flags+=(--prerelease --latest=false)
+          fi
+          gh release create "$tag" "$package" SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "LabTool Motion $tag" \
+            --notes-file release-notes.md "${flags[@]}"

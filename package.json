@@ -1,8 +1,12 @@
 {
   "name": "@labtool/motion",
-  "version": "0.1.0-local.0",
+  "version": "0.1.0-beta.1",
   "description": "Embeddable 3D storyboard and camera editor for the browser",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/labtool-ai/labtool-motion.git"
+  },
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -22,6 +26,7 @@
     "LICENSE",
     "README.md",
     "README.zh-CN.md",
+    "CHANGELOG.md",
     "docs",
     "SECURITY.md",
     "CONTRIBUTING.md",
@@ -56,6 +61,6 @@
     "test": "npm run typecheck && npm run check:i18n && npm run build && npm run verify && node --test tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs",
     "pack:check": "node scripts/pack.mjs",
-    "prepublishOnly": "node -e \"throw new Error('Local preparation only')\""
+    "prepublishOnly": "node -e \"throw new Error('npm registry publishing is disabled')\""
   }
 }
