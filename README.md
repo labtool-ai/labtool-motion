@@ -5,11 +5,22 @@
 
 <h1 align="center">LabTool Motion</h1>
 
+<p align="center">README &nbsp; <strong>English</strong> · <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-Hant.md" lang="zh-Hant">繁體中文</a> · <a href="./README.ja.md" lang="ja">日本語</a> · <a href="./README.ko.md" lang="ko">한국어</a></p>
+
 <p align="center"><strong>Block a scene in 3D and rehearse camera moves in your browser.</strong></p>
 
 <p align="center">
   Pose actors, draw their paths and cut between cameras on a shared timeline.<br>
   Run the editor on its own or embed it in a React app or a plain HTML page.
+</p>
+
+<p align="center">
+  <strong>Try it online</strong> &nbsp;
+  <a href="https://labtool.ai/motion/" lang="en">English</a> ·
+  <a href="https://labtool.ai/zh/motion/" lang="zh-CN">简体中文</a> ·
+  <a href="https://labtool.ai/zh-hant/motion/" lang="zh-Hant">繁體中文</a> ·
+  <a href="https://labtool.ai/ja/motion/" lang="ja">日本語</a> ·
+  <a href="https://labtool.ai/ko/motion/" lang="ko">한국어</a>
 </p>
 
 <p align="center">
@@ -32,9 +43,7 @@
   <a href="#licenses">Licenses</a>
 </p>
 
-<p align="center"><strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://labtool.ai/">LabTool AI website</a></p>
-
-<p align="center"><a href="https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> · Native React embedding · Five editor languages</p>
+<p align="center"><a href="https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> · Native React embedding · Five editor languages · <a href="https://labtool.ai/">LabTool AI website</a></p>
 
 ---
 
@@ -69,7 +78,7 @@ Open [the example launcher](http://127.0.0.1:4196/) after the build finishes. Th
 | [React host](http://127.0.0.1:4196/examples/react/) | Switch projects and languages, then save a JSON snapshot. |
 | [Plain HTML](http://127.0.0.1:4196/examples/vanilla/) | Mount the editor from a script module in a plain HTML page. |
 
-**Switch languages** using the links at the top of this README. In the standalone editor, open **LabTool Motion → Language** and select English, 简体中文, 繁體中文, 日本語 or 한국어. The editor reloads in the other language. Download any temporary stills first. In a React embed, the host controls the language through the `locale` prop.
+**Editor language.** Use the **Try it online** links above to open the hosted editor in your language. In the standalone editor, open **LabTool Motion → Language** and select English, 简体中文, 繁體中文, 日本語 or 한국어. The editor reloads in the other language. Download any temporary stills first. In a React embed, the host controls the language through the `locale` prop.
 
 ## First scene
 
@@ -244,4 +253,4 @@ The original code is licensed under [MIT](./LICENSE). Third-party code, fonts, m
 
 The clips were selected, trimmed, reoriented, looped or retimed and retargeted to the editor's rigs. Screenshots show the resulting adaptations. Before redistribution, review the [per-clip sources](./licenses/CLIPS.txt), [asset licenses](./licenses/README.md) and [redistribution checklist](./docs/THIRD_PARTY_AUDIT.md#redistribution-checklist).
 
-<p align="center"><a href="./README.zh-CN.md">简体中文</a> · <a href="#readme-top">Back to top</a></p>
+<p align="center">README &nbsp; <strong>English</strong> · <a href="./README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="./README.zh-Hant.md" lang="zh-Hant">繁體中文</a> · <a href="./README.ja.md" lang="ja">日本語</a> · <a href="./README.ko.md" lang="ko">한국어</a> · <a href="#readme-top">Back to top</a></p>
