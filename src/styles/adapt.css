@@ -104,27 +104,27 @@ body.loading > :not(#boot) {
 #screen #film canvas {
   max-height: 78vh;
 }
-html[lang='en'] #panel .tile span {
+html:is([lang='en'], [lang='ja'], [lang='ko']) #panel .tile span {
   font-size: 11px;
 }
-html[lang='en'] #tourCard {
+html:is([lang='en'], [lang='ja'], [lang='ko']) #tourCard {
   width: min(268px, calc(100vw - 24px));
 }
-html[lang='en'] #poses button {
+html:is([lang='en'], [lang='ja'], [lang='ko']) #poses button {
   font-size: 12px;
   padding: 8px 3px;
 }
-html[lang='en'] #panel .ends button {
+html:is([lang='en'], [lang='ja'], [lang='ko']) #panel .ends button {
   font-size: 11px;
   white-space: nowrap;
 }
-html[lang='en'] #appbar #project {
+html:is([lang='en'], [lang='ja'], [lang='ko']) #appbar #project {
   max-width: 16vw;
 }
-html[lang='en'] #seqEdit .confirmRow {
+html:is([lang='en'], [lang='ja'], [lang='ko']) #seqEdit .confirmRow {
   gap: 4px;
 }
-html[lang='en'] #pathTools {
+html:is([lang='en'], [lang='ja'], [lang='ko']) #pathTools {
   flex-wrap: wrap;
 }
 @media (max-width: 1180px) {
@@ -180,14 +180,14 @@ html[lang='en'] #pathTools {
   #trackStatus #total {
     white-space: nowrap;
   }
-  html[lang='en'] #cameraDock button,
-  html[lang='en'] #dock button {
+  html:is([lang='en'], [lang='ja'], [lang='ko']) #cameraDock button,
+  html:is([lang='en'], [lang='ja'], [lang='ko']) #dock button {
     font-size: 0;
   }
-  html[lang='en'] #dock #actorMoves {
+  html:is([lang='en'], [lang='ja'], [lang='ko']) #dock #actorMoves {
     font-size: 12px;
   }
-  html[lang='en'] #actionLibrary .actionFooter button {
+  html:is([lang='en'], [lang='ja'], [lang='ko']) #actionLibrary .actionFooter button {
     font-size: 12px;
     padding: 8px;
   }
@@ -206,7 +206,7 @@ html[lang='en'] #pathTools {
   #appbar #projectMenuButton svg {
     display: none;
   }
-  html[lang='en'] #actionLibrary .actionFooter button {
+  html:is([lang='en'], [lang='ja'], [lang='ko']) #actionLibrary .actionFooter button {
     font-size: 11px;
     padding: 6px;
     white-space: normal;
@@ -216,10 +216,10 @@ html[lang='en'] #pathTools {
 #appbar #projectMenuButton strong {
   display: inline;
 }
-html[lang='en'] #project {
+html:is([lang='en'], [lang='ja'], [lang='ko']) #project {
   width: 157px;
 }
-html[lang='en'] #cut#cut {
+html:is([lang='en'], [lang='ja'], [lang='ko']) #cut#cut {
   --label: 204px;
 }
 #director .previewHeader .choiceSlot {
@@ -229,30 +229,30 @@ html[lang='en'] #cut#cut {
   white-space: nowrap;
 }
 @media (max-width: 1100px) {
-  html[lang='en'] #cut#cut {
+  html:is([lang='en'], [lang='ja'], [lang='ko']) #cut#cut {
     --label: 175px;
   }
 }
 @media (max-width: 760px) {
-  html[lang='en'] #cut#cut {
+  html:is([lang='en'], [lang='ja'], [lang='ko']) #cut#cut {
     --label: 143px;
   }
-  html[lang='en'] #cut .trackGroup > .tr:not(:first-child) .leftTrack {
+  html:is([lang='en'], [lang='ja'], [lang='ko']) #cut .trackGroup > .tr:not(:first-child) .leftTrack {
     padding: 2px 3px 2px 6px;
     gap: 1px;
   }
-  html[lang='en'] #cut .leftTrack button {
+  html:is([lang='en'], [lang='ja'], [lang='ko']) #cut .leftTrack button {
     padding-inline: 2px;
   }
-  html[lang='en'] #cut .leftTrack b {
+  html:is([lang='en'], [lang='ja'], [lang='ko']) #cut .leftTrack b {
     font-size: 11px;
   }
 }
 @container entry (width < 106px) {
-  html[lang='en'] #cut .addBlock span {
+  html:is([lang='en'], [lang='ja'], [lang='ko']) #cut .addBlock span {
     display: none;
   }
-  html[lang='en'] #cut .addBlock:has(span) svg {
+  html:is([lang='en'], [lang='ja'], [lang='ko']) #cut .addBlock:has(span) svg {
     display: block;
   }
 }
@@ -268,4 +268,32 @@ html[lang='en'] #cut#cut {
 }
 #actionLibrary:has(.captureStage) .captureStage video {
   max-width: min(100%, 570px);
+}
+
+#projectMenu {
+  max-height: calc(100dvh - var(--top) - 12px);
+  overflow: auto;
+}
+#languages button {
+  width: 100%;
+}
+#languages button[aria-pressed='true'] {
+  font-weight: 600;
+  background: #f1f1f1;
+}
+#language::after {
+  content: '▾';
+  margin-left: auto;
+}
+#language[aria-expanded='true']::after {
+  transform: rotate(180deg);
+}
+html[lang='ja'] #cameraPanel #shotList .shot .dline span {
+  font-size: 11px;
+}
+html[lang='ja'] #cameraPanel #shotList .shot .dline {
+  gap: 1px;
+}
+html[lang='ja'] #cameraPanel #shotList .shot .dline button {
+  padding-inline: 4px;
 }

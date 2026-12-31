@@ -21,7 +21,7 @@ write(
   notices.map((f) => f + '\n\n' + read('licenses/' + f)).join('\n\n'),
 )
 
-for (const locale of ['en', 'zh-CN']) {
+for (const locale of Object.keys(JSON.parse(read('src/locales/languages.json')))) {
   const catalog = { ...JSON.parse(read('src/locales/' + locale + '.json')), lang: locale }
   const html = read('src/index.html').replace(/\{\{(\w+)\}\}/g, (_, k) => {
     if (typeof catalog[k] !== 'string') throw Error('Missing template translation ' + k)

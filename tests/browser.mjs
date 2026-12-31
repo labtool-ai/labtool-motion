@@ -144,10 +144,21 @@ try {
     await click('#assets .assetList button:first-child')
     await click('#projectMenuButton')
     await click('#language')
+    await click('[data-locale="zh-CN"]')
     await page.waitForSelector('html[lang="zh-CN"] body[data-ready="true"]')
     assert.equal(await page.$eval('#actorName', (e) => e.value), 'Actor A')
     assert.match(await page.$eval('#propsList', (e) => e.textContent), /球体/)
     await shot('chinese')
+    for (const tag of ['zh-Hant', 'ja', 'ko', 'en']) {
+      const messages = JSON.parse(fs.readFileSync('src/locales/' + tag + '.json', 'utf8'))
+      await click('#projectMenuButton')
+      await click('#language')
+      await click('[data-locale="' + tag + '"]')
+      await page.waitForSelector('html[lang="' + tag + '"] body[data-ready="true"]')
+      assert.equal(new URL(page.url()).searchParams.get('project'), 'qa')
+      assert.equal(await page.$eval('#output', (button) => button.textContent.trim()), messages.export)
+      assert.equal(await page.$eval('#actorName', (e) => e.value), 'Actor A')
+    }
     await go('/studio/index.html?demo=crossing&project=walk-test')
     report.crossing = { bytes: await total(), initialClips: [...motions()] }
     assert.ok(motions().length > 0 && motions().length <= 5)
@@ -260,11 +271,11 @@ try {
     await nativeReady(1)
     await click(local('#addActor'))
     await nativeReady(1, 'en', 2)
-    await page.select('header select', 'example-b')
+    await page.select('#example-project', 'example-b')
     await nativeReady(1)
-    await page.select('header select', 'example-a')
+    await page.select('#example-project', 'example-a')
     await nativeReady(1, 'en', 2)
-    await click('header button')
+    await page.select('#locale', 'zh-CN')
     await nativeReady(1, 'zh-CN', 2)
     await shot('react')
     const oldSurface = await page.evaluateHandle(() =>
@@ -323,8 +334,22 @@ try {
     await page.keyboard.press('ArrowRight')
     await wait(80)
     assert.notEqual(await page.$eval(local('#clock'), (e) => e.textContent), at)
+    await page.select('#locale', 'ja')
+    await nativeReady(1, 'ja', 2)
+    const ja = JSON.parse(fs.readFileSync('src/locales/ja.json', 'utf8'))
+    assert.equal(await page.$eval(local('#project'), (el) => el.value), ja.crossingTitle)
+    assert.equal(await page.$eval(local('#shotList .dline span'), (el) => el.textContent), ja.twoShot)
+    await page.$eval(local('#project'), (el) => {
+      el.value = 'Scene 42'
+      el.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    await page.select('#locale', 'ko')
+    await nativeReady(1, 'ko', 2)
+    assert.equal(await page.$eval(local('#project'), (el) => el.value), 'Scene 42')
     // Use a fresh preview project in each locale to capture translated default names.
-    for (const lang of ['en', 'zh-CN']) {
+    const languages = ['en', 'zh-CN', 'zh-Hant', 'ja', 'ko']
+    for (const lang of languages) {
+      const messages = JSON.parse(fs.readFileSync('src/locales/' + lang + '.json', 'utf8'))
       const context = await browser.createBrowserContext()
       const example = await context.newPage()
       try {
@@ -348,8 +373,40 @@ try {
             }
           })
           assert.deepEqual(details, { locale: lang, actors: 2, overflow: false })
+          for (const [selector, expected] of [
+            ['#cutPlay', messages.play],
+            ['#output', messages.export],
+            ['#camTab', messages.camera],
+          ]) {
+            assert.equal(
+              await example.$eval(local(selector), (el) => el.textContent.trim()),
+              expected,
+              lang + ' ' + selector,
+            )
+          }
           await example.screenshot({ path: out + '/react-' + lang + '-' + layout + '.png' })
         }
+        await example.setViewport({ width: 1440, height: 920 })
+        await click(local('#camera'), example)
+        const preset = await example.$eval(local('#panel'), (el) => el.textContent)
+        assert.ok(preset.includes(messages.frontWide), lang + ' camera preset')
+        await click(local('#close'), example)
+        await click(
+          local('.trackGroup .tr:nth-child(2) .leftTrack button[title="' + messages.addAction + '"]'),
+          example,
+        )
+        await example.waitForSelector(local('#actionLibrary[open]'))
+        assert.equal(await example.$$eval(local('[data-action]'), (items) => items.length), 144)
+        const input = local('#actionLibrary input[aria-label="' + messages.searchActions + '"]')
+        await example.type(input, messages.action_wave)
+        await example.waitForFunction(() => {
+          const root = document.querySelector('[data-motion-host]').shadowRoot
+          return root.querySelector('[data-action="wave"]') && !root.querySelector('[data-action="run"]')
+        })
+        assert.equal(
+          await example.$eval(local('[data-action="wave"]'), (el) => el.getAttribute('aria-label')),
+          messages.action_wave,
+        )
       } finally {
         await context.close()
       }

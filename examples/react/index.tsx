@@ -2,9 +2,13 @@ import * as React from 'react'
 import { createRoot } from 'react-dom/client'
 import { LabToolMotion, type MotionHandle, type Locale, type Scene } from '../../src/react'
 
+import languages from '../../src/locales/languages.json'
+import labels from './labels.json'
 import { ProjectLink } from './ProjectLink'
 
 const params = new URLSearchParams(location.search)
+const lang = params.get('lang')
+const initial = lang && Object.hasOwn(languages, lang) ? (lang as Locale) : 'en'
 const dual = params.has('dual')
 const preview = params.has('preview')
 const demo = preview || params.has('demo') ? 'crossing' : undefined
@@ -12,8 +16,33 @@ function Demo() {
   const [mounted, toggle] = React.useState(true)
   const ref = React.useRef<MotionHandle>(null)
   const [project, setProject] = React.useState('example-a')
-  const [locale, setLocale] = React.useState<Locale>(params.get('lang') === 'zh-CN' ? 'zh-CN' : 'en')
-  const [state, report] = React.useState('Loading')
+  const [locale, setLocale] = React.useState<Locale>(initial)
+  const text = labels[locale]
+  const [state, report] = React.useState<string | number>('loading')
+  React.useEffect(() => {
+    document.documentElement.lang = locale
+    document.title = 'LabTool Motion · ' + text.example
+    const url = new URL(location.href)
+    url.searchParams.set('lang', locale)
+    history.replaceState(history.state, '', url)
+  }, [locale, text])
+  const languageMenu = (
+    <select
+      id="locale"
+      aria-label={text.language}
+      value={locale}
+      onChange={(e) => {
+        report('loading')
+        setLocale(e.currentTarget.value as Locale)
+      }}
+    >
+      {Object.entries(languages).map(([tag, { name }]) => (
+        <option key={tag} value={tag} lang={tag}>
+          {name}
+        </option>
+      ))}
+    </select>
+  )
   function snapshot() {
     const scene = ref.current?.getScene()
     if (!scene) return
@@ -25,51 +54,48 @@ function Demo() {
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
   }
-  const changed = (scene: Scene) => report(Object.keys(scene).length + ' scene fields')
+  const changed = (scene: Scene) => report(Object.keys(scene).length)
   return (
     <main>
       {preview ? (
         <header className="landing">
-          <a
-            href={locale === 'en' ? 'https://labtool.ai/' : 'https://labtool.ai/zh/'}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href={'https://labtool.ai' + text.path} target="_blank" rel="noopener noreferrer">
             <img src="./labtool.svg" alt="LabTool" width="30" height="30" />
             <strong>LabTool Motion</strong>
           </a>
-          <p>
-            {locale === 'en'
-              ? 'Block a scene and rehearse camera moves in 3D.'
-              : '用 3D 分镜预演人物走位和运镜。'}
-          </p>
-          <button type="button" onClick={() => setLocale((l) => (l === 'en' ? 'zh-CN' : 'en'))}>
-            {locale === 'en' ? '简体中文' : 'English'}
-          </button>
+          <p>{text.intro}</p>
+          {languageMenu}
           <ProjectLink />
         </header>
       ) : (
         <header>
-          <strong>React example</strong>
+          <strong>{text.example}</strong>
           <select
-            aria-label="Project"
+            id="example-project"
+            aria-label={text.project}
             value={project}
             onChange={(e) => {
-              report('Loading')
+              report('loading')
               setProject(e.currentTarget.value)
             }}
           >
-            <option value="example-a">Project A</option>
-            <option value="example-b">Project B</option>
+            <option value="example-a">{text.project} A</option>
+            <option value="example-b">{text.project} B</option>
           </select>
-          <button onClick={() => setLocale((l) => (l === 'en' ? 'zh-CN' : 'en'))}>
-            {locale === 'en' ? '中文' : 'English'}
-          </button>
-          <button onClick={snapshot}>Save JSON</button>
+          {languageMenu}
+          <button onClick={snapshot}>{text.save}</button>
           <button id="toggle" onClick={() => toggle((v) => !v)}>
-            {mounted ? 'Unmount' : 'Mount'}
+            {mounted ? text.unmount : text.mount}
           </button>
-          <output>{state}</output>
+          <output>
+            {typeof state === 'number'
+              ? text.fields + ' · ' + state
+              : state === 'ready'
+                ? text.ready
+                : state === 'error'
+                  ? languages[locale].error
+                  : languages[locale].loading}
+          </output>
         </header>
       )}
       <div
@@ -88,9 +114,9 @@ function Demo() {
             locale={locale}
             editorBase="../../studio/"
             ref={ref}
-            onReady={() => report('Ready')}
+            onReady={() => report('ready')}
             onChange={changed}
-            onError={(e) => report(e.message)}
+            onError={() => report('error')}
           />
         ) : (
           <div />

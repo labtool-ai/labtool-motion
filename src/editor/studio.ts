@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { createI18n, type Locale } from '../locales/i18n'
+import type { I18n } from '../locales/i18n'
 import { createBridge, type Settings } from './bridge'
 import { createResources } from './resources'
 import { createCatalog } from './motion/catalog'
@@ -17,7 +17,7 @@ export interface Surface {
 }
 
 // All mutable state, callbacks and browser resources belong to one mounted editor.
-export function createStudio(surface: Surface, config: Settings, base: URL, locale: Locale) {
+export function createStudio(surface: Surface, config: Settings, base: URL, i18n: I18n) {
   const { root, page, body } = surface
   const embedded = root !== document
   const abort = new AbortController()
@@ -75,8 +75,10 @@ export function createStudio(surface: Surface, config: Settings, base: URL, loca
     if (!embedded || anchor?.closest('dialog:modal')) return new DOMRect(0, 0, innerWidth, innerHeight)
     return page.getBoundingClientRect()
   }
-  const i18n = createI18n(locale)
   const bridge = createBridge(config, root, signal)
+  if (config.walkingDemo && !bridge.storage.getItem('pose.title')) {
+    bridge.storage.hydrate('pose.title', i18n.tr('crossingTitle'))
+  }
   const resources = createResources(base, bridge.storage, signal)
   const catalog = createCatalog(i18n)
   if (embedded) {

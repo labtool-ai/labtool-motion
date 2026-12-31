@@ -31,7 +31,7 @@ To verify Fast Refresh, open `demo="crossing"`, rename the project, play briefly
 | Path | Responsibility |
 | --- | --- |
 | `src/start.ts` | Standalone boot, locale switching and initial scene |
-| `src/index.html`, `src/styles/` | Shared template and neutral studio styles. The build emits English and Simplified Chinese pages. |
+| `src/index.html`, `src/styles/` | Shared template and neutral studio styles. The build emits one studio page per language in `src/locales/languages.json`. |
 | `src/editor/viewer.js` | Three.js viewport, IK, camera editing, picking, interaction and timeline wiring |
 | `src/editor/Timeline.tsx`, `ActionLibrary.tsx`, `Assets.tsx` | React tracks, clip editing, action picker and asset picker |
 | `src/editor/choreography.js`, `locomotion.js` | Sequence clock, linked character movement, heading and collision adjustment |
@@ -55,13 +55,13 @@ The React component lazy-loads the Three.js workspace after mounting. Each insta
 | `npm run verify` | Lockfile license metadata, notice consistency, asset inventory, clip lengths, prohibited local paths and symlinks |
 | `npm test` | Type checking, translation checks, build, verification, skeleton and motion tests, migration and README links |
 | `npm run pack:check` | After a successful build, pack the project, render its React component in a temporary consumer and compare every installed distribution file with its source |
-| `npm run test:browser` | Headless Chromium tests for loading, UI, playback, English and Chinese, reloading, GLB and MP4 downloads, responsive layout, and project isolation |
+| `npm run test:browser` | Headless Chromium tests for loading, UI, playback, all five locales, reloading, GLB and MP4 downloads, responsive layout, and project isolation |
 
 Build first for the browser suite. Use `CHROME_PATH=/path/to/chrome npm run test:browser` if Chrome is not detected. By default the test opens a temporary loopback server and closes it on exit. To reuse an existing development server, set `MOTION_TEST_URL=http://127.0.0.1:4196`. Tests write screenshots, example downloads and a network report under ignored `artifacts/`. Browser encoding tests require H.264 support.
 
 ## Change a message
 
-1. Add the same key in `src/locales/en.json` and `src/locales/zh-CN.json`. Use a complete message and matching named placeholders. Use `plural` for counts.
+1. Add the same key to all five catalogs in `src/locales/` (`en`, `zh-CN`, `zh-Hant`, `ja`, `ko`). Use a complete message and matching named placeholders. Use `plural` for counts.
 2. Use `tr('key', { name })` in the editor or `{{key}}` in the static template. Localize labels, tooltips, accessibility names, dialogs and error messages. Keep asset IDs, model channels, storage keys and user-entered names independent of the locale.
 3. Motion labels use `action_<id>`. Optional search terms use `search_<id>`. The UI has one combined library with type and keyword filters. Source information stays in the credits and selected action details.
 4. Run translation checks and inspect desktop and mobile screenshots. Try the longest labels in the camera grid, timing fields, action dialog and onboarding card.

@@ -1,11 +1,12 @@
 import { createRoot } from 'react-dom/client'
 import { createStudio } from './editor/studio'
 import type { Settings } from './editor/bridge'
-import type { Locale } from './locales/i18n'
+import { createI18n, type Locale } from './locales/i18n'
+import languages from './locales/languages.json'
 
 const params = new URLSearchParams(location.search)
 const demo = params.get('demo') === 'crossing'
-const locale: Locale = document.documentElement.lang === 'zh-CN' ? 'zh-CN' : 'en'
+const locale = document.documentElement.lang as Locale
 const boot = document.getElementById('boot')!
 const config: Settings = {
   projectId: params.get('project') || (demo ? 'example-crossing' : 'studio'),
@@ -15,23 +16,44 @@ const config: Settings = {
 }
 async function start() {
   const base = new URL('./', document.baseURI)
+  const i18n = await createI18n(locale)
   if (demo) {
     const { loadDemo } = await import('./editor/demo')
-    config.initialScene = await loadDemo(base, locale)
+    config.initialScene = await loadDemo(base, i18n)
   }
   const session = createStudio(
     { root: document, page: document.documentElement, body: document.body, mount: createRoot },
     config,
     base,
-    locale,
+    i18n,
   )
   const langButton = document.getElementById('language')!
-  langButton.textContent = locale === 'en' ? '简体中文' : 'English'
+  const options = document.createElement('section')
+  options.id = 'languages'
+  options.hidden = true
+  langButton.after(options)
+  langButton.textContent = i18n.tr('language') + ' · ' + languages[locale].name
+  langButton.setAttribute('aria-controls', options.id)
+  langButton.setAttribute('aria-expanded', 'false')
   langButton.onclick = () => {
-    viewer.saveScene()
-    const next = new URL(locale === 'en' ? './zh-CN.html' : './index.html', base)
-    next.search = location.search
-    location.assign(next)
+    options.hidden = !options.hidden
+    langButton.setAttribute('aria-expanded', String(!options.hidden))
+  }
+  for (const [code, { name }] of Object.entries(languages)) {
+    const item = document.createElement('button')
+    item.textContent = name
+    item.lang = code
+    item.dataset.locale = code
+    item.setAttribute('aria-pressed', String(code === locale))
+    item.onclick = () => {
+      if (code === locale) return langButton.click()
+      viewer.saveScene()
+      const next = new URL((code === 'en' ? 'index' : code) + '.html', base)
+      next.search = location.search
+      next.hash = location.hash
+      location.assign(next)
+    }
+    options.append(item)
   }
   const [{ mountViewer }] = await Promise.all([
     import('./editor/viewer.js'),
@@ -49,13 +71,12 @@ async function start() {
   boot.remove()
   session.bridge.ready()
 }
-start().catch(async (e) => {
+start().catch((e) => {
   console.error(e)
-  const { createI18n } = await import('./locales/i18n')
-  const { tr } = createI18n(locale)
+  const labels = languages[locale] ?? languages.en
   const button = document.createElement('button')
-  button.textContent = tr('retry')
+  button.textContent = labels.retry
   button.onclick = () => location.reload()
-  boot.textContent = tr('loadError')
+  boot.textContent = labels.error
   boot.append(button)
 })

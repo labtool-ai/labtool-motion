@@ -62,11 +62,12 @@ Open [the example launcher](http://127.0.0.1:4196/) after the build finishes. Th
 | --- | --- |
 | [English editor](http://127.0.0.1:4196/studio/index.html) | Pose one actor and create your first shot. |
 | [中文工作台](http://127.0.0.1:4196/studio/zh-CN.html) | Try the same tools in Simplified Chinese. |
+| [繁體中文](http://127.0.0.1:4196/studio/zh-Hant.html) · [日本語](http://127.0.0.1:4196/studio/ja.html) · [한국어](http://127.0.0.1:4196/studio/ko.html) | Open the editor directly in your preferred language. |
 | [Two actors and guided tour](http://127.0.0.1:4196/studio/index.html?demo=crossing&tour=1) | Play a complete scene with two actors, two paths and a moving camera. |
 | [React host](http://127.0.0.1:4196/examples/react/) | Switch projects and languages, then save a JSON snapshot. |
 | [Plain HTML](http://127.0.0.1:4196/examples/vanilla/) | Mount the editor from a script module in a plain HTML page. |
 
-**Switch languages** using the links at the top of this README. In the standalone editor, open **LabTool Motion → 简体中文**. The editor reloads in the other language. Download any temporary stills first. In a React embed, the host controls the language through the `locale` prop.
+**Switch languages** using the links at the top of this README. In the standalone editor, open **LabTool Motion → Language** and select English, 简体中文, 繁體中文, 日本語 or 한국어. The editor reloads in the other language. Download any temporary stills first. In a React embed, the host controls the language through the `locale` prop.
 
 ## First scene
 

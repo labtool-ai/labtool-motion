@@ -232,7 +232,9 @@ export function createActionLibrary(studio: Studio, Choice: ReturnType<typeof cr
                 {render(type, (hover || picked?.type) === type, librarySource[type])}
                 <span>
                   {labels[type]}
-                  <small>{+libraryDuration[type].toFixed(2)} s</small>
+                  <small>
+                    {+libraryDuration[type].toFixed(2)} {tr('secondsSuffix')}
+                  </small>
                 </span>
               </button>
             ))}
@@ -339,7 +341,8 @@ export function createActionLibrary(studio: Studio, Choice: ReturnType<typeof cr
                 </button>
               ) : (
                 <button className="active" onClick={() => recorder.current?.stop()}>
-                  {tr('stopRecording')} {elapsed}s
+                  {tr('stopRecording')} {elapsed}
+                  {tr('secondsSuffix')}
                 </button>
               )}
             </>

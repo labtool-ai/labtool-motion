@@ -644,7 +644,10 @@ export function createTimeline(studio: Studio, controls: ReturnType<typeof creat
                     />
                   )}
                   <span>{name}</span>
-                  <small>{+item.seconds.toFixed(2)}s</small>
+                  <small>
+                    {+item.seconds.toFixed(2)}
+                    {tr('secondsSuffix')}
+                  </small>
                   <i
                     title={tr('dragToTrim')}
                     draggable={false}
@@ -667,7 +670,8 @@ export function createTimeline(studio: Studio, controls: ReturnType<typeof creat
                           api.fps,
                         )
                         block.style.width = (item.seconds / api.duration) * 100 + '%'
-                        block.querySelector('small')!.textContent = item.seconds.toFixed(2) + 's'
+                        block.querySelector('small')!.textContent =
+                          item.seconds.toFixed(2) + tr('secondsSuffix')
                       }
                       handle.onlostpointercapture = () => {
                         block.draggable = true
