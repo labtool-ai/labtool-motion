@@ -100,7 +100,7 @@ try {
     assert.ok(
       !requests.some(
         (p) =>
-          (/male\.bin$/.test(p) && !p.endsWith('female.bin')) ||
+          p.endsWith('/male.bin') ||
           /study\.json|\/video-|GLTF(Exporter|Loader)|\/capture-/.test(p),
       ),
     )

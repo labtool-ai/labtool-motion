@@ -10,7 +10,7 @@ Plan a shot in 3D before you film or animate it. Place actors, draw their paths,
 
 ## Quick start
 
-You need **Node.js 22 or newer**, **npm** and a browser with **WebGL 2**. For MP4 export, use a browser with H.264 encoding through WebCodecs. The project has been tested with Node.js 24 and desktop Chrome.
+Use **Node.js 24** (22.12 or newer for development), **npm** and a browser with **WebGL 2**. For MP4 export, use a browser with H.264 encoding through WebCodecs. The project has been tested with Node.js 24 and desktop Chrome.
 
 ```sh
 git clone https://github.com/labtool-ai/labtool-motion.git
@@ -78,7 +78,14 @@ The editor fetches models and motion files as needed. A blank single-actor scene
 
 ### React
 
-The package has not been published to npm. Build it from this checkout. For a React 18.3 or 19 host next to the cloned repository, run the first command in `labtool-motion` and the remaining commands in the host. Replace `my-app` with your folder name.
+The package has not been published to npm. For a React 18.3 or 19 app, download the `.tgz` from a successful [main branch build](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain) under **Artifacts**. Put it in your app directory as `labtool-motion.tgz` and run the following commands there.
+
+```sh
+npm install ./labtool-motion.tgz
+node -e "require('node:fs').cpSync('node_modules/@labtool/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+To build from source instead, run the first command in `labtool-motion` and the remaining commands in the host. Replace `my-app` with your folder name.
 
 ```sh
 npm run build
@@ -132,8 +139,12 @@ Serve the same studio directory and embed a page directly. The [HTML example](./
 | `npm run dev` | Build once and start the local server |
 | `npm run build` | Rebuild the studio, React package, types and examples |
 | `npm start` | Serve the current build |
+| `npm run lint` | Check JavaScript, TypeScript and React code with Oxlint |
 | `npm test` | Check types, translations, build output, licenses, assets and tests |
+| `npm run pack:check` | After `npm test`, install the tarball in a temporary React app and verify the distribution |
 | `npm run test:browser` | Exercise the editor, exports and embedding in installed Chrome or Chromium |
+
+Pull requests to `main` and pushes to `main` run lint, tests and package verification. Each successful [workflow run](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml) stores its tarball for 14 days. You can also start a build from Actions.
 
 Run `npm run build` again after editing the source, then refresh. The browser tests require a build. Set `CHROME_PATH` if the browser is installed outside the default locations.
 

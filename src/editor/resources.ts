@@ -105,7 +105,7 @@ export async function loadProjectAssets() {
   const clips = new Set<string>()
   for (const list of Object.values(actions))
     for (const a of list) if (Object.hasOwn(tracks, a.type)) clips.add(a.type)
-  for (const [id, route] of Object.entries(load('labtool.pose.routes.v2') || {})) {
+  for (const route of Object.values(load('labtool.pose.routes.v2') || {})) {
     if (Array.isArray(route) && route.length) {
       clips.add('walk')
       clips.add('wait')

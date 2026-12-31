@@ -2,11 +2,13 @@
 
 ## Reproduce the build
 
-Run commands in the directory containing `package.json`. Use Node 22 or newer and npm. The lockfile includes platform-specific optional packages for esbuild. The project has no dependency on a parent workspace, credentials, Python, Blender, FFmpeg or a global TypeScript installation.
+Run commands in the directory containing `package.json`. Use Node 24 and npm. Oxlint requires at least Node 22.12 on the Node 22 line. The lockfile includes platform-specific optional packages for esbuild and Oxlint. The project has no dependency on a parent workspace, credentials, Python, Blender, FFmpeg or a global TypeScript installation.
 
 ```sh
 npm ci
+npm run lint
 npm test
+npm run pack:check
 npm start
 ```
 
@@ -34,11 +36,13 @@ The editor is a React and imperative Three.js application. A same-origin iframe 
 
 | Command | Checks |
 | --- | --- |
+| `npm run lint` | Oxlint correctness rules for the editor, examples, scripts and tests |
 | `npm run typecheck` | Strict TypeScript for TS and TSX. The imported JavaScript engine is exercised in the browser. |
 | `npm run check:i18n` | Matching keys, placeholders, template lookups and all 144 motion labels |
 | `npm run build` | Standalone distribution, notices, ESM React entry, declarations and examples |
 | `npm run verify` | Lockfile license metadata, notice consistency, asset inventory, clip lengths, prohibited local paths and symlinks |
-| `npm test` | All of the above, plus bone tables, normalized quaternion samples, shape sizes and legacy migration |
+| `npm test` | Type checking, translation checks, build, verification, skeleton and motion tests, migration and README links |
+| `npm run pack:check` | After a successful build, pack the project, render its React component in a temporary consumer and compare every installed distribution file with its source |
 | `npm run test:browser` | Headless Chromium tests for loading, UI, playback, English and Chinese, reloading, GLB and MP4 downloads, responsive layout, and project isolation |
 
 Build first for the browser suite. Use `CHROME_PATH=/path/to/chrome npm run test:browser` if Chrome is not detected. By default the test opens a temporary loopback server and closes it on exit. To reuse an existing development server, set `MOTION_TEST_URL=http://127.0.0.1:4196`. Tests write screenshots, example downloads and a network report under ignored `artifacts/`. Browser encoding tests require H.264 support.
@@ -62,6 +66,12 @@ npm run test:browser
 
 Review the inventory diff. Do not use regeneration to hide an unexplained difference.
 
+## Automated checks and package downloads
+
+The [GitHub Actions workflow](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml) runs when a pull request against `main` opens, receives new commits, reopens or becomes ready for review. It also runs on pushes to `main` and manual requests. Only the newest pending revision of a PR needs review. Check annotations identify lint failures. A successful run only verifies the configured checks. Review behavior, visual changes and redistribution rights separately.
+
+CI uses Node 24 and a read-only repository token. There are no publish credentials. The workflow uploads a verified `.tgz` with the tested commit in its filename for 14 days. For PRs this is the tested merge revision. Use a trusted `main` build for integration. The version inside the tarball stays at the version in `package.json`. The local equivalent writes to `artifacts/npm/`. Keep the tarball available to any app that references it as a file dependency.
+
 ## Release boundary
 
-The manifest is private and the prepublish hook stops registry publication. Pushing source to GitHub does not publish a registry package or deploy the editor. The static files and React package are local review builds. Follow [the review checklist](THIRD_PARTY_AUDIT.md#before-making-public) separately before a public release.
+The manifest is private and the prepublish hook stops registry publication. Pushing source to GitHub does not publish a registry package or deploy the editor. Follow [the review checklist](THIRD_PARTY_AUDIT.md#before-making-public) separately before a public release.

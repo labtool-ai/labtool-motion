@@ -229,8 +229,6 @@ function update() {
     l.lower = world(l.c).sub(world(l.b)).normalize()
     l.flex = new V(0, 0, l.leg ? -1 : 1).projectOnPlane(l.upper).normalize()
   }
-  const rotate = (name, axis, deg) =>
-    (bones[data.names.indexOf(name)].rotation[axis] = T.MathUtils.degToRad(deg))
   flexBody()
 
   if (art) {
@@ -385,7 +383,7 @@ function capture(l) {
   return { a, c, u, v, pole: pole.normalize(), qa: l.a.quaternion.clone(), qb: l.b.quaternion.clone() }
 }
 function solve(l, f, target, pole = f.pole) {
-  let { a, u, v, qa, qb } = f,
+  let { a, u, v } = f,
     A = u.length(),
     B = v.length(),
     axis = target.clone().sub(a)
@@ -3370,11 +3368,9 @@ director = (() => {
     const plan = monitorPath()
     still(plan.path(time / plan.duration))
   }
-  const choreographyUI = $('#lanes'),
-    paths = $('#paths')
+  const paths = $('#paths')
   const laneColors = ['#1d7563', '#5366ba', '#b2692f', '#904770']
-  let route = null,
-    scenePreview = null
+  let route = null
   function motionView() {
     if (!program || !activePath) return null
     return { seq: activePath.seq, t: time }
@@ -3413,7 +3409,7 @@ director = (() => {
       const items = [...choreography.routesFor(a.id)]
       const plan = choreography.plan(a, items)
       const color = laneColors[j % laneColors.length]
-      for (const [k, m] of plan.steps.entries()) {
+      for (const m of plan.steps) {
         if (!m.curve) continue
         const line = document.createElementNS(paths.namespaceURI, 'polyline')
         line.setAttribute(
@@ -3875,8 +3871,7 @@ director = (() => {
       },
     }
     renderSheet(api)
-    const viewport = $('#trackViewport'),
-      sheet = $('#trackSheet')
+    const sheet = $('#trackSheet')
     sheet.style.setProperty('--span', prefs.zoom)
     const w = Math.max(180, sheet.clientWidth - $('#timeHeader b').offsetWidth)
     const tick =

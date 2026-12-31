@@ -1,7 +1,7 @@
 import { tr } from '../locales/i18n'
 import React, { useEffect, useState, useRef, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import { createPortal, flushSync } from 'react-dom'
+import { createPortal } from 'react-dom'
 import icons from './workspace-icons.json'
 
 const icon = (name: keyof typeof icons) => (
@@ -182,7 +182,7 @@ function ColorPicker({ target, close }: { target: HTMLInputElement; close: () =>
         1,
         1,
       )
-    update('#' + [...pixel.data.slice(0, 3)].map((n) => n.toString(16).padStart(2, '0')).join(''))
+    update('#' + Array.from(pixel.data.subarray(0, 3), (n) => n.toString(16).padStart(2, '0')).join(''))
   }
   return (
     <>

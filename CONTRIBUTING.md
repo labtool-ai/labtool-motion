@@ -4,7 +4,9 @@ Start with [the development guide](docs/DEVELOPMENT.md). Keep changes focused. F
 
 Write commit messages in English.
 
-Run `npm ci`, `npm test` and `npm run test:browser`. Review the generated asset list when changing models, clips or licenses. Explain any browser-specific behavior that was not exercised.
+Run `npm ci`, `npm run lint`, `npm test` and `npm run pack:check` to reproduce CI. Push your changes to a branch and open a pull request against `main`. New commits on the PR rerun the checks. Review the generated asset list when changing models, clips or licenses.
+
+Run `npm run test:browser` for editor and embedding changes. Explain any browser-specific behavior that was not exercised.
 
 Only contribute material that you have permission to distribute. Include the original source, author, license, selected files, changes and required credits for every third-party asset. Do not include reference photos, private footage, local credentials, vendored application repositories, generated build directories or proprietary service integrations.
 

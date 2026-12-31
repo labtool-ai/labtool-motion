@@ -1,4 +1,4 @@
-import { Vector3 as V, Quaternion as Q, MathUtils } from 'three'
+import { Vector3 as V, MathUtils } from 'three'
 const { clamp } = MathUtils
 const angle = (x) => Math.atan2(Math.sin(x), Math.cos(x))
 const smooth = (x) => x * x * x * (10 + x * (-15 + 6 * x))

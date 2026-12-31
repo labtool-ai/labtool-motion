@@ -10,7 +10,7 @@
 
 ## 快速启动
 
-准备好 **Node.js 22 或更高版本**、**npm** 和支持 **WebGL 2** 的浏览器。导出 MP4 还需要浏览器支持通过 WebCodecs 编码 H.264。项目已在 Node.js 24 和桌面版 Chrome 上测试。
+建议使用 **Node.js 24**（开发环境至少需要 22.12）、**npm** 和支持 **WebGL 2** 的浏览器。导出 MP4 还需要浏览器支持通过 WebCodecs 编码 H.264。项目已在 Node.js 24 和桌面版 Chrome 上测试。
 
 ```sh
 git clone https://github.com/labtool-ai/labtool-motion.git
@@ -78,7 +78,14 @@ npm run dev
 
 ### React
 
-`@labtool/motion` 尚未发布到 npm，请直接从本仓库构建。宿主需要 React 18.3 或 19。以下命令假设宿主应用与本仓库位于同一上级目录。第一条命令在 `labtool-motion` 中执行，请将 `my-app` 替换成实际宿主目录名。
+`@labtool/motion` 尚未发布到 npm。宿主使用 React 18.3 或 19 时，可以打开一次成功的 [main 分支构建](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain)，从 **Artifacts** 下载 `.tgz`，放到宿主应用目录并改名为 `labtool-motion.tgz`，在该目录中执行以下命令。
+
+```sh
+npm install ./labtool-motion.tgz
+node -e "require('node:fs').cpSync('node_modules/@labtool/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
+```
+
+也可以从源码构建。以下命令假设宿主应用与本仓库位于同一上级目录。第一条命令在 `labtool-motion` 中执行，请将 `my-app` 替换成实际宿主目录名。
 
 ```sh
 npm run build
@@ -132,8 +139,12 @@ export function ShotEditor() {
 | `npm run dev` | 构建一次并启动本地服务 |
 | `npm run build` | 重新生成工作台、React 包、类型声明和示例 |
 | `npm start` | 启动服务，使用已有构建 |
+| `npm run lint` | 使用 Oxlint 检查 JavaScript、TypeScript 和 React 代码 |
 | `npm test` | 检查类型、翻译、构建产物、授权清单和资源，运行测试 |
+| `npm run pack:check` | 在 `npm test` 后执行，打包并在临时 React 项目中试装，核对构建产物 |
 | `npm run test:browser` | 使用本机 Chrome 或 Chromium 验证界面、导出和嵌入 |
+
+向 `main` 提交或更新 PR、推送到 `main` 时，[流水线](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml)会自动检查代码、运行测试并验证安装包。构建成功后，安装包保留 14 天。也可以在 Actions 页面手动构建。
 
 修改源码后，重新运行 `npm run build` 并刷新页面。浏览器测试需要先构建。如果浏览器的安装位置不在默认搜索路径中，可设置 `CHROME_PATH`。
 
