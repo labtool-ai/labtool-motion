@@ -923,6 +923,11 @@ export function mountViewer(studio) {
     revision = 0
   try {
     custom = JSON.parse(storage.getItem(storeKey) || '[]')
+    for (const camera of custom) {
+      if (walkingDemo && camera.demoName && camera.demoName === camera.name) {
+        camera.name = camera.demoName = tr('twoShot')
+      }
+    }
   } catch {}
   function snapshot() {
     return {
@@ -3138,7 +3143,7 @@ export function mountViewer(studio) {
       $('#liveSwitch').replaceChildren(...custom.map((s, j) => new Option(title(j), j)))
       $('#liveSwitch').value = i
       $('#liveBar').hidden = false
-      $('#liveTitle').textContent = 'LIVE'
+      $('#liveTitle').textContent = tr('liveCamera')
       setCamera(resolveShot(custom[i]))
       list()
     }
@@ -3325,6 +3330,7 @@ export function mountViewer(studio) {
       showAxes(s)
     }
     $('#lensName').onchange = (e) => {
+      delete custom[selected].demoName
       custom[selected].name = e.target.value.trim()
       saved()
       saveLocal()
@@ -3944,7 +3950,7 @@ export function mountViewer(studio) {
         const el = document.createElement('span')
         el.style.left = (t / duration) * 100 + '%'
         el.style.width = (tick / duration) * 100 + '%'
-        el.textContent = +t.toFixed(2) + 's'
+        el.textContent = +t.toFixed(2) + tr('secondsSuffix')
         $('#ruler').append(el)
       }
       $('#totalTime').value = +duration.toFixed(3)

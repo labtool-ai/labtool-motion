@@ -8,6 +8,9 @@ The native React component and HTML helper in this guide are available in the so
 | --- | --- | --- |
 | English | [1440 × 920](images/react-en-desktop.png) | [390 × 844](images/react-en-phone.png) |
 | 简体中文 | [1440 × 920](images/react-zh-CN-desktop.png) | [390 × 844](images/react-zh-CN-phone.png) |
+| 繁體中文 | [1440 × 920](images/react-zh-Hant-desktop.png) | [390 × 844](images/react-zh-Hant-phone.png) |
+| 日本語 | [1440 × 920](images/react-ja-desktop.png) | [390 × 844](images/react-ja-phone.png) |
+| 한국어 | [1440 × 920](images/react-ko-desktop.png) | [390 × 844](images/react-ko-phone.png) |
 
 ## GitHub Packages
 
@@ -52,13 +55,27 @@ export function Board({ projectId, scene }: { projectId: string; scene?: Scene }
 }
 ```
 
+### Follow the host language
+
+Pass the active locale as a prop on every render. LabTool uses the site's HTML language tags, so its `zh` and `zh-hant` routes map to `zh-CN` and `zh-Hant`. The other three routes use `en`, `ja` and `ko` directly. Keep the project ID stable across language changes. Motion loads the selected catalog on demand and preserves user-entered names.
+
+```tsx
+import { LabToolMotion, type Locale } from '@labtool/motion'
+
+export function Studio({ language }: { language: Locale }) {
+  return <LabToolMotion projectId="scene-01" locale={language} demo="crossing" style={{ height: '85dvh' }} />
+}
+```
+
+Use the source build for these locales. The published beta supports only English and Simplified Chinese.
+
 ### Component API
 
 | Option | Meaning |
 | --- | --- |
 | `projectId: string` | Required nonempty storage namespace. Include a non-sensitive workspace identifier for shared browsers. |
 | `editorBase?: string` | Same-origin directory URL. Default `/labtool-motion/`. |
-| `locale?: 'en' \| 'zh-CN'` | Default English. The host handles language changes. |
+| `locale?: 'en' \| 'zh-CN' \| 'zh-Hant' \| 'ja' \| 'ko'` | Default English. The host handles language changes. |
 | `demo?: 'crossing'` | Start a new project with a two-actor scene. A supplied `initialScene` takes priority. |
 | `initialScene?: Scene` | Trusted initializer. Browser values take precedence. Absent channels are initialized from this snapshot. |
 | `onboarding?: boolean` | Show the guide on a first visit. Users can replay it from the menu. |
@@ -86,7 +103,7 @@ Changing project ID, locale, editor base, demo or video input remounts the edito
 </script>
 ```
 
-The standalone editor uses `index.html` for English or `zh-CN.html` for Simplified Chinese. The optional parameters are `demo=crossing`, `project=<id>`, `tour=1` and `video=1`. The drawing board otherwise opens with one standard actor. A React host controls these settings via props.
+The standalone editor serves `index.html`, `zh-CN.html`, `zh-Hant.html`, `ja.html` and `ko.html`. Switch languages in the project menu. The optional parameters are `demo=crossing`, `project=<id>`, `tour=1` and `video=1`. The drawing board otherwise opens with one standard actor. A React host controls these settings via props.
 
 ## Scene format
 

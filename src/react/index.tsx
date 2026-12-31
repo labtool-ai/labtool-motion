@@ -1,10 +1,11 @@
 'use client'
 import * as React from 'react'
 import { createPortal } from 'react-dom'
+import languages from '../locales/languages.json'
 import type { Session } from './mount'
 import type { Mount } from '../editor/studio'
 export type Scene = Record<string, unknown>
-export type Locale = 'en' | 'zh-CN'
+export type Locale = 'en' | 'zh-CN' | 'zh-Hant' | 'ja' | 'ko'
 export interface ExportItem {
   name: string
   blob: Blob
@@ -76,6 +77,7 @@ export const LabToolMotion: React.ForwardRefExoticComponent<
   MotionProps & React.RefAttributes<MotionHandle>
 > = React.forwardRef<MotionHandle, MotionProps>(function LabToolMotion(props, ref) {
   const { projectId, editorBase = '/labtool-motion/', locale = 'en', videoInput, demo } = props
+  const labels = languages[locale] ?? languages.en
   const host = React.useRef<HTMLDivElement>(null)
   const latest = React.useRef(props)
   React.useEffect(() => {
@@ -178,7 +180,7 @@ export const LabToolMotion: React.ForwardRefExoticComponent<
         >
           {state === 'error' ? (
             <>
-              {locale === 'en' ? 'Could not open the editor' : '无法打开编辑器'}
+              {labels.error}
               <button
                 type="button"
                 style={{
@@ -191,13 +193,11 @@ export const LabToolMotion: React.ForwardRefExoticComponent<
                 }}
                 onClick={retry}
               >
-                {locale === 'en' ? 'Retry' : '重试'}
+                {labels.retry}
               </button>
             </>
-          ) : locale === 'en' ? (
-            'Loading editor…'
           ) : (
-            '正在加载编辑器…'
+            labels.loading
           )}
         </div>
       )}

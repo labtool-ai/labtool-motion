@@ -725,6 +725,7 @@
   "orbitTool": "Orbit",
   "cameraRecorded": "Current view recorded",
   "videoLocal": "The first use downloads the pose library and model. Video stays in your browser.",
+  "liveCamera": "LIVE",
   "language": "Language",
   "crowd3x3": "Crowd 3×3",
   "crossingTitle": "Crossing paths",

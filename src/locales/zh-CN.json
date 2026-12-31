@@ -725,6 +725,7 @@
   "orbitTool": "旋转",
   "cameraRecorded": "已记录当前画布视角",
   "videoLocal": "启用后，首次使用会从外部加载识别库和模型。视频保留在此浏览器中。",
+  "liveCamera": "实时",
   "language": "语言",
   "crowd3x3": "群众 3×3",
   "crossingTitle": "交叉走位",

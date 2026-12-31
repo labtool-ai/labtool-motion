@@ -1,7 +1,7 @@
 import template from '../index.html'
 import { createStudio, type Mount } from '../editor/studio'
 import type { Settings, Scene } from '../editor/bridge'
-import type { Locale } from '../locales/i18n'
+import { createI18n, type Locale } from '../locales/i18n'
 import { loadDemo } from '../editor/demo'
 
 export type Session = {
@@ -41,17 +41,18 @@ export function mountNative(
   root.replaceChildren(link, viewport)
   async function boot() {
     const code = import('../editor/viewer.js')
-    const demo =
+    const [module, i18n] = await Promise.all([code, createI18n(locale), styles])
+    if (signal.aborted) return
+    const scene =
       config.walkingDemo && !config.initialScene
-        ? loadDemo(base, locale, signal)
-        : Promise.resolve(config.initialScene)
-    const [module, scene] = await Promise.all([code, demo, styles])
+        ? await loadDemo(base, i18n, signal)
+        : config.initialScene
     if (signal.aborted) return
     const session = createStudio(
       { root, page, body, mount },
       { ...config, initialScene: scene },
       base,
-      locale,
+      i18n,
     )
     studio = session
     // The shell is the same build-time template as the standalone page.

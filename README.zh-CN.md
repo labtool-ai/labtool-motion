@@ -62,11 +62,12 @@ npm run dev
 | --- | --- |
 | [中文工作台](http://127.0.0.1:4196/studio/zh-CN.html) | 调整单人姿势，创建第一个机位。 |
 | [English editor](http://127.0.0.1:4196/studio/index.html) | 使用英文界面体验同一套工具。 |
+| [繁體中文](http://127.0.0.1:4196/studio/zh-Hant.html) · [日本語](http://127.0.0.1:4196/studio/ja.html) · [한국어](http://127.0.0.1:4196/studio/ko.html) | 直接进入对应语言的工作台。 |
 | [双人交叉走动与新手引导](http://127.0.0.1:4196/studio/zh-CN.html?demo=crossing&tour=1) | 播放两个人物、两条轨迹和一个运动镜头组成的示例。 |
 | [React 示例](http://127.0.0.1:4196/examples/react/) | 切换项目和语言，保存当前场景的 JSON 快照。 |
 | [普通 HTML 示例](http://127.0.0.1:4196/examples/vanilla/) | 通过脚本模块将编辑器挂载到普通网页。 |
 
-**切换语言**时，点击本页顶部的 English 可以阅读英文 README。独立编辑器在左上角 **LabTool Motion → English** 切换界面语言。切换会重新加载页面，请先下载需要保留的截图。React 嵌入版通过 `locale` 属性控制语言。
+**切换语言**时，点击本页顶部的 English 可以阅读英文 README。在独立编辑器左上角打开 **LabTool Motion → 语言**，可选择英语、简体中文、繁体中文、日语或韩语。切换会重新加载页面，请先下载需要保留的截图。React 嵌入版通过 `locale` 属性控制语言。
 
 ## 制作第一个分镜
 

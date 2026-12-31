@@ -1,8 +1,16 @@
-import en from './en.json'
-import zh from './zh-CN.json'
-export type Locale = 'en' | 'zh-CN'
-export function createI18n(locale: Locale) {
-  const messages: Record<string, string> = locale === 'zh-CN' ? zh : en
+import type { Locale } from '../react'
+export type { Locale }
+
+const catalogs = {
+  en: () => import('./en.json'),
+  'zh-CN': () => import('./zh-CN.json'),
+  'zh-Hant': () => import('./zh-Hant.json'),
+  ja: () => import('./ja.json'),
+  ko: () => import('./ko.json'),
+} satisfies Record<Locale, () => Promise<{ default: typeof import('./en.json') }>>
+
+export async function createI18n(locale: Locale) {
+  const messages: Record<string, string> = (await catalogs[locale]()).default
   const rules = new Intl.PluralRules(locale)
   function tr(key: string, vars: Record<string, string | number> = {}) {
     const value = messages[key]
@@ -21,4 +29,4 @@ export function createI18n(locale: Locale) {
   }
   return { locale, tr, plural, assetLabel, keywords }
 }
-export type I18n = ReturnType<typeof createI18n>
+export type I18n = Awaited<ReturnType<typeof createI18n>>

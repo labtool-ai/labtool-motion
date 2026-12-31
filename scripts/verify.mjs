@@ -55,6 +55,12 @@ for (const [id, item] of Object.entries(manifest)) {
 for (const f of Object.keys(assetHashes()).filter((f) => f.startsWith('assets/'))) {
   assert.deepEqual(fs.readFileSync(f), fs.readFileSync(studio + f))
 }
+for (const tag of Object.keys(load('src/locales/languages.json'))) {
+  const file = studio + (tag === 'en' ? 'index' : tag) + '.html'
+  const page = fs.readFileSync(file, 'utf8')
+  assert.ok(page.includes('<html lang="' + tag + '">'), file + ' language')
+  assert.ok(page.includes(load('src/locales/' + tag + '.json').loadingEditor), file + ' loading state')
+}
 for (const f of [
   'dist/react/index.js',
   'dist/react/index.d.ts',

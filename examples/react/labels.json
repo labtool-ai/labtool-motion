@@ -1,0 +1,62 @@
+{
+  "en": {
+    "path": "/",
+    "intro": "Block a scene and rehearse camera moves in 3D.",
+    "language": "Language",
+    "example": "React example",
+    "project": "Project",
+    "save": "Save JSON",
+    "mount": "Mount",
+    "unmount": "Unmount",
+    "ready": "Ready",
+    "fields": "Scene fields"
+  },
+  "zh-CN": {
+    "path": "/zh/",
+    "intro": "用 3D 分镜预演人物走位和运镜。",
+    "language": "语言",
+    "example": "React 示例",
+    "project": "项目",
+    "save": "保存 JSON",
+    "mount": "挂载",
+    "unmount": "卸载",
+    "ready": "就绪",
+    "fields": "场景字段"
+  },
+  "zh-Hant": {
+    "path": "/zh-hant/",
+    "intro": "用 3D 分鏡預演人物走位與運鏡。",
+    "language": "語言",
+    "example": "React 範例",
+    "project": "專案",
+    "save": "儲存 JSON",
+    "mount": "掛載",
+    "unmount": "卸載",
+    "ready": "就緒",
+    "fields": "場景欄位"
+  },
+  "ja": {
+    "path": "/ja/",
+    "intro": "3D 絵コンテで人物の動きとカメラワークを確認。",
+    "language": "言語",
+    "example": "React の例",
+    "project": "プロジェクト",
+    "save": "JSON を保存",
+    "mount": "マウント",
+    "unmount": "アンマウント",
+    "ready": "準備完了",
+    "fields": "シーンの項目数"
+  },
+  "ko": {
+    "path": "/ko/",
+    "intro": "3D 스토리보드로 인물의 동선과 카메라 움직임을 확인하세요.",
+    "language": "언어",
+    "example": "React 예제",
+    "project": "프로젝트",
+    "save": "JSON 저장",
+    "mount": "마운트",
+    "unmount": "마운트 해제",
+    "ready": "준비 완료",
+    "fields": "장면 필드 수"
+  }
+}
