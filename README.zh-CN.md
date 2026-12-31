@@ -34,6 +34,8 @@
 
 <p align="center"><a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="https://labtool.ai/zh/">LabTool AI 官网</a></p>
 
+<p align="center"><a href="https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2"><strong>v0.1.0-beta.2</strong></a> · 原生 React 嵌入 · 五种编辑器语言</p>
+
 ---
 
 ## 功能亮点
@@ -116,12 +118,12 @@ npm run dev
 
 ### React
 
-**本地开发版。** 本分支的 React 组件直接挂载到宿主页面。下方已发布的 Beta 安装包仍使用旧版嵌入方式。启动本地服务后，打开[原生 React 示例](http://127.0.0.1:4196/examples/react/?preview=1&lang=zh-CN)。使用 Vite 开发时可参考[源码热更新指南](./docs/DEVELOPMENT.md#react-hot-updates)。
+**原生 React 嵌入。** v0.1.0-beta.2 可直接挂载到宿主页面，无需 iframe。每个编辑器在独立的 Shadow DOM 中渲染。给不同场景设置不同的 `projectId`，即可在同一页同时编辑。启动本地服务后，可打开[双人走位示例](http://127.0.0.1:4196/examples/react/?preview=1&lang=zh-CN)或[双编辑器示例](http://127.0.0.1:4196/examples/react/?dual=1)。
 
-**免登录安装。** 在 React 18.3.1 或 19 项目的根目录运行以下命令，从 GitHub Releases 安装 [v0.1.0-beta.1](https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.1) 并复制编辑器资源。无需 GitHub 账号、访问令牌或 `.npmrc` 配置。
+**免登录安装。** 在宿主项目中使用版本匹配的 React 和 React DOM（18.3.1 或 19）。运行以下命令，从 GitHub Releases 安装 [v0.1.0-beta.2](https://github.com/labtool-ai/labtool-motion/releases/tag/v0.1.0-beta.2) 并复制同版本的编辑器资源。无需 GitHub 账号、访问令牌或 `.npmrc` 配置。
 
 ```sh
-npm install "@labtool-ai/motion@https://github.com/labtool-ai/labtool-motion/releases/download/v0.1.0-beta.1/labtool-motion-0.1.0-beta.1.tgz"
+npm install "@labtool-ai/motion@https://github.com/labtool-ai/labtool-motion/releases/download/v0.1.0-beta.2/labtool-motion-0.1.0-beta.2.tgz"
 node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
 ```
 
@@ -138,12 +140,17 @@ export function ShotEditor() {
       projectId="shot-001"
       editorBase="/labtool-motion/"
       locale="zh-CN"
+      demo="crossing"
       style={{ height: '85dvh' }}
       onError={(error) => console.error(error.message)}
     />
   )
 }
 ```
+
+**跟随宿主语言。** 将应用当前语言传给 `locale`。组件按需加载英语（`en`）、简体中文（`zh-CN`）、繁体中文（`zh-Hant`）、日语（`ja`）或韩语（`ko`）。切换时保持 `projectId` 不变，已保存的编辑和自定义名称会保留。切换语言会重新挂载编辑器，请提前下载临时截图并保留导入的原始文件。[查看五种语言的桌面和手机截图](./docs/INTEGRATION.md#native-editor-previews)。
+
+**从 beta.1 升级。** 更新安装包后，同步替换整个 `dist/studio/` 目录，保持原来的站点来源和项目 ID。若原先通过 iframe 读取场景，请改用组件的 `ref.current?.getScene()` 和回调。保留 `demo="crossing"` 可在新项目中载入双人示例，去掉它即可从单人场景开始。
 
 使用 `initialScene` 初始化新项目，`onChange` 接收场景快照，`onExport` 接管导出文件。[React 示例源码](./examples/react/index.tsx)展示了项目切换和 `getScene()` 的用法。完整参数和场景字段见[组件 API 和场景格式](./docs/INTEGRATION.md)。
 
@@ -152,7 +159,7 @@ export function ShotEditor() {
 
 直接安装本地 `.tgz` 或从源码构建时，请将上方示例的导入路径改为 `@labtool/motion`。
 
-**本地安装包。** 从 [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases) 下载所需版本的 `.tgz` 和 `SHA256SUMS`，核对校验值后将安装包改名为 `labtool-motion.tgz`。在使用 React 18.3 或 19 的项目中运行以下命令。无需 GitHub Packages 权限，当前版本尚未发布到 npmjs.com。
+**本地安装包。** 从 [GitHub Releases](https://github.com/labtool-ai/labtool-motion/releases) 下载所需版本的 `.tgz` 和 `SHA256SUMS`，核对校验值后将安装包改名为 `labtool-motion.tgz`。在使用 React 18.3.1 或 19 的项目中运行以下命令。无需 GitHub Packages 权限，当前版本尚未发布到 npmjs.com。
 
 ```sh
 npm install ./labtool-motion.tgz
@@ -161,10 +168,10 @@ node -e "require('node:fs').cpSync('node_modules/@labtool/motion/dist/studio', '
 
 测试最新改动时，也可以从成功的 [main 分支构建](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml?query=branch%3Amain) 的 **Artifacts** 中下载安装包。
 
-**GitHub Packages 私有包**。有私有包读取权限的用户可在宿主项目中[配置 GitHub Packages 访问权限](./docs/INTEGRATION.md#github-packages)，然后安装并复制编辑器文件。导入路径与上方示例相同。
+**GitHub Packages 私有包。** 该渠道需要维护者单独确认发布。确认该版本已发布且你有读取权限后，先在宿主项目中[配置访问权限](./docs/INTEGRATION.md#github-packages)，再运行以下命令。在此之前可直接使用上方的免登录安装方式。
 
 ```sh
-npm install @labtool-ai/motion@beta
+npm install @labtool-ai/motion@0.1.0-beta.2 --registry=https://npm.pkg.github.com
 node -e "require('node:fs').cpSync('node_modules/@labtool-ai/motion/dist/studio', 'public/labtool-motion', { recursive: true })"
 ```
 
@@ -181,7 +188,7 @@ node -e "require('node:fs').cpSync('../labtool-motion/dist/studio', 'public/labt
 
 ### 普通 HTML
 
-先从本分支源码构建，再将编辑器目录作为静态文件提供。可参考 [HTML 示例源码](./examples/vanilla/index.html)。
+按上面的步骤部署安装包中的 `dist/studio/`，即可在普通网页中导入 `mountMotion`。移除编辑器时调用返回的 `unmount()`。可参考 [HTML 示例源码](./examples/vanilla/index.html)。
 
 ```html
 <div id="studio" style="height:85dvh"></div>
@@ -215,7 +222,7 @@ node -e "require('node:fs').cpSync('../labtool-motion/dist/studio', 'public/labt
 
 向 `main` 提交或更新 PR、推送到 `main` 时，[流水线](https://github.com/labtool-ai/labtool-motion/actions/workflows/ci.yml)会自动检查代码、运行测试并验证安装包。构建成功后，安装包保留 14 天。也可以在 Actions 页面手动构建。
 
-修改源码后，重新运行 `npm run build` 并刷新页面。浏览器测试需要先构建。如果浏览器的安装位置不在默认搜索路径中，可设置 `CHROME_PATH`。
+独立预览修改源码后需重新运行 `npm run build` 并刷新页面。在 Vite 宿主中开发时，可按[源码热更新指南](./docs/DEVELOPMENT.md#react-hot-updates)配置 Fast Refresh。浏览器测试需要先构建。如果浏览器的安装位置不在默认搜索路径中，可设置 `CHROME_PATH`。
 
 ### 常见问题
 
